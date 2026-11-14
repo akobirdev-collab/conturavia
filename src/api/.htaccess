@@ -1,0 +1,5 @@
+# config.php va boshqa yordamchi fayllarni brauzerdan ochib bo'lmasin
+<FilesMatch "^(config|config\.example)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

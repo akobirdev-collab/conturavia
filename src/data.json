@@ -1,0 +1,498 @@
+{
+  "_izoh": "Saytning barcha maʼlumotlari shu faylda. Boʻsh qoldirilgan maydonlar saytda koʻrinmaydi. Oʻzgartirgandan keyin: python3 src/build.py",
+
+  "site": {
+    "name": "ConTur",
+    "url": "",
+    "phone": "+998507810550",
+    "phone_display": "+998 50 781 05 50",
+    "telegram": "conturavia_uz",
+    "instagram": "conturavia.uz",
+    "whatsapp": "",
+    "email": "",
+    "address": { "uz": "", "ru": "" },
+    "hours": { "uz": "", "ru": "" },
+    "map_embed_url": "",
+    "license": "",
+    "legal_name": "",
+    "founded_year": null
+  },
+
+  "analytics": {
+    "google_tag_id": "",
+    "yandex_metrica_id": ""
+  },
+
+  "lead_form": {
+    "enabled": false,
+    "endpoint": "api/lead.php"
+  },
+
+  "images": {
+    "hero": "unsplash:1537162998323-3d3675e0e87c",
+    "flight": "unsplash:1436491865332-7a61a109cc05"
+  },
+
+  "about": {
+    "text": { "uz": "", "ru": "" },
+    "photo": ""
+  },
+
+  "stats": [],
+
+  "offers": [],
+
+  "reviews": [],
+
+  "destinations": [
+    {
+      "slug": "turkiya",
+      "image": "unsplash:1527838832700-5059252407fa",
+      "tags": ["sea", "city", "family"],
+      "name": { "uz": "Turkiya", "ru": "Турция" },
+      "to": { "uz": "Turkiyaga", "ru": "в Турцию" },
+      "short": { "uz": "Tarixiy shaharlar va iliq dengiz", "ru": "Исторические города и тёплое море" },
+      "about": {
+        "uz": "Turkiya — dengiz boʻyidagi dam olishni boy tarix bilan bir safarda birlashtirish mumkin boʻlgan yoʻnalish. Antaliya va Alanya kurortlari oilaviy dam olish uchun, Istanbul esa shahar sayohati uchun mashhur.",
+        "ru": "Турция — направление, где пляжный отдых легко совместить с богатой историей. Курорты Анталии и Алании популярны для семейного отдыха, а Стамбул — для городских поездок."
+      },
+      "places": {
+        "uz": ["Istanbul", "Antaliya", "Alanya", "Kappadokiya", "Bodrum"],
+        "ru": ["Стамбул", "Анталья", "Алания", "Каппадокия", "Бодрум"]
+      },
+      "season": {
+        "uz": "Dengiz mavsumi odatda maydan oktyabrgacha davom etadi. Istanbul va Kappadokiyaga yil boʻyi borish mumkin.",
+        "ru": "Пляжный сезон обычно длится с мая по октябрь. Стамбул и Каппадокию можно посещать круглый год."
+      }
+    },
+    {
+      "slug": "maldiv",
+      "image": "unsplash:1574226780565-388f10f8121e",
+      "tags": ["sea"],
+      "name": { "uz": "Maldiv orollari", "ru": "Мальдивы" },
+      "to": { "uz": "Maldiv orollariga", "ru": "на Мальдивы" },
+      "short": { "uz": "Suv ustidagi villalar va firuza lagunalar", "ru": "Виллы над водой и бирюзовые лагуны" },
+      "about": {
+        "uz": "Maldiv orollari — firuza lagunalar, oq qumli plyajlar va suv ustidagi villalar. Asosiy dam olish turi — kurort orolidagi tinch hordiq, snorkeling va dayving.",
+        "ru": "Мальдивы — бирюзовые лагуны, белые пляжи и виллы над водой. Главный формат — спокойный отдых на острове-курорте, снорклинг и дайвинг."
+      },
+      "places": {
+        "uz": ["Male", "Shimoliy Male atolli", "Janubiy Male atolli", "Ari atolli", "Baa atolli"],
+        "ru": ["Мале", "Северный Мале атолл", "Южный Мале атолл", "Атолл Ари", "Атолл Баа"]
+      },
+      "season": {
+        "uz": "Eng quyoshli va quruq davr odatda noyabrdan aprelgacha. Dam olish yil boʻyi mumkin.",
+        "ru": "Самый солнечный и сухой период обычно с ноября по апрель. Отдыхать можно круглый год."
+      }
+    },
+    {
+      "slug": "misr",
+      "image": "unsplash:1568322445389-f64ac2515020",
+      "tags": ["sea", "family", "adventure"],
+      "name": { "uz": "Misr", "ru": "Египет" },
+      "to": { "uz": "Misrga", "ru": "в Египет" },
+      "short": { "uz": "Piramidalar va Qizil dengiz riflari", "ru": "Пирамиды и рифы Красного моря" },
+      "about": {
+        "uz": "Misr — Qizil dengiz kurortlari va qadimiy tarix. Xurgada va Sharm-ash-Shayx plyaj va dayving uchun, Qohira va Luksor esa piramidalar hamda ibodatxonalar uchun tanlanadi.",
+        "ru": "Египет — курорты Красного моря и древняя история. Хургаду и Шарм-эш-Шейх выбирают для пляжа и дайвинга, а Каир и Луксор — ради пирамид и храмов."
+      },
+      "places": {
+        "uz": ["Xurgada", "Sharm-ash-Shayx", "Qohira va Giza", "Luksor"],
+        "ru": ["Хургада", "Шарм-эш-Шейх", "Каир и Гиза", "Луксор"]
+      },
+      "season": {
+        "uz": "Qizil dengiz kurortlarida dam olish yil boʻyi mumkin; yoz oylari juda issiq boʻladi.",
+        "ru": "На курортах Красного моря отдыхают круглый год; летом очень жарко."
+      }
+    },
+    {
+      "slug": "baa",
+      "image": "unsplash:1512453979798-5ea266f8880c",
+      "tags": ["city", "family", "sea"],
+      "name": { "uz": "BAA", "ru": "ОАЭ" },
+      "to": { "uz": "BAAga", "ru": "в ОАЭ" },
+      "short": { "uz": "Zamonaviy Dubay, choʻl va plyajlar", "ru": "Современный Дубай, пустыня и пляжи" },
+      "about": {
+        "uz": "BAA — zamonaviy shaharlar, savdo markazlari, plyajlar va choʻl safarilari. Dubay qisqa sayohat va xarid uchun, Abu-Dabi va Ras-al-Xayma esa tinchroq dam olish uchun tanlanadi.",
+        "ru": "ОАЭ — современные города, торговые центры, пляжи и сафари по пустыне. Дубай выбирают для коротких поездок и шопинга, Абу-Даби и Рас-эль-Хайму — для более спокойного отдыха."
+      },
+      "places": {
+        "uz": ["Dubay", "Abu-Dabi", "Sharja", "Ras-al-Xayma"],
+        "ru": ["Дубай", "Абу-Даби", "Шарджа", "Рас-эль-Хайма"]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda oktyabrdan aprelgacha; yozda havo juda issiq.",
+        "ru": "Самый комфортный период обычно с октября по апрель; летом очень жарко."
+      }
+    },
+    {
+      "slug": "vyetnam",
+      "image": "unsplash:1519451241324-20b4ea2c4220",
+      "tags": ["sea", "adventure"],
+      "name": { "uz": "Vyetnam", "ru": "Вьетнам" },
+      "to": { "uz": "Vyetnamga", "ru": "во Вьетнам" },
+      "short": { "uz": "Ohaktosh qoyalar va mazali taomlar", "ru": "Известняковые скалы и вкусная кухня" },
+      "about": {
+        "uz": "Vyetnam — ohaktosh qoyali koʻrfazlar, tropik plyajlar va mashhur oshxona. Plyaj dam olishini tabiat va shaharlar boʻylab sayohat bilan birlashtirish qulay.",
+        "ru": "Вьетнам — бухты с известняковыми скалами, тропические пляжи и знаменитая кухня. Пляжный отдых удобно совместить с поездками по природе и городам."
+      },
+      "places": {
+        "uz": ["Xalong koʻrfazi", "Nyachang", "Danang", "Fukuok oroli", "Xanoy"],
+        "ru": ["Бухта Халонг", "Нячанг", "Дананг", "Остров Фукуок", "Ханой"]
+      },
+      "season": {
+        "uz": "Mavsum mintaqaga qarab farq qiladi: janubda quruq davr odatda dekabrdan aprelgacha. Aniq sanalar boʻyicha maslahat beramiz.",
+        "ru": "Сезон зависит от региона: на юге сухой период обычно с декабря по апрель. Подскажем по конкретным датам."
+      }
+    },
+    {
+      "slug": "malayziya",
+      "image": "unsplash:1472017053394-b29fded587cd",
+      "tags": ["city", "adventure", "sea"],
+      "name": { "uz": "Malayziya", "ru": "Малайзия" },
+      "to": { "uz": "Malayziyaga", "ru": "в Малайзию" },
+      "short": { "uz": "Kuala-Lumpur va tropik orollar", "ru": "Куала-Лумпур и тропические острова" },
+      "about": {
+        "uz": "Malayziya — zamonaviy Kuala-Lumpur, tropik orollar va yomgʻir oʻrmonlari. Shahar sayohatini plyaj dam olishi bilan bitta safarda birlashtirish mumkin.",
+        "ru": "Малайзия — современный Куала-Лумпур, тропические острова и влажные леса. Городскую поездку легко совместить с пляжным отдыхом."
+      },
+      "places": {
+        "uz": ["Kuala-Lumpur", "Langkavi", "Penang", "Borneo (Sabah)"],
+        "ru": ["Куала-Лумпур", "Лангкави", "Пенанг", "Борнео (Сабах)"]
+      },
+      "season": {
+        "uz": "Havo yil boʻyi iliq; yomgʻirli davr qirgʻoqqa qarab farq qiladi.",
+        "ru": "Тепло круглый год; сезон дождей зависит от побережья."
+      }
+    },
+    {
+      "slug": "tailand",
+      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "tags": ["sea", "adventure", "family"],
+      "name": { "uz": "Tailand", "ru": "Таиланд" },
+      "to": { "uz": "Tailandga", "ru": "в Таиланд" },
+      "short": { "uz": "Orollar, ibodatxonalar va plyajlar", "ru": "Острова, храмы и пляжи" },
+      "about": {
+        "uz": "Tailand — orollar, ibodatxonalar, plyajlar va jonli shaharlar. Pxuket va Krabi plyaj uchun, Bangkok esa shahar va xaridlar uchun tanlanadi.",
+        "ru": "Таиланд — острова, храмы, пляжи и яркие города. Пхукет и Краби выбирают для пляжного отдыха, Бангкок — для города и шопинга."
+      },
+      "places": {
+        "uz": ["Pxuket", "Pattayya", "Bangkok", "Krabi", "Samui oroli"],
+        "ru": ["Пхукет", "Паттайя", "Бангкок", "Краби", "Остров Самуи"]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda noyabrdan martgacha.",
+        "ru": "Самый комфортный период обычно с ноября по март."
+      }
+    }
+  ],
+
+  "services": [
+    {
+      "icon": "plane",
+      "title": { "uz": "Aviachiptalar", "ru": "Авиабилеты" },
+      "text": { "uz": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish.", "ru": "Прямые и стыковочные рейсы, в одну сторону или туда-обратно." }
+    },
+    {
+      "icon": "suitcase",
+      "title": { "uz": "Tur paketlar", "ru": "Турпакеты" },
+      "text": { "uz": "Parvoz, mehmonxona va transfer — bitta paketda.", "ru": "Перелёт, отель и трансфер — одним пакетом." }
+    },
+    {
+      "icon": "bed",
+      "title": { "uz": "Mehmonxonalar", "ru": "Отели" },
+      "text": { "uz": "Byudjet va talablaringizga mos joylashuv.", "ru": "Размещение под ваш бюджет и пожелания." }
+    },
+    {
+      "icon": "shield",
+      "title": { "uz": "Sayohat sugʻurtasi", "ru": "Страховка" },
+      "text": { "uz": "Safar davomida xotirjamlik uchun polis.", "ru": "Полис для спокойствия в поездке." }
+    }
+  ],
+
+  "steps": [
+    {
+      "title": { "uz": "Yozasiz yoki qoʻngʻiroq qilasiz", "ru": "Вы пишете или звоните" },
+      "text": { "uz": "Qayerga, qachon va necha kishi borishini ayting.", "ru": "Расскажите, куда, когда и сколько человек едет." }
+    },
+    {
+      "title": { "uz": "Variantlarni olasiz", "ru": "Получаете варианты" },
+      "text": { "uz": "Menejer mos reys va turlarni narxi bilan yuboradi.", "ru": "Менеджер присылает подходящие рейсы и туры с ценами." }
+    },
+    {
+      "title": { "uz": "Tanlaysiz va tasdiqlaysiz", "ru": "Выбираете и подтверждаете" },
+      "text": { "uz": "Eng maʼqul variantni tanlaysiz, biz rasmiylashtiramiz.", "ru": "Вы выбираете лучший вариант, мы оформляем." }
+    },
+    {
+      "title": { "uz": "Sayohatga chiqasiz", "ru": "Отправляетесь в путь" },
+      "text": { "uz": "Chipta va hujjatlar qoʻlingizda.", "ru": "Билеты и документы у вас на руках." }
+    }
+  ],
+
+  "faq": [
+    {
+      "q": { "uz": "Aviachiptani qanday buyurtma qilsam boʻladi?", "ru": "Как заказать авиабилет?" },
+      "a": {
+        "uz": "Telegramʼda yozing yoki qoʻngʻiroq qiling: qayerdan, qayerga, qaysi sanalarda va necha kishi uchun. Menejer mavjud reyslarni topib, narxini aytadi.",
+        "ru": "Напишите в Telegram или позвоните: откуда, куда, на какие даты и сколько пассажиров. Менеджер подберёт рейсы и назовёт цену."
+      }
+    },
+    {
+      "q": { "uz": "Chipta uchun qanday maʼlumotlar kerak?", "ru": "Какие данные нужны для билета?" },
+      "a": {
+        "uz": "Odatda har bir yoʻlovchining pasportdagi ism-familiyasi (lotin harflarida), tugʻilgan sanasi, pasport raqami va amal qilish muddati. Aniq roʻyxatni menejer aytadi.",
+        "ru": "Обычно для каждого пассажира: имя и фамилия латиницей как в паспорте, дата рождения, номер паспорта и срок его действия. Точный список подскажет менеджер."
+      }
+    },
+    {
+      "q": { "uz": "Tur narxiga nimalar kiradi?", "ru": "Что входит в стоимость тура?" },
+      "a": {
+        "uz": "Odatda parvoz, mehmonxona va transfer. Ovqatlanish turi, sugʻurta va ekskursiyalar paketga qarab farq qiladi — taklifda hammasi alohida koʻrsatiladi.",
+        "ru": "Обычно перелёт, отель и трансфер. Тип питания, страховка и экскурсии зависят от пакета — в предложении всё указывается отдельно."
+      }
+    },
+    {
+      "q": { "uz": "Chiptani qaytarish yoki almashtirish mumkinmi?", "ru": "Можно ли вернуть или обменять билет?" },
+      "a": {
+        "uz": "Bu aviakompaniya va tarif shartlariga bogʻliq. Sotib olishdan oldin menejer qaytarish va almashtirish shartlarini tushuntiradi.",
+        "ru": "Это зависит от авиакомпании и условий тарифа. До покупки менеджер объяснит условия возврата и обмена."
+      }
+    },
+    {
+      "q": { "uz": "Viza kerakmi?", "ru": "Нужна ли виза?" },
+      "a": {
+        "uz": "Talablar mamlakat va fuqarolikka qarab farq qiladi va vaqti-vaqti bilan oʻzgaradi. Yoʻnalishni tanlaganingizda amaldagi talablar haqida aytib beramiz.",
+        "ru": "Требования зависят от страны и гражданства и периодически меняются. Когда вы выберете направление, расскажем об актуальных требованиях."
+      }
+    },
+    {
+      "q": { "uz": "Toʻlov qanday amalga oshiriladi?", "ru": "Как происходит оплата?" },
+      "a": { "uz": "", "ru": "" }
+    }
+  ],
+
+  "ui": {
+    "uz": {
+      "meta_title_home": "ConTur — aviachiptalar va turlar Toshkentdan",
+      "meta_desc_home": "Aviachiptalar, tur paketlar, mehmonxona bron qilish va sayohat sugʻurtasi. Toshkentdan Turkiya, BAA, Misr, Tailand va boshqa yoʻnalishlarga.",
+      "meta_title_dest": "{to} turlar va aviachiptalar — ConTur",
+      "nav_label": "Asosiy menyu",
+      "nav_dest": "Yoʻnalishlar",
+      "nav_services": "Xizmatlar",
+      "nav_how": "Qanday ishlaymiz",
+      "nav_faq": "Savollar",
+      "nav_contacts": "Aloqa",
+      "nav_menu": "Menyuni ochish",
+      "lang_other_code": "RU",
+      "lang_other_label": "Русская версия",
+      "cta_write": "Telegramʼda yozish",
+      "cta_short": "Yozish",
+      "cta_call": "Qoʻngʻiroq qilish",
+      "skip": "Asosiy qismga oʻtish",
+      "new_tab": "(yangi oynada)",
+
+      "hero_kicker": "Air tickets & travel agency",
+      "hero_line1": "Aviachiptalar va turlar",
+      "hero_line2": "Toshkentdan",
+      "hero_text": "Yoʻnalish va sanalarni yozing — menejer mos reyslar, turlar va mehmonxonalarni topib, narxini aytadi.",
+      "hero_dest_btn": "Yoʻnalishlar",
+      "hero_call_prefix": "yoki qoʻngʻiroq qiling:",
+
+      "offers_title": "Hozirgi takliflar",
+      "offers_text": "Narxlar bir kishi uchun koʻrsatilgan va sanaga qarab oʻzgarishi mumkin.",
+      "price_from": "{price} dan",
+      "offers_ask": "Batafsil soʻrash",
+
+      "dest_title": "Mashhur yoʻnalishlar",
+      "dest_text": "Yoʻnalishni tanlang — mashhur joylar, mavsum va xizmatlar haqida maʼlumot oching.",
+      "filter_label": "Dam olish turi",
+      "filter_all": "Hammasi",
+      "filter_sea": "Dengiz",
+      "filter_city": "Shaharlar",
+      "filter_family": "Oilaviy",
+      "filter_adventure": "Tabiat va sarguzasht",
+      "filter_status": "Koʻrsatilmoqda: {n} ta yoʻnalish",
+      "dest_more": "Batafsil",
+      "dest_missing": "Kerakli yoʻnalish roʻyxatda yoʻqmi?",
+      "dest_missing_btn": "Soʻrab koʻring",
+
+      "flight_kicker": "Aviachiptalar",
+      "flight_title": "Toshkentdan dunyoning istalgan nuqtasiga",
+      "flight_text": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish. Yoʻnalish, sana va yoʻlovchilar sonini yozing.",
+      "flight_btn": "Chipta soʻrash",
+      "flight_from": "Toshkent",
+      "flight_to": "Siz tanlagan shahar",
+
+      "services_title": "Xizmatlar",
+      "services_text": "Bitta murojaatda — chipta, tur, mehmonxona va sugʻurta.",
+      "how_title": "Qanday ishlaymiz",
+
+      "about_title": "ConTur haqida",
+      "about_since": "{year}-yildan beri",
+      "about_license": "Litsenziya № {n}",
+
+      "reviews_title": "Mijozlarimiz fikri",
+
+      "faq_title": "Koʻp beriladigan savollar",
+      "faq_more": "Javob topmadingizmi?",
+
+      "contacts_title": "Aloqa",
+      "contacts_text": "Qoʻngʻiroq qiling yoki Telegramʼda yozing — sizga qulay usulda javob beramiz.",
+      "c_phone": "Telefon",
+      "c_address": "Manzil",
+      "c_hours": "Ish vaqti",
+      "c_open_tg": "Telegramni ochish",
+      "c_open_ig": "Instagramni ochish",
+      "c_open_wa": "WhatsAppʼda yozish",
+      "c_scan": "Telefon kamerasi bilan skanerlang",
+      "c_map": "Xaritada",
+
+      "form_title": "Ariza qoldiring",
+      "form_text": "Maʼlumotlaringizni qoldiring — menejer siz bilan bogʻlanadi.",
+      "form_name": "Ismingiz",
+      "form_phone": "Telefon raqamingiz",
+      "form_dest": "Yoʻnalish",
+      "form_dest_any": "Hali tanlamadim",
+      "form_dates": "Taxminiy sanalar",
+      "form_dates_ph": "masalan, 10–20 iyun",
+      "form_msg": "Izoh",
+      "form_submit": "Yuborish",
+      "form_sending": "Yuborilmoqda…",
+      "form_ok": "Rahmat! Arizangiz qabul qilindi, tez orada bogʻlanamiz.",
+      "form_err": "Yuborib boʻlmadi. Iltimos, Telegramʼda yozing yoki qoʻngʻiroq qiling.",
+      "form_invalid": "Iltimos, ism va telefon raqamini toʻgʻri kiriting.",
+
+      "footer_about": "Aviachiptalar va turistik xizmatlar. Toshkent.",
+      "footer_nav": "Sahifa",
+      "footer_dest": "Yoʻnalishlar",
+      "footer_contacts": "Aloqa",
+      "footer_rights": "Barcha huquqlar himoyalangan.",
+      "footer_legal": "Litsenziat: {name}",
+
+      "crumb_home": "Bosh sahifa",
+      "dest_places": "Mashhur joylar",
+      "dest_season": "Qachon borgan maʼqul",
+      "dest_help": "Nimalarda yordam beramiz",
+      "dest_offers": "Ushbu yoʻnalish boʻyicha takliflar",
+      "dest_cta_title": "{to} sayohat rejalashtiryapsizmi?",
+      "dest_cta_text": "Sanalar va yoʻlovchilar sonini yozing — mos variantlarni taklif qilamiz.",
+      "dest_other": "Boshqa yoʻnalishlar",
+      "dest_back": "Barcha yoʻnalishlar",
+
+      "nf_title": "Sahifa topilmadi",
+      "nf_text": "Bu sahifa mavjud emas yoki koʻchirilgan.",
+      "nf_btn": "Bosh sahifaga qaytish"
+    },
+    "ru": {
+      "meta_title_home": "ConTur — авиабилеты и туры из Ташкента",
+      "meta_desc_home": "Авиабилеты, турпакеты, бронирование отелей и страхование путешествий. Из Ташкента в Турцию, ОАЭ, Египет, Таиланд и другие страны.",
+      "meta_title_dest": "Туры и авиабилеты {to} — ConTur",
+      "nav_label": "Главное меню",
+      "nav_dest": "Направления",
+      "nav_services": "Услуги",
+      "nav_how": "Как мы работаем",
+      "nav_faq": "Вопросы",
+      "nav_contacts": "Контакты",
+      "nav_menu": "Открыть меню",
+      "lang_other_code": "UZ",
+      "lang_other_label": "Oʻzbekcha versiya",
+      "cta_write": "Написать в Telegram",
+      "cta_short": "Написать",
+      "cta_call": "Позвонить",
+      "skip": "Перейти к основному содержанию",
+      "new_tab": "(в новой вкладке)",
+
+      "hero_kicker": "Air tickets & travel agency",
+      "hero_line1": "Авиабилеты и туры",
+      "hero_line2": "из Ташкента",
+      "hero_text": "Напишите направление и даты — менеджер подберёт рейсы, туры и отели и назовёт стоимость.",
+      "hero_dest_btn": "Направления",
+      "hero_call_prefix": "или позвоните:",
+
+      "offers_title": "Актуальные предложения",
+      "offers_text": "Цены указаны за одного человека и могут меняться в зависимости от дат.",
+      "price_from": "от {price}",
+      "offers_ask": "Узнать подробнее",
+
+      "dest_title": "Популярные направления",
+      "dest_text": "Выберите направление — узнайте о популярных местах, сезоне и услугах.",
+      "filter_label": "Тип отдыха",
+      "filter_all": "Все",
+      "filter_sea": "Море",
+      "filter_city": "Города",
+      "filter_family": "Для семьи",
+      "filter_adventure": "Природа и приключения",
+      "filter_status": "Показано направлений: {n}",
+      "dest_more": "Подробнее",
+      "dest_missing": "Нужного направления нет в списке?",
+      "dest_missing_btn": "Спросите нас",
+
+      "flight_kicker": "Авиабилеты",
+      "flight_title": "Из Ташкента в любую точку мира",
+      "flight_text": "Прямые рейсы и с пересадками, в одну сторону или туда-обратно. Напишите направление, даты и количество пассажиров.",
+      "flight_btn": "Запросить билет",
+      "flight_from": "Ташкент",
+      "flight_to": "Ваш город",
+
+      "services_title": "Услуги",
+      "services_text": "В одном обращении — билеты, тур, отель и страховка.",
+      "how_title": "Как мы работаем",
+
+      "about_title": "О ConTur",
+      "about_since": "с {year} года",
+      "about_license": "Лицензия № {n}",
+
+      "reviews_title": "Отзывы клиентов",
+
+      "faq_title": "Частые вопросы",
+      "faq_more": "Не нашли ответ?",
+
+      "contacts_title": "Контакты",
+      "contacts_text": "Позвоните или напишите в Telegram — ответим так, как вам удобно.",
+      "c_phone": "Телефон",
+      "c_address": "Адрес",
+      "c_hours": "Время работы",
+      "c_open_tg": "Открыть Telegram",
+      "c_open_ig": "Открыть Instagram",
+      "c_open_wa": "Написать в WhatsApp",
+      "c_scan": "Отсканируйте камерой телефона",
+      "c_map": "На карте",
+
+      "form_title": "Оставьте заявку",
+      "form_text": "Оставьте контакты — менеджер свяжется с вами.",
+      "form_name": "Ваше имя",
+      "form_phone": "Ваш телефон",
+      "form_dest": "Направление",
+      "form_dest_any": "Пока не выбрал(а)",
+      "form_dates": "Примерные даты",
+      "form_dates_ph": "например, 10–20 июня",
+      "form_msg": "Комментарий",
+      "form_submit": "Отправить",
+      "form_sending": "Отправляем…",
+      "form_ok": "Спасибо! Заявка принята, скоро свяжемся с вами.",
+      "form_err": "Не удалось отправить. Пожалуйста, напишите в Telegram или позвоните.",
+      "form_invalid": "Пожалуйста, укажите имя и корректный номер телефона.",
+
+      "footer_about": "Авиабилеты и туристические услуги. Ташкент.",
+      "footer_nav": "Навигация",
+      "footer_dest": "Направления",
+      "footer_contacts": "Контакты",
+      "footer_rights": "Все права защищены.",
+      "footer_legal": "Лицензиат: {name}",
+
+      "crumb_home": "Главная",
+      "dest_places": "Популярные места",
+      "dest_season": "Когда лучше ехать",
+      "dest_help": "Чем поможем",
+      "dest_offers": "Предложения по направлению",
+      "dest_cta_title": "Планируете поездку {to}?",
+      "dest_cta_text": "Напишите даты и количество путешественников — предложим подходящие варианты.",
+      "dest_other": "Другие направления",
+      "dest_back": "Все направления",
+
+      "nf_title": "Страница не найдена",
+      "nf_text": "Такой страницы нет или она была перемещена.",
+      "nf_btn": "На главную"
+    }
+  }
+}
