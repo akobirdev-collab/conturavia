@@ -1,0 +1,21 @@
+{
+  "_izoh": "Fotogalereya. Hozirgi rasmlar — Unsplash'dan olingan VAQTINCHALIK namunaviy rasmlar (kompaniyaning oʻz suratlari emas). Oʻz suratlaringiz bilan almashtiring va \"credit\" ni oʻchiring. category: travel | hotels | beaches | cities | landmarks",
+  "categories": {
+    "travel":    { "uz": "Sayohatlar", "ru": "Путешествия" },
+    "hotels":    { "uz": "Mehmonxonalar", "ru": "Отели" },
+    "beaches":   { "uz": "Plyajlar", "ru": "Пляжи" },
+    "cities":    { "uz": "Shaharlar", "ru": "Города" },
+    "landmarks": { "uz": "Diqqatga sazovor joylar", "ru": "Достопримечательности" }
+  },
+  "items": [
+    { "image": "unsplash:1574226780565-388f10f8121e", "category": "beaches",   "destination": "maldiv",    "credit": "Unsplash" },
+    { "image": "unsplash:1512453979798-5ea266f8880c", "category": "cities",    "destination": "baa",       "credit": "Unsplash" },
+    { "image": "unsplash:1568322445389-f64ac2515020", "category": "landmarks", "destination": "misr",      "credit": "Unsplash" },
+    { "image": "unsplash:1527838832700-5059252407fa", "category": "travel",    "destination": "turkiya",   "credit": "Unsplash" },
+    { "image": "unsplash:1552465011-b4e21bf6e79a",    "category": "beaches",   "destination": "tailand",   "credit": "Unsplash" },
+    { "image": "unsplash:1519451241324-20b4ea2c4220", "category": "travel",    "destination": "vyetnam",   "credit": "Unsplash" },
+    { "image": "unsplash:1472017053394-b29fded587cd", "category": "travel",    "destination": "malayziya", "credit": "Unsplash" },
+    { "image": "unsplash:1436491865332-7a61a109cc05", "category": "travel",    "caption": { "uz": "Parvoz", "ru": "Перелёт" }, "credit": "Unsplash" },
+    { "image": "unsplash:1537162998323-3d3675e0e87c", "category": "travel",    "caption": { "uz": "Sayohat", "ru": "Путешествие" }, "credit": "Unsplash" }
+  ]
+}

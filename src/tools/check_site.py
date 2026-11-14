@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Tayyor saytni tekshirish: ichki havolalar, rasmlar, takroriy ID, SEO teglari, JSON-LD.
+
+Ishlatish:
+    python3 src/tools/check_site.py            # dist/ ni tekshiradi
+    python3 src/tools/check_site.py preview    # preview/ ni tekshiradi
+Xato topilsa 1 kodi bilan tugaydi.
+"""
+import json
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.srcs, self.ids, self.imgs, self.ext = [], [], [], [], []
+        self.title = 0
+        self.desc = 0
+        self.h1 = 0
+        self.lang = None
+        self.ld = []
+        self._in_ld = False
+        self._buf = ""
+        self._svg = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+            if a.get("target") == "_blank":
+                self.ext.append((a["href"], a.get("rel", "")))
+        if tag == "link" and a.get("href") and a.get("rel") in ("stylesheet", "icon", "apple-touch-icon", "manifest"):
+            self.srcs.append(a["href"])
+        if tag == "script" and a.get("src"):
+            self.srcs.append(a["src"])
+        if tag == "img":
+            self.imgs.append(a)
+            if a.get("src"):
+                self.srcs.append(a["src"])
+        if tag == "image" and a.get("href"):
+            self.srcs.append(a["href"])
+        if tag == "svg":
+            self._svg += 1
+        if tag == "title" and not self._svg:   # SVG ichidagi <title> hisobga olinmaydi
+            self.title += 1
+        if tag == "meta" and a.get("name") == "description" and a.get("content"):
+            self.desc += 1
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._in_ld, self._buf = True, ""
+
+    def handle_data(self, data):
+        if self._in_ld:
+            self._buf += data
+
+    def handle_endtag(self, tag):
+        if tag == "svg":
+            self._svg -= 1
+        if tag == "script" and self._in_ld:
+            self.ld.append(self._buf)
+            self._in_ld = False
+
+
+def resolve(page_file: Path, base: Path, href: str):
+    u = urlparse(href)
+    if u.scheme or href.startswith(("#", "mailto:", "tel:", "//")):
+        return None
+    path = unquote(u.path)
+    if not path:
+        return None
+    target = (base / path.lstrip("/")) if path.startswith("/") else (page_file.parent / path)
+    if path.endswith("/"):
+        target = target / "index.html"
+    return target
+
+
+def main():
+    out = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "dist")
+    errors, warnings = [], []
+    pages = sorted(out.rglob("*.html"))
+    for f in pages:
+        rel = f.relative_to(out)
+        p = Page()
+        p.feed(f.read_text(encoding="utf-8"))
+        for href in p.links + p.srcs:
+            t = resolve(f, out, href)
+            if t is not None and not t.resolve().exists():
+                errors.append(f"{rel}: topilmadi → {href}")
+        dup = {i for i in p.ids if p.ids.count(i) > 1}
+        if dup:
+            errors.append(f"{rel}: takroriy id: {', '.join(sorted(dup))}")
+        if p.title != 1:
+            errors.append(f"{rel}: <title> soni {p.title}")
+        if not p.desc:
+            errors.append(f"{rel}: meta description yoʻq")
+        if p.h1 != 1:
+            errors.append(f"{rel}: <h1> soni {p.h1}")
+        if not p.lang:
+            errors.append(f"{rel}: <html lang> yoʻq")
+        for im in p.imgs:
+            if "alt" not in im:
+                errors.append(f"{rel}: alt atributisiz rasm {im.get('src', '')[:60]}")
+            if not (im.get("width") and im.get("height")):
+                warnings.append(f"{rel}: width/height yoʻq {im.get('src', '')[:60]}")
+        for href, r in p.ext:
+            if "noopener" not in r:
+                errors.append(f"{rel}: target=_blank havolada rel=noopener yoʻq → {href}")
+        for raw in p.ld:
+            try:
+                json.loads(raw.replace("<\\/", "</"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: JSON-LD xato: {exc}")
+    print(f"Tekshirildi: {len(pages)} ta sahifa ({out.name}/)")
+    for w in warnings:
+        print("  ! " + w)
+    for x in errors:
+        print("  ✗ " + x)
+    print("Natija: " + ("XATOLAR BOR" if errors else "hammasi joyida"))
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

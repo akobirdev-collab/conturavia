@@ -50,9 +50,11 @@ if (!empty($_POST['website'])) {
     respond(200, ['ok' => true]);
 }
 
-// Forma ochilgandan 3 soniya ichida yuborilsa — bot ehtimoli yuqori
+// Forma ochilgan vaqt (JS qoʻyadi). Yoʻq boʻlsa yoki 3 soniyadan tez yuborilsa — bot ehtimoli yuqori.
+// 24 soatdan eski sahifadan kelgan soʻrov ham rad etiladi.
 $ts = (int)($_POST['ts'] ?? 0);
-if ($ts > 0 && (time() * 1000 - $ts) < 3000) {
+$age = time() * 1000 - $ts;
+if ($ts <= 0 || $age < 3000 || $age > 86400000) {
     respond(429, ['ok' => false, 'error' => 'too_fast']);
 }
 
@@ -79,6 +81,10 @@ function field(string $key, int $max): string
     $v = trim((string)($_POST[$key] ?? ''));
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
     return mb_substr($v, 0, $max);
+}
+
+if (!function_exists('mb_substr')) {
+    respond(500, ['ok' => false, 'error' => 'mbstring_missing']);
 }
 
 $name = field('name', 80);

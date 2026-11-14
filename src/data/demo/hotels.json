@@ -1,0 +1,38 @@
+{
+  "_izoh": "DEMO mehmonxonalar — toʻqib chiqarilgan nomlar, faqat --demo rejimi uchun.",
+  "hotels": {
+    "namuna-resort-antaliya": {
+      "name": "Namuna Resort Antalya (demo)",
+      "stars": 5,
+      "city": { "uz": "Antaliya", "ru": "Анталья" },
+      "description": {
+        "uz": "Namunaviy tavsif: plyajning birinchi qatorida, bolalar klubi va suv parki bor.",
+        "ru": "Пример описания: первая линия пляжа, детский клуб и аквапарк."
+      },
+      "features": {
+        "uz": ["Plyajning birinchi qatori", "Bolalar klubi", "Basseyn"],
+        "ru": ["Первая линия пляжа", "Детский клуб", "Бассейн"]
+      },
+      "images": []
+    },
+    "namuna-hotel-dubay": {
+      "name": "Namuna Hotel Dubai (demo)",
+      "stars": 4,
+      "city": { "uz": "Dubay", "ru": "Дубай" },
+      "description": { "uz": "Namunaviy tavsif.", "ru": "Пример описания." },
+      "images": []
+    },
+    "namuna-resort-pxuket": {
+      "name": "Namuna Resort Phuket (demo)",
+      "stars": 4,
+      "city": { "uz": "Pxuket", "ru": "Пхукет" },
+      "images": []
+    },
+    "namuna-resort-xurgada": {
+      "name": "Namuna Resort Hurghada (demo)",
+      "stars": 5,
+      "city": { "uz": "Xurgada", "ru": "Хургада" },
+      "images": []
+    }
+  }
+}

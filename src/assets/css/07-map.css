@@ -1,0 +1,29 @@
+/* Yoʻnalishlar xaritasi (Toshkentdan) */
+.mapsec { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.mapsec__text p { margin: var(--s-4) 0 var(--s-6); font-size: var(--fs-md); color: #C9D6E8; }
+.rmap { position: relative; }
+.rmap__svg { width: 100%; height: auto; overflow: visible; }
+.rmap__arc { fill: none; stroke: var(--orange); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .85; transition: opacity .3s, stroke-width .3s; }
+.rmap__hub-ring { fill: rgba(254, 106, 0, .18); stroke: rgba(254, 106, 0, .55); stroke-width: 1.5; }
+.rmap__hub-dot { fill: var(--orange); stroke: #fff; stroke-width: 3; }
+.rmap__label { font-family: var(--font); font-size: 22px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: var(--navy-900); stroke-width: 6px; stroke-linejoin: round; }
+.rmap__label--hub { fill: var(--orange-300); }
+.rmap__pin { cursor: pointer; outline: none; }
+.rmap__halo { fill: rgba(255, 255, 255, 0); transition: fill .25s; }
+.rmap__dot { fill: #fff; stroke: var(--orange); stroke-width: 3; transition: r .25s var(--ease); }
+.rmap__pin:hover .rmap__halo, .rmap__pin:focus-visible .rmap__halo { fill: rgba(255, 255, 255, .22); }
+.rmap__pin:hover .rmap__dot, .rmap__pin:focus-visible .rmap__dot { r: 9px; fill: var(--orange); stroke: #fff; }
+.rmap__pin:focus-visible .rmap__label { text-decoration: underline; }
+.rmap__svg.has-hover .rmap__arc { opacity: .25; }
+.rmap__svg.has-hover .rmap__arc.is-active { opacity: 1; stroke-width: 3.4; }
+.rmap__note { margin-top: var(--s-3); font-size: var(--fs-xs); color: #8FA6C4; }
+@media (max-width: 960px) { .mapsec { grid-template-columns: minmax(0, 1fr); } }
+.rmap__list { display: none; }
+@media (max-width: 600px) {
+  .rmap__pins .rmap__label { display: none; }
+  .rmap__label--hub { font-size: 40px; stroke-width: 10px; }
+  .rmap__dot { stroke-width: 4; }
+  .rmap__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: var(--s-4); }
+  .rmap__list a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .07); color: #fff; font-weight: 700; font-size: var(--fs-sm); }
+  .rmap__list b { font-size: 12px; letter-spacing: .1em; color: var(--orange-300); }
+}

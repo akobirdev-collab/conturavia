@@ -1,0 +1,65 @@
+{
+  "_izoh": "Koʻp beriladigan savollar. Javobi boʻsh savol saytda koʻrinmaydi.",
+  "faq": [
+    {
+      "q": {
+        "uz": "Aviachiptani qanday buyurtma qilsam boʻladi?",
+        "ru": "Как заказать авиабилет?"
+      },
+      "a": {
+        "uz": "Telegramʼda yozing yoki qoʻngʻiroq qiling: qayerdan, qayerga, qaysi sanalarda va necha kishi uchun. Menejer mavjud reyslarni topib, narxini aytadi.",
+        "ru": "Напишите в Telegram или позвоните: откуда, куда, на какие даты и сколько пассажиров. Менеджер подберёт рейсы и назовёт цену."
+      }
+    },
+    {
+      "q": {
+        "uz": "Chipta uchun qanday maʼlumotlar kerak?",
+        "ru": "Какие данные нужны для билета?"
+      },
+      "a": {
+        "uz": "Odatda har bir yoʻlovchining pasportdagi ism-familiyasi (lotin harflarida), tugʻilgan sanasi, pasport raqami va amal qilish muddati. Aniq roʻyxatni menejer aytadi.",
+        "ru": "Обычно для каждого пассажира: имя и фамилия латиницей как в паспорте, дата рождения, номер паспорта и срок его действия. Точный список подскажет менеджер."
+      }
+    },
+    {
+      "q": {
+        "uz": "Tur narxiga nimalar kiradi?",
+        "ru": "Что входит в стоимость тура?"
+      },
+      "a": {
+        "uz": "Odatda parvoz, mehmonxona va transfer. Ovqatlanish turi, sugʻurta va ekskursiyalar paketga qarab farq qiladi — taklifda hammasi alohida koʻrsatiladi.",
+        "ru": "Обычно перелёт, отель и трансфер. Тип питания, страховка и экскурсии зависят от пакета — в предложении всё указывается отдельно."
+      }
+    },
+    {
+      "q": {
+        "uz": "Chiptani qaytarish yoki almashtirish mumkinmi?",
+        "ru": "Можно ли вернуть или обменять билет?"
+      },
+      "a": {
+        "uz": "Bu aviakompaniya va tarif shartlariga bogʻliq. Sotib olishdan oldin menejer qaytarish va almashtirish shartlarini tushuntiradi.",
+        "ru": "Это зависит от авиакомпании и условий тарифа. До покупки менеджер объяснит условия возврата и обмена."
+      }
+    },
+    {
+      "q": {
+        "uz": "Viza kerakmi?",
+        "ru": "Нужна ли виза?"
+      },
+      "a": {
+        "uz": "Talablar mamlakat va fuqarolikka qarab farq qiladi va vaqti-vaqti bilan oʻzgaradi. Yoʻnalishni tanlaganingizda amaldagi talablar haqida aytib beramiz.",
+        "ru": "Требования зависят от страны и гражданства и периодически меняются. Когда вы выберете направление, расскажем об актуальных требованиях."
+      }
+    },
+    {
+      "q": {
+        "uz": "Toʻlov qanday amalga oshiriladi?",
+        "ru": "Как происходит оплата?"
+      },
+      "a": {
+        "uz": "",
+        "ru": ""
+      }
+    }
+  ]
+}

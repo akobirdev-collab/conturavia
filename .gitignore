@@ -1,0 +1,8 @@
+# Demo koʻrinish — hostingga yuklanmaydi
+preview/
+# Telegram bot tokeni — hech qachon gitga qoʻshmang
+src/api/config.php
+# Python kesh
+__pycache__/
+*.pyc
+.DS_Store

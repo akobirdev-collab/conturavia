@@ -1,0 +1,388 @@
+{
+  "_izoh": "Turistik yoʻnalishlar (davlatlar). slug — sahifa manzili (lotin harflarida, masalan /turkiya/). Yangi davlat qoʻshish: docs/DATA.md",
+  "destinations": [
+    {
+      "slug": "turkiya",
+      "published": true,
+      "image": "unsplash:1527838832700-5059252407fa",
+      "iata": "IST",
+      "tags": [
+        "sea",
+        "city",
+        "family"
+      ],
+      "name": {
+        "uz": "Turkiya",
+        "ru": "Турция"
+      },
+      "to": {
+        "uz": "Turkiyaga",
+        "ru": "в Турцию"
+      },
+      "short": {
+        "uz": "Tarixiy shaharlar va iliq dengiz",
+        "ru": "Исторические города и тёплое море"
+      },
+      "about": {
+        "uz": "Turkiya — dengiz boʻyidagi dam olishni boy tarix bilan bir safarda birlashtirish mumkin boʻlgan yoʻnalish. Antaliya va Alanya kurortlari oilaviy dam olish uchun, Istanbul esa shahar sayohati uchun mashhur.",
+        "ru": "Турция — направление, где пляжный отдых легко совместить с богатой историей. Курорты Анталии и Алании популярны для семейного отдыха, а Стамбул — для городских поездок."
+      },
+      "places": {
+        "uz": [
+          "Istanbul",
+          "Antaliya",
+          "Alanya",
+          "Kappadokiya",
+          "Bodrum"
+        ],
+        "ru": [
+          "Стамбул",
+          "Анталья",
+          "Алания",
+          "Каппадокия",
+          "Бодрум"
+        ]
+      },
+      "season": {
+        "uz": "Dengiz mavsumi odatda maydan oktabrgacha davom etadi. Istanbul va Kappadokiyaga yil boʻyi borish mumkin.",
+        "ru": "Пляжный сезон обычно длится с мая по октябрь. Стамбул и Каппадокию можно посещать круглый год."
+      },
+      "season_short": {
+        "uz": "May–oktabr",
+        "ru": "Май–октябрь"
+      },
+      "map": {
+        "lat": 41.0,
+        "lon": 28.98,
+        "label": "top"
+      }
+    },
+    {
+      "slug": "maldiv",
+      "published": true,
+      "image": "unsplash:1574226780565-388f10f8121e",
+      "iata": "MLE",
+      "tags": [
+        "sea"
+      ],
+      "name": {
+        "uz": "Maldiv orollari",
+        "ru": "Мальдивы"
+      },
+      "to": {
+        "uz": "Maldiv orollariga",
+        "ru": "на Мальдивы"
+      },
+      "short": {
+        "uz": "Suv ustidagi villalar va firuza lagunalar",
+        "ru": "Виллы над водой и бирюзовые лагуны"
+      },
+      "about": {
+        "uz": "Maldiv orollari — firuza lagunalar, oq qumli plyajlar va suv ustidagi villalar. Asosiy dam olish turi — kurort orolidagi tinch hordiq, snorkeling va dayving.",
+        "ru": "Мальдивы — бирюзовые лагуны, белые пляжи и виллы над водой. Главный формат — спокойный отдых на острове-курорте, снорклинг и дайвинг."
+      },
+      "places": {
+        "uz": [
+          "Male",
+          "Shimoliy Male atolli",
+          "Janubiy Male atolli",
+          "Ari atolli",
+          "Baa atolli"
+        ],
+        "ru": [
+          "Мале",
+          "Северный Мале атолл",
+          "Южный Мале атолл",
+          "Атолл Ари",
+          "Атолл Баа"
+        ]
+      },
+      "season": {
+        "uz": "Eng quyoshli va quruq davr odatda noyabrdan aprelgacha. Dam olish yil boʻyi mumkin.",
+        "ru": "Самый солнечный и сухой период обычно с ноября по апрель. Отдыхать можно круглый год."
+      },
+      "season_short": {
+        "uz": "Noyabr–aprel",
+        "ru": "Ноябрь–апрель"
+      },
+      "map": {
+        "lat": 4.18,
+        "lon": 73.51,
+        "label": "right"
+      }
+    },
+    {
+      "slug": "misr",
+      "published": true,
+      "image": "unsplash:1568322445389-f64ac2515020",
+      "iata": "HRG",
+      "tags": [
+        "sea",
+        "family",
+        "adventure"
+      ],
+      "name": {
+        "uz": "Misr",
+        "ru": "Египет"
+      },
+      "to": {
+        "uz": "Misrga",
+        "ru": "в Египет"
+      },
+      "short": {
+        "uz": "Piramidalar va Qizil dengiz riflari",
+        "ru": "Пирамиды и рифы Красного моря"
+      },
+      "about": {
+        "uz": "Misr — Qizil dengiz kurortlari va qadimiy tarix. Xurgada va Sharm-ash-Shayx plyaj va dayving uchun, Qohira va Luksor esa piramidalar hamda ibodatxonalar uchun tanlanadi.",
+        "ru": "Египет — курорты Красного моря и древняя история. Хургаду и Шарм-эш-Шейх выбирают для пляжа и дайвинга, а Каир и Луксор — ради пирамид и храмов."
+      },
+      "places": {
+        "uz": [
+          "Xurgada",
+          "Sharm-ash-Shayx",
+          "Qohira va Giza",
+          "Luksor"
+        ],
+        "ru": [
+          "Хургада",
+          "Шарм-эш-Шейх",
+          "Каир и Гиза",
+          "Луксор"
+        ]
+      },
+      "season": {
+        "uz": "Qizil dengiz kurortlarida dam olish yil boʻyi mumkin; yoz oylari juda issiq boʻladi.",
+        "ru": "На курортах Красного моря отдыхают круглый год; летом очень жарко."
+      },
+      "season_short": {
+        "uz": "Yil boʻyi",
+        "ru": "Круглый год"
+      },
+      "map": {
+        "lat": 27.26,
+        "lon": 33.81,
+        "label": "left"
+      }
+    },
+    {
+      "slug": "baa",
+      "published": true,
+      "image": "unsplash:1512453979798-5ea266f8880c",
+      "iata": "DXB",
+      "tags": [
+        "city",
+        "family",
+        "sea"
+      ],
+      "name": {
+        "uz": "BAA",
+        "ru": "ОАЭ"
+      },
+      "to": {
+        "uz": "BAAga",
+        "ru": "в ОАЭ"
+      },
+      "short": {
+        "uz": "Zamonaviy Dubay, choʻl va plyajlar",
+        "ru": "Современный Дубай, пустыня и пляжи"
+      },
+      "about": {
+        "uz": "BAA — zamonaviy shaharlar, savdo markazlari, plyajlar va choʻl safarilari. Dubay qisqa sayohat va xarid uchun, Abu-Dabi va Ras-al-Xayma esa tinchroq dam olish uchun tanlanadi.",
+        "ru": "ОАЭ — современные города, торговые центры, пляжи и сафари по пустыне. Дубай выбирают для коротких поездок и шопинга, Абу-Даби и Рас-эль-Хайму — для более спокойного отдыха."
+      },
+      "places": {
+        "uz": [
+          "Dubay",
+          "Abu-Dabi",
+          "Sharja",
+          "Ras-al-Xayma"
+        ],
+        "ru": [
+          "Дубай",
+          "Абу-Даби",
+          "Шарджа",
+          "Рас-эль-Хайма"
+        ]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda oktyabrdan aprelgacha; yozda havo juda issiq.",
+        "ru": "Самый комфортный период обычно с октября по апрель; летом очень жарко."
+      },
+      "season_short": {
+        "uz": "Oktabr–aprel",
+        "ru": "Октябрь–апрель"
+      },
+      "map": {
+        "lat": 25.2,
+        "lon": 55.27,
+        "label": "bottom"
+      }
+    },
+    {
+      "slug": "vyetnam",
+      "published": true,
+      "image": "unsplash:1519451241324-20b4ea2c4220",
+      "iata": "CXR",
+      "tags": [
+        "sea",
+        "adventure"
+      ],
+      "name": {
+        "uz": "Vyetnam",
+        "ru": "Вьетнам"
+      },
+      "to": {
+        "uz": "Vyetnamga",
+        "ru": "во Вьетнам"
+      },
+      "short": {
+        "uz": "Ohaktosh qoyalar va mazali taomlar",
+        "ru": "Известняковые скалы и вкусная кухня"
+      },
+      "about": {
+        "uz": "Vyetnam — ohaktosh qoyali koʻrfazlar, tropik plyajlar va mashhur oshxona. Plyaj dam olishini tabiat va shaharlar boʻylab sayohat bilan birlashtirish qulay.",
+        "ru": "Вьетнам — бухты с известняковыми скалами, тропические пляжи и знаменитая кухня. Пляжный отдых удобно совместить с поездками по природе и городам."
+      },
+      "places": {
+        "uz": [
+          "Xalong koʻrfazi",
+          "Nyachang",
+          "Danang",
+          "Fukuok oroli",
+          "Xanoy"
+        ],
+        "ru": [
+          "Бухта Халонг",
+          "Нячанг",
+          "Дананг",
+          "Остров Фукуок",
+          "Ханой"
+        ]
+      },
+      "season": {
+        "uz": "Mavsum mintaqaga qarab farq qiladi: janubda quruq davr odatda dekabrdan aprelgacha. Aniq sanalar boʻyicha maslahat beramiz.",
+        "ru": "Сезон зависит от региона: на юге сухой период обычно с декабря по апрель. Подскажем по конкретным датам."
+      },
+      "season_short": {
+        "uz": "Dekabr–aprel",
+        "ru": "Декабрь–апрель"
+      },
+      "map": {
+        "lat": 12.0,
+        "lon": 109.2,
+        "label": "bottom"
+      }
+    },
+    {
+      "slug": "malayziya",
+      "published": true,
+      "image": "unsplash:1472017053394-b29fded587cd",
+      "iata": "KUL",
+      "tags": [
+        "city",
+        "adventure",
+        "sea"
+      ],
+      "name": {
+        "uz": "Malayziya",
+        "ru": "Малайзия"
+      },
+      "to": {
+        "uz": "Malayziyaga",
+        "ru": "в Малайзию"
+      },
+      "short": {
+        "uz": "Kuala-Lumpur va tropik orollar",
+        "ru": "Куала-Лумпур и тропические острова"
+      },
+      "about": {
+        "uz": "Malayziya — zamonaviy Kuala-Lumpur, tropik orollar va yomgʻir oʻrmonlari. Shahar sayohatini plyaj dam olishi bilan bitta safarda birlashtirish mumkin.",
+        "ru": "Малайзия — современный Куала-Лумпур, тропические острова и влажные леса. Городскую поездку легко совместить с пляжным отдыхом."
+      },
+      "places": {
+        "uz": [
+          "Kuala-Lumpur",
+          "Langkavi",
+          "Penang",
+          "Borneo (Sabah)"
+        ],
+        "ru": [
+          "Куала-Лумпур",
+          "Лангкави",
+          "Пенанг",
+          "Борнео (Сабах)"
+        ]
+      },
+      "season": {
+        "uz": "Havo yil boʻyi iliq; yomgʻirli davr qirgʻoqqa qarab farq qiladi.",
+        "ru": "Тепло круглый год; сезон дождей зависит от побережья."
+      },
+      "season_short": {
+        "uz": "Yil boʻyi",
+        "ru": "Круглый год"
+      },
+      "map": {
+        "lat": 3.14,
+        "lon": 101.69,
+        "label": "right"
+      }
+    },
+    {
+      "slug": "tailand",
+      "published": true,
+      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "iata": "BKK",
+      "tags": [
+        "sea",
+        "adventure",
+        "family"
+      ],
+      "name": {
+        "uz": "Tailand",
+        "ru": "Таиланд"
+      },
+      "to": {
+        "uz": "Tailandga",
+        "ru": "в Таиланд"
+      },
+      "short": {
+        "uz": "Orollar, ibodatxonalar va plyajlar",
+        "ru": "Острова, храмы и пляжи"
+      },
+      "about": {
+        "uz": "Tailand — orollar, ibodatxonalar, plyajlar va jonli shaharlar. Pxuket va Krabi plyaj uchun, Bangkok esa shahar va xaridlar uchun tanlanadi.",
+        "ru": "Таиланд — острова, храмы, пляжи и яркие города. Пхукет и Краби выбирают для пляжного отдыха, Бангкок — для города и шопинга."
+      },
+      "places": {
+        "uz": [
+          "Pxuket",
+          "Pattayya",
+          "Bangkok",
+          "Krabi",
+          "Samui oroli"
+        ],
+        "ru": [
+          "Пхукет",
+          "Паттайя",
+          "Бангкок",
+          "Краби",
+          "Остров Самуи"
+        ]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda noyabrdan martgacha.",
+        "ru": "Самый комфортный период обычно с ноября по март."
+      },
+      "season_short": {
+        "uz": "Noyabr–mart",
+        "ru": "Ноябрь–март"
+      },
+      "map": {
+        "lat": 13.75,
+        "lon": 100.5,
+        "label": "left"
+      }
+    }
+  ]
+}

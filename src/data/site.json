@@ -1,0 +1,61 @@
+{
+  "_izoh": "Sayt sozlamalari va aloqa maʼlumotlari. Boʻsh maydonlar saytda koʻrinmaydi. Oʻzgartirgandan keyin: python3 src/build.py",
+
+  "name": "ConTur",
+  "tagline": { "uz": "Air tickets & travel agency", "ru": "Air tickets & travel agency" },
+  "url": "",
+
+  "default_lang": "uz",
+  "languages": [
+    { "code": "uz", "short": "UZ", "label": "Oʻzbekcha", "locale": "uz_UZ" },
+    { "code": "ru", "short": "RU", "label": "Русский", "locale": "ru_RU" }
+  ],
+
+  "brand": {
+    "theme_color": "#00408B",
+    "logo": "assets/img/logo.svg",
+    "logo_white": "assets/img/logo-white.svg",
+    "logo_png": "assets/img/logo.png",
+    "og_image": "assets/img/og-image.jpg"
+  },
+
+  "hub": {
+    "iata": "TAS",
+    "name": { "uz": "Toshkent", "ru": "Ташкент" },
+    "lat": 41.26,
+    "lon": 69.28
+  },
+
+  "navigation": ["home", "tours", "destinations", "services", "about", "gallery", "contacts"],
+
+  "contacts": {
+    "phone": "+998507810550",
+    "phone_display": "+998 50 781 05 50",
+    "telegram": "conturavia_uz",
+    "instagram": "conturavia.uz",
+    "whatsapp": "",
+    "email": "",
+    "city": { "uz": "Toshkent", "ru": "Ташкент" },
+    "address": { "uz": "", "ru": "" },
+    "hours": { "uz": "", "ru": "" },
+    "map_embed_url": "",
+    "map_link": ""
+  },
+
+  "social": [],
+
+  "analytics": {
+    "google_tag_id": "",
+    "yandex_metrica_id": ""
+  },
+
+  "lead_form": {
+    "enabled": false,
+    "endpoint": "api/lead.php"
+  },
+
+  "images": {
+    "hero": "unsplash:1537162998323-3d3675e0e87c",
+    "flight": "unsplash:1436491865332-7a61a109cc05"
+  }
+}

@@ -1,0 +1,134 @@
+# ConTur — qayta ishlash hisoboti
+
+Sana: 2026-11-14. Arxitektura saqlandi: **Python generator → statik HTML/CSS/JS**, kutubxonalarsiz, framework'siz.
+Oldingi holat tahlili: [`AUDIT.md`](AUDIT.md). Maʼlumotlar maʼlumotnomasi: [`DATA.md`](DATA.md).
+
+## 1. Sahifalar
+
+| Sahifa | Holat | Izoh |
+|---|---|---|
+| Bosh sahifa `/`, `/ru/` | qayta yaratildi | Hero + "uchish tablosi", yoʻnalishlar, tur paketlari, xarita, xizmatlar, qadamlar, FAQ, aloqa bandi |
+| Tur paketlari `/turlar/` | **yangi** | Davlat filtri, narx/davomiylik boʻyicha saralash, URL parametrlari (`?country=turkiya&sort=price-asc`) |
+| Tur sahifasi `/turlar/<slug>/` | **yangi** | Galereya, mehmonxona, dastur, kiradi/kirmaydi, shartlar, sanalar, narx bloki, aloqa tugmalari |
+| Yoʻnalishlar `/yonalishlar/` | **yangi** | Dam olish turi filtri, interaktiv xarita |
+| Davlat sahifasi `/turkiya/` … (7 ta) | yangilandi | Mavsum, joylar, shu davlat turlari, fotosuratlar, oʻxshash yoʻnalishlar |
+| Xizmatlar `/xizmatlar/` | **yangi** | Faqat mavjud 4 xizmat (tasdiqlanmagan xizmat qoʻshilmadi) |
+| Biz haqimizda `/biz-haqimizda/` | **yangi** | Tarix, missiya, litsenziya, jamoa, ofis, hamkorlar — maʼlumot kelganda avtomatik chiqadi |
+| Fotogalereya `/galereya/` | **yangi** | Turkum filtri, lightbox |
+| Aloqa `/aloqa/` | **yangi** | Telefon, Telegram/Instagram (QR desktopda), WhatsApp/email/manzil/xarita — kiritilsa |
+| 404 | yangilandi | Header/footer bilan, UZ+RU |
+
+Production: **29 sahifa** (tur paketlari kiritilgach koʻpayadi). Demo (`--demo`): 37 sahifa.
+
+## 2. Qoʻshilgan funksiyalar
+
+- Tur paketlari katalogi: davlat boʻyicha filtr (son bilan), narx va davomiylik boʻyicha saralash, natijalar soni (ekran oʻqigichlar uchun `aria-live`), "hech narsa topilmadi" holati, holat URL da saqlanadi.
+- Tur batafsil sahifasi: rasm mozaikasi + lightbox, mehmonxona (yulduzlar, xona, ovqatlanish), kunlik dastur, kiradi/kirmaydi, muhim shartlar, joʻnash sanalari (oʻtganlari avtomatik yashiriladi), narx bloki (narx asosi, yangilangan sana), oʻxshash turlar.
+- Lightbox: oldingi/keyingi, klaviatura (← → Esc, Tab fokus ichida), mobil swipe, qoʻshni rasmlarni oldindan yuklash, yopilganda fokus qaytadi, filtrlangan rasmlar oʻtkazib yuboriladi.
+- Interaktiv xarita: Toshkentdan 7 yoʻnalishga marshrut, pin → davlat sahifasi, hover/fokusda marshrut ajraladi; mobilda havolalar roʻyxati.
+- Mobil pastki aloqa paneli (Qoʻngʻiroq + Telegram), kontentni yopmaydi (body pastida joy qoldiriladi).
+- Header: barcha sahifalarda bir xil, aktiv sahifa belgisi, UZ/RU almashtirgich (aynan shu sahifaning boshqa tildagi versiyasiga olib boradi), bosh sahifada shaffof → scroll'da oq, mobil menyu (Esc, fokus tuzogʻi).
+- Demo rejim (`--demo` → `preview/`): toʻqib chiqarilgan namunaviy turlar bilan dizaynni koʻrish; yetishmayotgan kompaniya maʼlumotlari sariq belgi bilan koʻrsatiladi; `noindex`, robots `Disallow: /`.
+- Generator: maʼlumotlar 9 ta mantiqiy JSON faylga + 2 ta tarjima fayliga ajratildi; toʻliq validatsiya (tushunarli xabarlar, JSON sintaksis xatosida qator/ustun va maslahat); UZ/RU kalitlari mosligini tekshirish; `--check`, `--strict`, `--url`, `--out`.
+- `tools/check_site.py` — ichki havolalar, rasmlar, takroriy ID, title/description/h1, alt, `rel=noopener`, JSON-LD tekshiruvi.
+- `tools/optimize_images.py` — oʻz rasmlaridan WebP variantlar (480–1600 px); build ularni avtomatik `srcset` ga qoʻshadi.
+
+## 3. UI/UX oʻzgarishlari
+
+Dizayn tizimi (`src/assets/css/01-tokens.css`): brend ranglari logodan saqlandi — navy `#00408B`, orange `#FE6A00`; Manrope bitta shrift; 4px asosidagi oraliqlar; radius ierarxiyasi (media 28 → karta 20 → element 14); breakpointlar 600 / 960 / 1100.
+
+- Asosiy motiv — aviabilet va aeroport tilida: hero'dagi "Toshkentdan" uchish tablosi (IATA kodlar + mavsum), tur kartalari bilet koʻrinishida (perforatsiya, narx "stub" qismida), "TAS → IST" yoʻnalish kodlari, Toshkentdan marshrut xaritasi.
+- Katta, toʻliq ekranli hero rasm, premium overlay, ikkita CTA.
+- Sahifa sarlavhalarida xarita nuqtalari (brend uchun yagona fon).
+- Kontrast tekshirildi (WCAG AA): asosiy juftliklar 5.3:1 dan yuqori; mobil Telegram tugmasi rangi 4.5:1 ga moslandi.
+- Semantik HTML, skip-link, `aria-current`, `aria-pressed`, `aria-live`, klaviatura bilan toʻliq boshqaruv, koʻrinadigan fokus.
+- Barcha rasmlarda `width`/`height` (CLS yoʻq), `alt`, `loading="lazy"` (hero — `eager` + `preload`).
+
+## 4. Animatsiyalar
+
+Faqat `transform` va `opacity`; kutubxona yoʻq; cheksiz aylanuvchi element yoʻq; `prefers-reduced-motion` da oʻchadi; mobilda yengillashtirilgan.
+
+1. Hero: tag, sarlavha qatorlari, matn, tugmalar, tablo ketma-ket chiqadi; fon rasmi bir marta yengil "joylashadi" (2,6 s).
+2. Scroll reveal (`IntersectionObserver`) — boʻlim sarlavhalari va bloklar.
+3. Xarita: marshrut chiziqlari bir marta chiziladi, pinlar ketma-ket paydo boʻladi.
+4. Hover: yoʻnalish kartalari (rasm zoom, strelka), tur kartalari (koʻtarilish + soya), tugmalar, galereya (zoom + izoh).
+5. Lightbox: ochilish (fade), rasm almashishi (fade + scale).
+6. Filtr: koʻrsatilgan kartalar yumshoq kirib keladi.
+7. Header shaffof → oq, mobil menyu, FAQ strelkasi, suzuvchi tugma.
+
+**Olib tashlandi:** cheksiz uchuvchi samolyot (`repeatCount="indefinite"`) va cheksiz shtrix animatsiyasi.
+
+## 5. SEO
+
+- Har sahifada: oʻz `title`, `description`, Open Graph, Twitter, `og:locale` + alternate, favicon, manifest.
+- `site.url` kiritilganda: canonical, `hreflang` (uz, ru, x-default), `og:url`, `sitemap.xml` (xhtml:link alternate bilan). `--url https://contur.uz` bilan tekshirildi: 28 URL, XML toʻgʻri.
+- Faqat ikkala tilda mavjud sahifalar uchun hreflang; bitta tildagi tur — faqat oʻz tilida.
+- schema.org: TravelAgency (Organization), WebSite, BreadcrumbList (ichki sahifalar), TouristDestination (davlatlar), FAQPage (faqat bosh sahifada, haqiqiy FAQ bilan), TouristTrip + Offer (faqat narx, valyuta va sana toʻgʻri boʻlsa), AboutPage, ContactPage. Litsenziya/yuridik nom/STIR faqat kiritilganda.
+- `robots.txt` (`/api/` yopiq, sitemap havolasi). Demo turlar sitemap'ga kirmaydi va `noindex`.
+- Tushunarli lotincha URL'lar.
+
+## 6. Tezlik va xavfsizlik
+
+- Bitta CSS (58 KB, ~12 KB gzip) va bitta JS (20 KB) — versiya hash bilan uzoq keshlanadi.
+- Rasmlar `srcset`/`sizes` bilan; Unsplash CDN avtomatik WebP/AVIF beradi; lokal rasmlar uchun WebP variantlar.
+- `.htaccess`: Content-Security-Policy (analitika va xarita sozlamalariga qarab **avtomatik** hosil qilinadi), nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, kesh, gzip.
+- Inline skriptlar olib tashlandi (analitika `main.js` ichiga koʻchdi) — CSP `script-src 'self'` bilan ishlaydi.
+- Tashqi havolalar `rel="noopener noreferrer"`. Barcha matnlar HTML-ekranlangan; JSON-LD ichida `</script>` ekranlanadi.
+- Bot tokeni hech qachon frontendga chiqmaydi. `lead.php` kuchaytirildi: `ts` maydoni majburiy (avval yuborilmasa tekshiruv oʻtkazib yuborilardi), 24 soatlik muddat, `mbstring` tekshiruvi.
+- Forma bronlash emas va **oʻchiq** qoldi.
+
+## 7. Test natijalari
+
+| Test | Natija |
+|---|---|
+| `python3 src/build.py` (production) | ✓ 29 sahifa, 0 xato |
+| `python3 src/build.py --demo` | ✓ 37 sahifa, 0 xato |
+| `check_site.py` (dist + preview) | ✓ barcha ichki havolalar, rasmlar, ID, title/h1, alt, JSON-LD |
+| Validatsiya: buzilgan JSON, notoʻgʻri tur (11 xil xato), yetishmagan tarjima kaliti | ✓ aniq xabar, build toʻxtaydi |
+| Gorizontal scroll: 320 px (12 sahifa), 375 (9), 1440 (11), 390 / 430 / 768 / 1024 / 1920 (4 tadan asosiy sahifa) | ✓ hech birida yoʻq |
+| Brauzer interaktiv testlari (Chromium/Playwright) — filtr, saralash, URL holati, lightbox (klaviatura, fokus, turkum), mobil menyu, header, reduced-motion, `file://` | ✓ 32/32 |
+| JavaScript konsol xatolari | ✓ yoʻq (test muhitida Google Fonts ataylab bloklangan) |
+| CSP sarlavhasi bilan sahifalar | ✓ buzilish yoʻq |
+| `node --check main.js`, `php -l` | ✓ |
+| `lead.php` (PHP built-in server): GET→405, configsiz→500, ts yoʻq/tez→429, honeypot, notoʻgʻri maydon→422, limit→429 | ✓ |
+| Kontrast (WCAG AA) | ✓ (bitta juftlik tuzatildi) |
+
+**Tekshirilmagan (bu muhitda imkon boʻlmadi):**
+- Haqiqiy Unsplash rasmlari — sandboxda internet yoʻq; maket rasmlar oʻrniga gradient zaglushkalar bilan tekshirildi. Rasm IDlari oldingi loyihadan oʻzgarmagan.
+- Google Fonts yuklanishi (tizim shrifti bilan tekshirildi).
+- Safari, Firefox va haqiqiy telefonlar (faqat Chromium emulyatsiyasi).
+- Apache'da `.htaccess` ning amalda ishlashi, haqiqiy Telegram botga yuborish, Lighthouse balli.
+
+## 8. Ishga tushirish va hosting
+
+README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/build.py` → `dist/` ichidagi hamma narsani (`.htaccess` bilan) hostingga yuklash.
+
+## 9. Loyiha egasidan olinishi kerak boʻlgan maʼlumotlar
+
+| # | Maʼlumot | Qayerga |
+|---|---|---|
+| 1 | Domen | `site.json → url` |
+| 2 | Ofis manzili (UZ/RU), ish vaqti, xarita havolasi | `site.json → contacts` |
+| 3 | WhatsApp, email (agar bor boʻlsa), boshqa ijtimoiy tarmoqlar | `site.json → contacts, social` |
+| 4 | Kompaniya haqida matn, tarix, maqsad | `company.json` |
+| 5 | Tashkil topgan yil, yuridik nom, litsenziya (raqam, kim bergan, sana), STIR | `company.json` |
+| 6 | Afzalliklar (faqat tasdiqlangan), haqiqiy raqamlar (mijozlar soni va h.k.) | `company.json → advantages, stats` |
+| 7 | Jamoa (ism, lavozim, rasm — ruxsat bilan), ofis rasmlari | `company.json → team, office_photos` |
+| 8 | Hamkorlar (logolardan foydalanish ruxsati bilan) | `company.json → partners` |
+| 9 | Haqiqiy tur paketlari: narx, valyuta, narx asosi, sana, mehmonxona, ovqatlanish, kiradi/kirmaydi, shartlar | `tours.json`, `hotels.json` |
+| 10 | Kompaniyaning oʻz suratlari (sayohatlar, mehmonxonalar) — Unsplash namunalarini almashtirish uchun | `gallery.json`, `assets/img/` |
+| 11 | Mijozlar sharhlari — yozma ruxsat bilan | `reviews.json` |
+| 12 | "Toʻlov qanday amalga oshiriladi?" savoliga javob | `faq.json` |
+| 13 | Qoʻshimcha xizmatlar tasdigʻi: viza yordami, transfer, ekskursiyalar, ichki turizm | `services.json` |
+| 14 | Google Analytics / Yandex Metrika ID | `site.json → analytics` |
+| 15 | Logoning asl vektor fayli (dizaynerdan) | `assets/img/logo*.svg` |
+| 16 | Har bir davlat uchun koʻrsatilgan aeroport kodi (IST, MLE, HRG, DXB, CXR, KUL, BKK) maʼqulmi | `destinations.json → iata` |
+| 17 | Ariza formasi kerakmi (PHP hosting + bot tokeni) | `site.json → lead_form` |
+
+## 10. Tugallanmagan / cheklovlar
+
+- **Tur paketlari boʻsh** — haqiqiy takliflar kelmaguncha soxta paket chop etilmaydi; katalogda "menejerdan soʻrang" bloki chiqadi. Barcha funksiyalar demo maʼlumotlarda sinovdan oʻtgan.
+- **Xarita sxematik**: quruqlik konturlari qoʻlda soddalashtirilgan (~1° aniqlik), chunki muhitda geografik maʼlumotlar yoʻq edi. Pinlar haqiqiy koordinatalarda; xarita ostida "Sxematik xarita" deb yozilgan.
+- **Rasmlar** hozircha Unsplash CDN dan (vaqtinchalik, galereyada "Foto: Unsplash"). Internetli kompyuterda `fetch_images.py` bilan lokal qilish yoki oʻz suratlari bilan almashtirish kerak.
+- Shrift Google Fonts'dan yuklanadi; xohlansa lokal (self-host) qilish mumkin (CSP ham moslashtiriladi).
+- Bosh sahifa va ichki sahifalarning `og:image` i umumiy (`og-image.jpg`); davlat va tur sahifalarida oʻz rasmi.

@@ -1,0 +1,145 @@
+{
+  "_izoh": "DEMO tur paketlari — FAQAT 'python3 src/build.py --demo' rejimi uchun (preview/ papkasi). Bu maʼlumotlar TOʻQIB CHIQARILGAN: narxlar, mehmonxonalar va sanalar haqiqiy emas. Hostingga chiqmaydi. Haqiqiy tur qoʻshishda shu tuzilmani src/data/tours.json ga koʻchiring.",
+  "tours": [
+    {
+      "slug": "antaliya-7-kecha-namuna",
+      "published": true,
+      "featured": true,
+      "destination": "turkiya",
+      "city": { "uz": "Antaliya", "ru": "Анталья" },
+      "title": { "uz": "Antaliya: dengiz boʻyida 7 kecha", "ru": "Анталья: 7 ночей у моря" },
+      "summary": { "uz": "Oilaviy dam olish uchun plyaj boʻyidagi mehmonxona, hammasi kiritilgan.", "ru": "Отель на первой линии для семейного отдыха, всё включено." },
+      "description": {
+        "uz": "Bu namunaviy paket tur sahifasi qanday koʻrinishini koʻrsatish uchun yaratilgan. Haqiqiy paketda bu yerda mehmonxona joylashuvi, plyaj, bolalar uchun sharoitlar va reys tafsilotlari yoziladi.",
+        "ru": "Этот демонстрационный пакет создан, чтобы показать, как выглядит страница тура. В реальном пакете здесь описываются расположение отеля, пляж, условия для детей и детали перелёта."
+      },
+      "nights": 7,
+      "days": 8,
+      "price": 690,
+      "currency": "USD",
+      "price_basis": "per_person_dbl",
+      "price_note": { "uz": "Aviachipta narxga kiritilgan.", "ru": "Авиаперелёт включён в стоимость." },
+      "price_updated": "2026-11-10",
+      "departures": ["2026-12-06", "2026-12-13", "2027-01-10"],
+      "hotel": "namuna-resort-antaliya",
+      "room": { "uz": "Standart xona, bogʻ manzarasi", "ru": "Стандартный номер с видом на сад" },
+      "meal": "AI",
+      "includes": {
+        "uz": ["Toshkent — Antaliya — Toshkent aviachiptasi", "Mehmonxonada 7 kecha", "Hammasi kiritilgan ovqatlanish", "Aeroport — mehmonxona transferi", "Tibbiy sugʻurta"],
+        "ru": ["Авиабилеты Ташкент — Анталья — Ташкент", "7 ночей в отеле", "Питание «всё включено»", "Трансфер аэропорт — отель", "Медицинская страховка"]
+      },
+      "excludes": {
+        "uz": ["Ekskursiyalar", "Shaxsiy xarajatlar"],
+        "ru": ["Экскурсии", "Личные расходы"]
+      },
+      "itinerary": [
+        { "title": { "uz": "Uchib kelish", "ru": "Прилёт" }, "text": { "uz": "Aeroportda kutib olish va mehmonxonaga transfer.", "ru": "Встреча в аэропорту и трансфер в отель." } },
+        { "title": { "uz": "Dam olish kunlari", "ru": "Дни отдыха" }, "text": { "uz": "Plyaj va mehmonxona hududida erkin vaqt.", "ru": "Свободное время на пляже и территории отеля." } },
+        { "title": { "uz": "Qaytish", "ru": "Вылет домой" }, "text": { "uz": "Mehmonxonadan chiqish va aeroportga transfer.", "ru": "Выезд из отеля и трансфер в аэропорт." } }
+      ],
+      "conditions": {
+        "uz": ["Narx 2 kishilik xonada 1 kishi uchun.", "Pasport safar tugaganidan keyin kamida 6 oy amal qilishi kerak."],
+        "ru": ["Цена за 1 человека при размещении в двухместном номере.", "Паспорт должен действовать не менее 6 месяцев после окончания поездки."]
+      },
+      "image": "unsplash:1527838832700-5059252407fa",
+      "gallery": ["unsplash:1537162998323-3d3675e0e87c", "unsplash:1436491865332-7a61a109cc05"]
+    },
+    {
+      "slug": "dubay-5-kecha-namuna",
+      "published": true,
+      "featured": true,
+      "destination": "baa",
+      "city": { "uz": "Dubay", "ru": "Дубай" },
+      "title": { "uz": "Dubay: shahar va plyaj, 5 kecha", "ru": "Дубай: город и пляж, 5 ночей" },
+      "summary": { "uz": "Qisqa sayohat: shahar markaziga yaqin mehmonxona, nonushta bilan.", "ru": "Короткая поездка: отель рядом с центром, с завтраками." },
+      "description": {
+        "uz": "Namunaviy paket. Haqiqiy paketda mehmonxona joylashuvi, metro va plyajgacha masofa koʻrsatiladi.",
+        "ru": "Демонстрационный пакет. В реальном пакете указываются расположение отеля и расстояние до метро и пляжа."
+      },
+      "nights": 5,
+      "days": 6,
+      "price": 820,
+      "currency": "USD",
+      "price_basis": "per_person_dbl",
+      "price_updated": "2026-11-12",
+      "departures": ["2026-12-20", "2027-01-17"],
+      "hotel": "namuna-hotel-dubay",
+      "room": { "uz": "Superior xona", "ru": "Номер Superior" },
+      "meal": "BB",
+      "includes": {
+        "uz": ["Aviachipta", "Mehmonxonada 5 kecha", "Nonushta", "Transfer"],
+        "ru": ["Авиабилеты", "5 ночей в отеле", "Завтраки", "Трансфер"]
+      },
+      "excludes": {
+        "uz": ["Turistik soliq (mehmonxonada toʻlanadi)", "Ekskursiyalar"],
+        "ru": ["Туристический налог (оплачивается в отеле)", "Экскурсии"]
+      },
+      "itinerary": [],
+      "conditions": {
+        "uz": ["Viza talablarini menejer bilan aniqlang."],
+        "ru": ["Визовые требования уточняйте у менеджера."]
+      },
+      "image": "unsplash:1512453979798-5ea266f8880c",
+      "gallery": []
+    },
+    {
+      "slug": "pxuket-10-kecha-namuna",
+      "published": true,
+      "featured": true,
+      "destination": "tailand",
+      "city": { "uz": "Pxuket", "ru": "Пхукет" },
+      "title": { "uz": "Pxuket: orolda 10 kecha", "ru": "Пхукет: 10 ночей на острове" },
+      "summary": { "uz": "Uzoq dam olish: plyaj, orollarga sayohat va tropik tabiat.", "ru": "Долгий отдых: пляж, поездки на острова и тропическая природа." },
+      "description": {
+        "uz": "Namunaviy paket. Haqiqiy paketda reys (toʻgʻridan-toʻgʻri yoki ulanishli) va mehmonxona tafsilotlari yoziladi.",
+        "ru": "Демонстрационный пакет. В реальном пакете указываются рейс (прямой или со стыковкой) и детали отеля."
+      },
+      "nights": 10,
+      "days": 11,
+      "price": 1150,
+      "currency": "USD",
+      "price_basis": "per_person_dbl",
+      "price_updated": "2026-11-05",
+      "departures": ["2027-01-24", "2027-02-14"],
+      "hotel": "namuna-resort-pxuket",
+      "room": { "uz": "Deluxe xona", "ru": "Номер Deluxe" },
+      "meal": "BB",
+      "includes": {
+        "uz": ["Aviachipta", "Mehmonxonada 10 kecha", "Nonushta", "Transfer", "Sugʻurta"],
+        "ru": ["Авиабилеты", "10 ночей в отеле", "Завтраки", "Трансфер", "Страховка"]
+      },
+      "excludes": { "uz": ["Ekskursiyalar"], "ru": ["Экскурсии"] },
+      "itinerary": [
+        { "title": { "uz": "1-kun: Uchib kelish", "ru": "День 1: Прилёт" }, "text": { "uz": "Transfer va joylashish.", "ru": "Трансфер и заселение." } },
+        { "title": { "uz": "2–10-kunlar: Dam olish", "ru": "Дни 2–10: Отдых" }, "text": { "uz": "Erkin vaqt, ixtiyoriy ekskursiyalar.", "ru": "Свободное время, экскурсии по желанию." } },
+        { "title": { "uz": "11-kun: Qaytish", "ru": "День 11: Вылет" }, "text": { "uz": "Aeroportga transfer.", "ru": "Трансфер в аэропорт." } }
+      ],
+      "conditions": { "uz": [], "ru": [] },
+      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "gallery": ["unsplash:1519451241324-20b4ea2c4220"]
+    },
+    {
+      "slug": "xurgada-7-kecha-namuna",
+      "published": true,
+      "featured": false,
+      "destination": "misr",
+      "city": { "uz": "Xurgada", "ru": "Хургада" },
+      "title": { "uz": "Xurgada: Qizil dengizda 7 kecha", "ru": "Хургада: 7 ночей на Красном море" },
+      "summary": { "uz": "Plyaj va snorkeling uchun, hammasi kiritilgan.", "ru": "Для пляжного отдыха и снорклинга, всё включено." },
+      "description": { "uz": "Namunaviy paket.", "ru": "Демонстрационный пакет." },
+      "nights": 7,
+      "days": 8,
+      "price": 590,
+      "currency": "USD",
+      "price_basis": "per_person_dbl",
+      "price_updated": "2026-10-01",
+      "departures": ["2026-11-01", "2026-12-27"],
+      "hotel": "namuna-resort-xurgada",
+      "meal": "AI",
+      "includes": { "uz": ["Aviachipta", "Mehmonxona", "Ovqatlanish", "Transfer"], "ru": ["Авиабилеты", "Отель", "Питание", "Трансфер"] },
+      "excludes": { "uz": ["Viza yigʻimi"], "ru": ["Визовый сбор"] },
+      "image": "unsplash:1568322445389-f64ac2515020",
+      "gallery": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_izoh": "Kompaniya HAQIQATDA koʻrsatadigan xizmatlar. Tasdiqlanmagan xizmatni qoʻshmang. Mavjud ikonlar: docs/DATA.md",
+  "services": [
+    {
+      "icon": "plane",
+      "title": {
+        "uz": "Aviachiptalar",
+        "ru": "Авиабилеты"
+      },
+      "text": {
+        "uz": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish.",
+        "ru": "Прямые и стыковочные рейсы, в одну сторону или туда-обратно."
+      }
+    },
+    {
+      "icon": "suitcase",
+      "title": {
+        "uz": "Tur paketlar",
+        "ru": "Турпакеты"
+      },
+      "text": {
+        "uz": "Parvoz, mehmonxona va transfer — bitta paketda.",
+        "ru": "Перелёт, отель и трансфер — одним пакетом."
+      }
+    },
+    {
+      "icon": "bed",
+      "title": {
+        "uz": "Mehmonxonalar",
+        "ru": "Отели"
+      },
+      "text": {
+        "uz": "Byudjet va talablaringizga mos joylashuv.",
+        "ru": "Размещение под ваш бюджет и пожелания."
+      }
+    },
+    {
+      "icon": "shield",
+      "title": {
+        "uz": "Sayohat sugʻurtasi",
+        "ru": "Страховка"
+      },
+      "text": {
+        "uz": "Safar davomida xotirjamlik uchun polis.",
+        "ru": "Полис для спокойствия в поездке."
+      }
+    }
+  ]
+}

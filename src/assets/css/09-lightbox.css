@@ -1,0 +1,23 @@
+/* Lightbox (galereya rasmini katta koʻrish) */
+.lb { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(3, 12, 26, .94); color: #fff; opacity: 0; transition: opacity .25s ease; }
+.lb.is-open { opacity: 1; }
+.lb__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.lb__count { font-size: var(--fs-sm); font-weight: 700; color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; }
+.lb__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; transition: background-color .2s; }
+.lb__btn:hover { background: rgba(255, 255, 255, .22); }
+.lb__btn svg { width: 24px; height: 24px; }
+.lb__stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 76px; touch-action: pan-y; }
+.lb__img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); transform: scale(.98); opacity: 0; transition: opacity .3s ease, transform .4s var(--ease); user-select: none; -webkit-user-drag: none; }
+.lb__img.is-ready { opacity: 1; transform: none; }
+.lb__prev, .lb__next { position: absolute; top: 50%; margin-top: -24px; }
+.lb__prev { left: 16px; }
+.lb__next { right: 16px; }
+.lb__cap { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); text-align: center; font-weight: 700; }
+.lb__credit { font-weight: 500; font-size: var(--fs-xs); color: rgba(255, 255, 255, .6); align-self: center; }
+@media (max-width: 700px) {
+  .lb__stage { padding: 0 8px; }
+  .lb__prev, .lb__next { top: auto; bottom: -62px; margin: 0; }
+  .lb__prev { left: 16px; }
+  .lb__next { right: 16px; }
+  .lb__cap { padding-left: 76px; padding-right: 76px; min-height: 76px; align-content: center; }
+}

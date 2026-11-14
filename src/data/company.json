@@ -1,0 +1,43 @@
+{
+  "_izoh": "Kompaniya haqidagi maʼlumotlar. FAQAT haqiqiy, tasdiqlangan maʼlumot kiriting. Boʻsh maydon saytda koʻrinmaydi. Namuna: docs/DATA.md",
+
+  "about": { "uz": "", "ru": "" },
+  "history": { "uz": "", "ru": "" },
+  "mission": { "uz": "", "ru": "" },
+
+  "founded_year": null,
+  "legal_name": "",
+  "license": {
+    "number": "",
+    "issued_by": { "uz": "", "ru": "" },
+    "date": ""
+  },
+  "registration": {
+    "inn": ""
+  },
+
+  "stats": [],
+  "advantages": [],
+  "team": [],
+  "office_photos": [],
+  "partners": [],
+
+  "process": [
+    {
+      "title": { "uz": "Yozasiz yoki qoʻngʻiroq qilasiz", "ru": "Вы пишете или звоните" },
+      "text": { "uz": "Qayerga, qachon va necha kishi borishini ayting.", "ru": "Расскажите, куда, когда и сколько человек едет." }
+    },
+    {
+      "title": { "uz": "Variantlarni olasiz", "ru": "Получаете варианты" },
+      "text": { "uz": "Menejer mos reys va turlarni narxi bilan yuboradi.", "ru": "Менеджер присылает подходящие рейсы и туры с ценами." }
+    },
+    {
+      "title": { "uz": "Tanlaysiz va tasdiqlaysiz", "ru": "Выбираете и подтверждаете" },
+      "text": { "uz": "Eng maʼqul variantni tanlaysiz, biz rasmiylashtiramiz.", "ru": "Вы выбираете лучший вариант, мы оформляем." }
+    },
+    {
+      "title": { "uz": "Sayohatga chiqasiz", "ru": "Отправляетесь в путь" },
+      "text": { "uz": "Chipta va hujjatlar qoʻlingizda.", "ru": "Билеты и документы у вас на руках." }
+    }
+  ]
+}
