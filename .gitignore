@@ -6,3 +6,4 @@ src/api/config.php
 __pycache__/
 *.pyc
 .DS_Store
+taqdimot/

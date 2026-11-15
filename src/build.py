@@ -4,6 +4,7 @@
 Ishlatish:
     python3 src/build.py            # dist/ — hostingga yuklanadigan tayyor sayt
     python3 src/build.py --demo     # preview/ — namunaviy tur paketlari bilan koʻrish (hostingga EMAS)
+    python3 src/build.py --presentation  # taqdimot/ — koʻrsatish uchun toza demo (namunaviy turlar bilan)
     python3 src/build.py --check    # faqat maʼlumotlarni tekshirish, fayl yozmaydi
     python3 src/build.py --url https://contur.uz   # domenni vaqtincha berib koʻrish (sitemap/canonical testi)
     python3 src/build.py --strict   # ogohlantirishlar ham xato hisoblanadi
@@ -91,7 +92,7 @@ def finalize(ctx, html_text):
 # ---------------------------------------------------------------- build
 def build(args):
     try:
-        site = Site(SRC, demo=args.demo, url_override=args.url)
+        site = Site(SRC, demo=args.demo, url_override=args.url, presentation=args.presentation)
     except BuildError as exc:
         print(f"XATO: {exc}", file=sys.stderr)
         return 1
@@ -109,7 +110,8 @@ def build(args):
             print("  ! " + w)
         return 1 if (args.strict and site.warnings) else 0
 
-    out = Path(args.out).resolve() if args.out else ROOT / ("preview" if args.demo else "dist")
+    default_out = "taqdimot" if args.presentation else ("preview" if args.demo else "dist")
+    out = Path(args.out).resolve() if args.out else ROOT / default_out
     if out == ROOT or ROOT not in out.parents:
         print(f"XATO: chiqish papkasi loyiha ichida boʻlishi kerak: {out}", file=sys.stderr)
         return 1
@@ -170,7 +172,7 @@ def build(args):
         if not (SRC / "api" / "config.php").exists():
             site.warn("site.json → lead_form", "forma yoqilgan, lekin src/api/config.php yoʻq (config.example.php dan nusxa oling)")
 
-    mode = "DEMO (hostingga yuklamang!)" if site.demo else "production"
+    mode = "TAQDIMOT (namunaviy turlar bilan)" if site.presentation else ("DEMO (hostingga yuklamang!)" if site.demo else "production")
     print(f"Tayyor [{mode}]: {len(rendered)} ta sahifa -> {out.relative_to(ROOT)}/")
     print(f"  Yoʻnalishlar: {len(site.destinations)}, tur paketlari: {len(site.tours)}, galereya: {len(site.gallery)} ta rasm")
     for w in site.warnings:
@@ -181,6 +183,8 @@ def build(args):
 def main():
     ap = argparse.ArgumentParser(description="ConTur sayti generatori")
     ap.add_argument("--demo", action="store_true", help="namunaviy tur paketlari bilan preview/ papkasiga yigʻish")
+    ap.add_argument("--presentation", action="store_true",
+                    help="taqdimot versiyasi: namunaviy turlar bilan, ichki belgilarsiz -> taqdimot/ papkasi")
     ap.add_argument("--check", action="store_true", help="faqat maʼlumotlarni tekshirish")
     ap.add_argument("--strict", action="store_true", help="ogohlantirishlarni ham xato deb hisoblash")
     ap.add_argument("--url", default=None, help="site.url ni vaqtincha almashtirish (masalan https://contur.uz)")

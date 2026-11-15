@@ -233,6 +233,8 @@ def quick_bar(ctx):
 def demo_banner(ctx):
     if not core.G.demo:
         return ""
+    if core.G.presentation:
+        return f'<div class="demo-banner demo-banner--soft" role="note">{icon("info")}<span>{e(ctx.t("presentation_banner"))}</span></div>'
     return f'<div class="demo-banner" role="note">{icon("info")}<span>{e(ctx.t("demo_banner"))}</span></div>'
 
 
@@ -275,14 +277,14 @@ def page_head(ctx, title, lead="", crumb_items=None, extra=""):
 
 def missing(ctx, what, where):
     """Demo rejimida yetishmayotgan maʼlumot belgisi; prod rejimida hech narsa."""
-    if not core.G.demo:
+    if not core.G.demo or core.G.presentation:   # taqdimotda ichki belgilar koʻrinmaydi
         return ""
     return (f'<div class="missing" role="note"><b>{e(ctx.t("missing"))}:</b> {e(what)} '
             f'<code>{e(where)}</code></div>')
 
 
 def page(ctx, title, desc, main, alternates, ld=None, overlay=False, og_img="", preload="", noindex=False):
-    body_cls = ' class="is-demo"' if core.G.demo else ""
+    body_cls = (' class="is-demo is-presentation"' if core.G.presentation else ' class="is-demo"') if core.G.demo else ""
     return "\n".join([
         head(ctx, title, desc, alternates, ld, og_img, preload, noindex),
         f"<body{body_cls}>",

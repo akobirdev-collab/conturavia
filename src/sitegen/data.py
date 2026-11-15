@@ -40,9 +40,11 @@ def read_json(path: Path):
 
 
 class Site:
-    def __init__(self, src: Path, demo=False, url_override=None):
+    def __init__(self, src: Path, demo=False, url_override=None, presentation=False):
         self.src = src
-        self.demo = demo
+        self.demo = demo or presentation
+        self.presentation = presentation
+        demo = self.demo
         self.errors = []
         self.warnings = []
         self.today = date.today()
