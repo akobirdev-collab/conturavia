@@ -195,6 +195,8 @@ Kutubxonasiz, faqat CSS `transform`/`opacity` + kichik JS (`src/assets/js/07-mot
 
 Telefonlarda yengillashtirilgan (sichqoncha effektlari va "yopishqoq" boʻlim oʻchadi). Tizimda "kamroq harakat" yoqilgan boʻlsa — hammasi oʻchadi, sayt oddiy holatda koʻrinadi.
 
+**Illyustratsiyalar (surat boʻlmagan joyda):** har bir yoʻnalish uchun bir xil uslubdagi SVG manzara (`src/sitegen/artgen.py` → `assets/img/art/<slug>.svg`): toʻq koʻk osmon va toʻq sariq ufq (Istanbul suratiga mos), toʻq koʻk siluetlar — Burj Xalifa, Sameba sobori va Kavkaz, Jidda favvorasi, Tailand ibodatxonasi va qoyalar, Eyfel minorasi va Praga, Maldiv villalari, piramidalar, Xalong qoyalari va junka, Petronas minoralari — iliq chiroqlar, suvda quyosh aksi. Ular **faqat haqiqiy surat ochilmaganda** chiqadi (onlayn koʻrinishda tashqi rasmlar bloklanadi; internet yoʻq boʻlsa ham). Kompaniyaning oʻz suratlari `destinations.json → image` ga qoʻyilsa, avtomatik ularning oʻrnini egallaydi. Galereyada illyustratsiya ishlatilmaydi — u yerda faqat haqiqiy suratlar.
+
 **Tezlik (qotmasligi uchun):** scroll bilan bogʻliq harakatlarda CSS `transition` yoʻq (kechikish va "sudralish" boʻlmaydi), sichqoncha parallaksi JS da yumshatiladi; telefon va sensorli ekranlarda harakatlanayotgan fon ustidagi `backdrop-filter` (xira oyna) oʻchiriladi; kirish oynasining xira foni jonli blur emas — hero rasmining bir marta xiralashtirilgan nusxasi. Oʻlchov (Chromium, Pixel 5, CPU 4× sekinlashtirilgan): kirish animatsiyasi, slayder va butun sahifa scrolli — ~60 kadr/s.
 
 ## Analitika

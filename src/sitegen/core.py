@@ -227,7 +227,7 @@ def _local_variants(src):
     return sorted(found)
 
 
-PH_COLORS = ["#2F6CAD", "#17899A", "#9C6B34", "#3E6597", "#357552", "#7A4E8C", "#1A7C7C", "#B05A3C"]
+PH_COLORS = ["#2F6CAD", "#3E6597", "#2A5C9A", "#35609E"]   # bir xil toʻq koʻk oila — sayt uslubiga mos
 
 
 def available(src):
@@ -239,6 +239,43 @@ def available(src):
         return True
     pid = src.split(":", 1)[1]
     return any((G.src / "assets" / "img" / "photos" / f"{pid}-{w}.webp").exists() for w in PHOTO_WIDTHS)
+
+
+# Surat mavjud boʻlmaganda (onlayn koʻrinishda tashqi rasmlar bloklanadi) — yoʻnalish illyustratsiyasi.
+# Kalit: rasm manbasi, qiymat: yoʻnalish slugi. Galereyada ishlatilmaydi (u yerda faqat haqiqiy suratlar).
+ART = {}
+
+
+def register_art(site):
+    from . import artgen
+    ART.clear()
+    by = {d["slug"]: d for d in site.destinations}
+    for d in site.destinations:
+        if d["slug"] in artgen.SCENES and d.get("image"):
+            ART.setdefault(d["image"], d["slug"])
+    for tr in site.tours:
+        if tr.get("destination") in by and tr["destination"] in artgen.SCENES:
+            for src in [tr.get("image")] + list(tr.get("gallery") or []):
+                if src:
+                    ART.setdefault(src, tr["destination"])
+
+
+def art_path(src):
+    """Surat oʻrniga ishlatiladigan illyustratsiya yoʻli ('' — yoʻq yoki kerak emas)."""
+    if not src or available(src):
+        return ""
+    slug = ART.get(src)
+    return f"assets/img/art/{slug}.svg" if slug else ""
+
+
+def art_pos(src):
+    from . import artgen
+    return artgen.FOCUS.get(ART.get(src, ""), "")
+
+
+def shown(src):
+    """Sahifada biror rasm koʻrinadimi: surat yoki uning oʻrnidagi illyustratsiya."""
+    return available(src) or bool(art_path(src))
 
 
 def placeholder(src, cls=""):
@@ -299,6 +336,13 @@ def img(ctx, src, cls="", sizes="100vw", alt="", eager=False, w=1200, h=800, cro
     if not src:
         return ""
     if not available(src):
+        art = art_path(src)
+        if art:   # yoʻnalish illyustratsiyasi (SVG)
+            c = f' class="{cls} is-art"' if cls else ' class="is-art"'
+            if art_pos(src):
+                c += f' style="object-position:{art_pos(src)}"'
+            load = 'loading="eager"' if eager else 'loading="lazy"'
+            return f'<img{c} src="{e(ctx.href(art))}" alt="{e(alt)}" width="{w}" height="{h}" {load} decoding="async">'
         return placeholder(src, cls)
     default, srcset = image_set(ctx, src, (h / w) if crop else None)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'

@@ -23,7 +23,7 @@ SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 sys.path.insert(0, str(SRC))
 
-from sitegen import core, mapgen, pages, seo  # noqa: E402
+from sitegen import artgen, core, mapgen, pages, seo  # noqa: E402
 from sitegen.core import BuildError, dest_path, page_path, tour_path  # noqa: E402
 from sitegen.data import Site  # noqa: E402
 
@@ -112,6 +112,7 @@ def build(args):
         print(f"XATO: {exc}", file=sys.stderr)
         return 1
     core.G = site
+    core.register_art(site)
 
     if site.errors:
         print(f"Maʼlumotlarda {len(site.errors)} ta xato topildi:", file=sys.stderr)
@@ -177,6 +178,12 @@ def build(args):
     write(out, "assets/js/main.js", js)
     write(out, "assets/js/boot.js", (SRC / "assets" / "js" / "boot" / "boot.js").read_text(encoding="utf-8"))
     write(out, "assets/img/map-dots.svg", mapgen.dots_svg())
+    for d in site.destinations:   # surat boʻlmaganda ishlatiladigan bir xil uslubdagi illyustratsiyalar
+        svg = artgen.scene_svg(d["slug"])
+        if svg:
+            write(out, f"assets/img/art/{d['slug']}.svg", svg)
+            # bosh sahifa foni uchun — samolyotsiz (u yerda katta samolyot bor)
+            write(out, f"assets/img/art/{d['slug']}-bg.svg", artgen.scene_svg(d["slug"], plane=False))
     for rel_path, ctx, html in rendered:
         html = finalize(ctx, html)
         if site.artifact and rel_path == "index.html":

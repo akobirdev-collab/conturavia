@@ -174,3 +174,14 @@ README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/bu
 
 **Cheklov:** havola orqali ochiladigan onlayn versiyada tashqi rasmlar bloklanadi — u yerda Turkiyadan boshqa davlatlar rasm oʻrnida xaritadagi yoʻnalish bilan koʻrinadi. Zip (taqdimot) va hostingdagi versiyada 6 ta davlatning hammasi rasm bilan.
 
+---
+
+## 14. Yangilanish: davlatlar illyustratsiyalari (2026-11-16)
+
+- Ish muhitida internet yoʻq, shuning uchun davlatlar suratlarini yuklab boʻlmadi; havola orqali ochiladigan onlayn koʻrinish esa tashqi (Unsplash) rasmlarni bloklaydi. Shu sabab u yerda yoʻnalish kartalari boʻsh rangli fon bilan chiqayotgan edi.
+- Endi har bir davlat uchun **bir xil uslubdagi illyustratsiya** chiziladi (10 ta: Turkiya, BAA, Gruziya, Saudiya, Tailand, Yevropa, Maldiv, Misr, Vyetnam, Malayziya). Palitra Istanbul suratidan olingan (toʻq koʻk → toʻq sariq ufq), hammasida bir xil quyosh, chiroqlar, suvdagi aks va ConTur samolyoti — kartalar, davlat sahifalari, tur kartalari, bosh sahifa foni va kirish oynasi bir-biriga mos koʻrinadi.
+- Illyustratsiya faqat surat ochilmaganda chiqadi: hostingdagi va zip versiyada — haqiqiy suratlar (illyustratsiya — internet uzilganda zaxira). Galereyada ishlatilmaydi.
+- Kirish oynasidagi "Batafsil" tugmasi soddalashtirildi (davlat nomi chiptada katta yozilgan); tur sahifasida bir xil rasm takrorlanmaydi; zaxira fon ranglari bitta toʻq koʻk oilaga keltirildi.
+
+**Testlar:** brauzer 42/42, yangi funksiyalar 59/59, `file://` 16/16, onlayn 19/19, gorizontal toshish yoʻq. Kadr tezligi (Pixel 5, CPU 4× sekin): oyna 58, slayder 60, scroll 60 kadr/s.
+

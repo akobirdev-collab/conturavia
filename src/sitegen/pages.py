@@ -7,7 +7,7 @@ from .core import (Ctx, contacts, dest_path, e, fmt_date, icon, image_set, img, 
                    page_path, split_chars, split_words, tour_path, wa_url)
 from .layout import call_btn, crumbs, crumbs_ld, missing, page, page_head, tg_btn, wa_btn
 from .mapgen import route_map
-from . import mapgen
+from . import artgen, mapgen
 from . import seo
 
 
@@ -77,7 +77,11 @@ HERO_JET_SVG = ('<svg class="jet" viewBox="0 0 200 200" overflow="visible" aria-
 def hero_slides():
     """Almashib turadigan fon rasmlari (site.json → hero_slides). Mavjud boʻlmaganlari tashlab ketiladi."""
     site = G().site
-    slides = [s for s in (site.get("hero_slides") or []) if core.available(s.get("image"))]
+    slides = [s for s in (site.get("hero_slides") or []) if core.shown(s.get("image"))]
+    # surat oʻrniga illyustratsiya chiqsa va oʻsha davlatning haqiqiy surati ham bor boʻlsa — takrorlamaymiz
+    photo_of = {d["image"]: d["slug"] for d in G().destinations if d.get("image")}
+    have = {photo_of.get(s["image"]) for s in slides if core.available(s["image"])}
+    slides = [s for s in slides if core.available(s["image"]) or core.ART.get(s["image"]) not in have]
     if not slides:
         imgs = site.get("images") or {}
         for key in ("hero", "story_b", "story_a"):
@@ -102,7 +106,9 @@ def slides_html(ctx):
         if i == 0:
             pic = img(ctx, s["image"], "hslide__img", "100vw", eager=True, w=1920, h=1080, crop=False, pos=pos)
         else:
-            default, srcset = image_set(ctx, s["image"])
+            art = core.art_path(s["image"]).replace(".svg", "-bg.svg")
+            default, srcset = (ctx.href(art), "") if art else image_set(ctx, s["image"])
+            pos = pos or (core.art_pos(s["image"]) if art else "")
             style = f' style="object-position:{e(pos)}"' if pos else ""
             pic = (f'<img class="hslide__img" data-src="{e(default)}" data-srcset="{e(srcset)}" sizes="100vw" alt="" '
                    f'width="1920" height="1080" decoding="async"{style}>')
@@ -190,13 +196,19 @@ def welcome_popup(ctx):
         on = " is-on" if i == 0 else ""
         name = ctx.L(d["name"])
         src = images.get(d["slug"]) or d.get("image", "")
+        art = f"assets/img/art/{d['slug']}.svg" if d["slug"] in artgen.SCENES else ""
         if core.available(src):
             default, srcset = image_set(ctx, src)
             pos = d.get("image_position", "")
             style = f' style="object-position:{e(pos)}"' if pos else ""
-            # rasm ostida xarita ham turadi: internet boʻlmasa yoki rasm ochilmasa — xarita koʻrinadi
-            vis = route_visual(ctx, d) + (f'<img class="wslide__img" data-src="{e(default)}" data-srcset="{e(srcset)}" '
-                   f'sizes="(max-width: 760px) 100vw, 460px" alt="" width="900" height="1000" decoding="async"{style}>')
+            # surat ostida illyustratsiya (yoki xarita) turadi: internet boʻlmasa yoki surat ochilmasa — u koʻrinadi
+            under = (f'<span class="wslide__under" style="background-image:url(&quot;{e(ctx.href(art))}&quot;);background-position:{artgen.FOCUS.get(d["slug"], "50% 55%")}"></span>' if art
+                     else route_visual(ctx, d))
+            vis = under + (f'<img class="wslide__img" data-src="{e(default)}" data-srcset="{e(srcset)}" '
+                           f'sizes="(max-width: 760px) 100vw, 460px" alt="" width="900" height="1000" decoding="async"{style}>')
+        elif art:
+            vis = (f'<img class="wslide__img is-art" data-src="{e(ctx.href(art))}" alt="" width="1200" height="800" decoding="async" '
+                   f'style="object-position:{artgen.FOCUS.get(d["slug"], "50% 55%")}">')
         else:
             vis = route_visual(ctx, d)
         cap = "" if "<img" not in vis else f'<figcaption class="wslide__cap">{icon("pin", 2)}{e(name)}</figcaption>'
@@ -239,7 +251,7 @@ def welcome_popup(ctx):
       </div>
       <div class="wtxs">{"".join(texts)}</div>
       <div class="wpop__btns">
-        <a class="btn btn--primary wpop__go" href="{e(ctx.href(dest_path(lang, first["slug"])))}" data-go-link><span>{e(ctx.t("dest_more"))}</span><b data-go-name>{e(ctx.L(first["name"]))}</b>{icon("arrow")}</a>
+        <a class="btn btn--primary wpop__go" href="{e(ctx.href(dest_path(lang, first["slug"])))}" data-go-link><span>{e(ctx.t("dest_more"))}</span><b class="sr-only" data-go-name>{e(ctx.L(first["name"]))}</b>{icon("arrow")}</a>
         {tg}
       </div>
       <button class="wpop__later" type="button" data-close>{e(ctx.t("popup_later"))}</button>
@@ -479,6 +491,8 @@ def tour_page(lang, tr):
             seen.add(p)
             uniq.append(p)
     pics = uniq
+    # surat yoʻq joyda bitta illyustratsiya yetarli (bir xil rasm takrorlanmasin)
+    pics = [p for p in pics if core.available(p)] or pics[:1]
     alt_base = f"{title} — {ctx.L(d['name'])}"
     tiles = []
     for i, p in enumerate(pics[:5]):
