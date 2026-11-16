@@ -79,13 +79,8 @@
   "welcome_popup": {
     "enabled": true,
     "delay_ms": 1800,
-    "destination": "turkiya",
-    "image": "assets/img/own/istanbul-galata.jpg",
-    "title": { "uz": "Istanbul va Antaliyaga sayohat", "en": "Travel to Istanbul and Antalya", "ru": "Путешествие в Стамбул и Анталью" },
-    "text": {
-      "uz": "Tarixiy shaharlar va iliq dengiz. Sanalaringizni yozing — menejer mos variantlarni taklif qiladi.",
-      "en": "Historic cities and a warm sea. Send us your dates, and a manager will suggest suitable options.",
-      "ru": "Исторические города и тёплое море. Напишите даты — менеджер предложит подходящие варианты."
-    }
+    "slide_seconds": 2,
+    "destinations": ["turkiya", "baa", "gruziya", "saudiya", "tailand", "yevropa"],
+    "images": {}
   }
 }

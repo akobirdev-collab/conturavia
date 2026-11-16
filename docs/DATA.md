@@ -35,7 +35,7 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 | `images.story_a`, `images.story_b` | Bosh sahifadagi 3D hikoya boʻlimi rasmlari (tik va yotiq) |
 | `hero_slides` | Bosh sahifa fonida almashib turadigan rasmlar: `[{"image": "...", "caption": {"uz": "Istanbul, Turkiya", ...}, "position": "50% 38%"}]`. `caption` va `position` ixtiyoriy |
 | `hero_slide_seconds` | Har bir rasm necha soniya turadi (standart 6) |
-| `welcome_popup` | Kirish oynasi: `enabled`, `delay_ms` (kechikish, ms), `destination` ("Batafsil" tugmasi qaysi yoʻnalishga), `image`, `title`, `text` (uch tilli). Seansda bir marta chiqadi |
+| `welcome_popup` | Kirish oynasi ("bort chiptasi"): `enabled`, `delay_ms` (kechikish, ms), `slide_seconds` (yoʻnalishlar necha soniyada almashadi, standart 2), `destinations` (slug'lar roʻyxati, masalan `["turkiya", "baa", ...]`), `images` (ixtiyoriy: `{"slug": "rasm"}` — yoʻnalish rasmini almashtirish). Matnlar `destinations.json` dan: `to`, `short`, `places`, `season_short`, `iata`. Seansda bir marta chiqadi |
 
 ## company.json — kompaniya haqida
 

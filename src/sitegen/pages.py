@@ -7,6 +7,7 @@ from .core import (Ctx, contacts, dest_path, e, fmt_date, icon, image_set, img, 
                    page_path, split_chars, split_words, tour_path, wa_url)
 from .layout import call_btn, crumbs, crumbs_ld, missing, page, page_head, tg_btn, wa_btn
 from .mapgen import route_map
+from . import mapgen
 from . import seo
 
 
@@ -39,6 +40,38 @@ HOME_DESTS = 6   # bosh sahifa va tabloda koʻrsatiladigan yoʻnalishlar soni (d
 PLANE_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
              '<path d="M60 28.6 37.5 26 25 4h-6l6.5 22L11 24.5 6 17H2l3.2 15L2 47h4l5-7.5 14.5-1.5L19 60h6l12.5-22L60 35.4c2.6-.4 2.6-6.4 0-6.8Z" fill="currentColor"/>'
              '</svg>')
+
+
+# Bosh sahifadagi samolyot: yuqoridan koʻrinish, orqasida kondensat izlari (overflow="visible" — izlar chegaradan chiqadi)
+HERO_JET_SVG = ('<svg class="jet" viewBox="0 0 200 200" overflow="visible" aria-hidden="true" focusable="false">'
+                '<defs>'
+                '<linearGradient id="jet-body" x1="0" y1="91.5" x2="0" y2="108.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b9c8da"/><stop offset=".34" stop-color="#fff"/><stop offset=".6" stop-color="#f3f6fa"/><stop offset="1" stop-color="#9fb1c7"/></linearGradient>'
+                '<linearGradient id="jet-wing-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fc"/><stop offset="1" stop-color="#dbe4ee"/></linearGradient>'
+                '<linearGradient id="jet-wing-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9e5"/><stop offset="1" stop-color="#eef3f8"/></linearGradient>'
+                '<linearGradient id="jet-eng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63a8"/><stop offset=".45" stop-color="#00408b"/><stop offset="1" stop-color="#00224d"/></linearGradient>'
+                '<linearGradient id="jet-trail" x1="98" y1="0" x2="-250" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                '<filter id="jet-shadow" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB"><feDropShadow dx="4" dy="14" stdDeviation="6" flood-color="#00142e" flood-opacity=".5"/></filter>'
+                '</defs>'
+                '<g class="jet__trails"><path d="M99 64.4 L-250 59 L-250 73 L99 67.6Z" fill="url(#jet-trail)"/><path d="M99 132.4 L-250 127 L-250 141 L99 135.6Z" fill="url(#jet-trail)"/></g>'
+                '<g filter="url(#jet-shadow)">'
+                '<path d="M44 94 L19.5 62.5 L12.5 63 L25 94.6Z" fill="url(#jet-wing-a)"/>'
+                '<path d="M44 106 L19.5 137.5 L12.5 137 L25 105.4Z" fill="url(#jet-wing-b)"/>'
+                '<path d="M127 93 L67.5 11.5 L58 12 L77.5 71 L86.5 93Z" fill="url(#jet-wing-a)"/>'
+                '<path d="M127 107 L67.5 188.5 L58 188 L77.5 129 L86.5 107Z" fill="url(#jet-wing-b)"/>'
+                '<path d="M80.5 76 L65.5 30 M86 90 L79.5 73 M80.5 124 L65.5 170 M86 110 L79.5 127" fill="none" stroke="#a9b8ca" stroke-width=".9"/>'
+                '<path d="M58 12 L67.5 11.5 L66.2 9.8 L57.3 10.4Z M58 188 L67.5 188.5 L66.2 190.2 L57.3 189.6Z" fill="#fe6a00"/>'
+                '<rect x="98" y="61" width="28" height="10" rx="4.6" fill="url(#jet-eng)"/>'
+                '<rect x="98" y="129" width="28" height="10" rx="4.6" fill="url(#jet-eng)"/>'
+                '<rect x="122.6" y="62.4" width="2.4" height="7.2" rx="1.2" fill="#8fb4e4"/>'
+                '<rect x="122.6" y="130.4" width="2.4" height="7.2" rx="1.2" fill="#8fb4e4"/>'
+                '<path d="M194 100 C194 94 187 91.6 173 91.6 L45 92.2 C29 92.2 15.5 95.8 8.5 100 C15.5 104.2 29 107.8 45 107.8 L173 108.4 C187 108.4 194 106 194 100Z" fill="url(#jet-body)"/>'
+                '<path d="M54 97 L168 96.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>'
+                '<path d="M52 100 L17.5 98.1 L9.5 100 L17.5 101.9Z" fill="#fe6a00"/>'
+                '<path d="M183.5 95.4 Q190.2 97.1 190.8 100 Q190.2 102.9 183.5 104.6 Q185.9 100 183.5 95.4Z" fill="#0b2b55"/>'
+                '<circle cx="60.5" cy="12.6" r="1.6" fill="#ff4646"/>'
+                '<circle cx="60.5" cy="187.4" r="1.6" fill="#33d67f"/>'
+                '</g>'
+                '</svg>')
 
 
 def hero_slides():
@@ -91,36 +124,124 @@ def slides_html(ctx):
     return media, controls
 
 
-def welcome_popup(ctx):
-    """Saytga kirganda bir marta chiqadigan oyna (site.json → welcome_popup). JS boʻlmasa koʻrinmaydi."""
+def popup_dests():
     g = G()
     cfg = g.site.get("welcome_popup") or {}
-    title = ctx.L(cfg.get("title"))
-    if not cfg.get("enabled") or not title:
+    by = {d["slug"]: d for d in g.destinations}
+    slugs = cfg.get("destinations") or [d["slug"] for d in g.destinations[:6]]
+    return [by[s] for s in slugs if s in by]
+
+
+def route_visual(ctx, d):
+    """Rasm boʻlmasa (masalan, onlayn versiyada): nuqtali xaritada Toshkentdan shu davlatgacha yoʻnalish."""
+    m = d.get("map")
+    if not m:
+        return ""
+    hub = G().site.get("hub") or {}
+    hx, hy = mapgen.xy(hub.get("lon", 69.28), hub.get("lat", 41.26))
+    x, y = mapgen.xy(m["lon"], m["lat"])
+    dx, dy = x - hx, y - hy
+    dist = (dx * dx + dy * dy) ** 0.5 or 1
+    nx, ny = -dy / dist, dx / dist
+    if ny > 0:
+        nx, ny = -nx, -ny
+    bend = 0.24 * dist
+    cx, cy = (hx + x) / 2 + nx * bend, (hy + y) / 2 + ny * bend
+    px, py = 150, 90   # yozuvlar sigʻishi uchun chetdan joy; tepada — vaqt chiziqlari va tugmalar uchun koʻproq
+    x0, x1 = min(hx, x, cx) - px, max(hx, x, cx) + px
+    y0, y1 = min(hy, y, cy) - py - 70, max(hy, y, cy) + py
+    w, h = x1 - x0, y1 - y0
+    if w / h < 1.4:
+        w2 = h * 1.4
+        x0 -= (w2 - w) / 2
+        w = w2
+    else:
+        h2 = w / 1.4
+        y0 -= (h2 - h) / 2
+        h = h2
+    # xarita chetidan chiqib ketmasin (quruqlik nuqtalari kesilgan joy koʻrinmasin)
+    x0 = max(0.0, min(x0, mapgen.W - w)) if w < mapgen.W else x0
+    y0 = max(0.0, min(y0, mapgen.H - h)) if h < mapgen.H else y0
+    lab = lambda px, py, txt, cls: (f'<text class="wroute__lab {cls}" x="{px:.0f}" y="{py - 22:.0f}" text-anchor="middle">{e(txt)}</text>' if txt else "")
+    return (f'<svg class="wroute" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+            f'<image href="{ctx.href("assets/img/map-dots.svg")}" x="0" y="0" width="{mapgen.W:.0f}" height="{mapgen.H:.0f}" preserveAspectRatio="none"/>'
+            f'<path class="wroute__arc" d="M{hx:.1f} {hy:.1f} Q{cx:.1f} {cy:.1f} {x:.1f} {y:.1f}" pathLength="1"/>'
+            f'<circle class="wroute__hub" cx="{hx:.1f}" cy="{hy:.1f}" r="8"/>'
+            f'<circle class="wroute__halo" cx="{x:.1f}" cy="{y:.1f}" r="22"/><circle class="wroute__dot" cx="{x:.1f}" cy="{y:.1f}" r="9"/>'
+            f'{lab(hx, hy, ctx.L(hub.get("name")) or hub.get("iata", ""), "")}{lab(x, y, ctx.L(d["name"]), "wroute__lab--to")}</svg>')
+
+
+def welcome_popup(ctx):
+    """Kirish oynasi — "bort chiptasi": yoʻnalishlar (site.json → welcome_popup.destinations) har 2 soniyada almashadi.
+    Har birida: rasm (boʻlmasa — xaritada yoʻnalish), aeroport kodi, sarlavha, shaharlar, mavsum, "Batafsil" havolasi.
+    JS boʻlmasa oyna umuman koʻrinmaydi."""
+    g = G()
+    cfg = g.site.get("welcome_popup") or {}
+    dests = popup_dests()
+    if not cfg.get("enabled") or not dests:
         return ""
     lang = ctx.lang
-    dest = next((d for d in g.destinations if d["slug"] == cfg.get("destination")), None)
-    src = cfg.get("image") or (dest or {}).get("image", "")
-    media = ""
-    if core.available(src):
-        place = f'<span class="wpop__place">{icon("pin", 2)}{e(ctx.L(dest["name"]))}</span>' if dest else ""
-        media = (f'<div class="wpop__media">{img(ctx, src, "wpop__img", "(max-width: 600px) 100vw, 520px", w=1040, h=640, pos=cfg.get("image_position", "50% 35%"))}'
-                 f'{place}</div>')
-    btns = []
-    if dest:
-        btns.append(f'<a class="btn btn--primary" href="{ctx.href(dest_path(lang, dest["slug"]))}" data-close-on-go>'
-                    f'{e(ctx.t("dest_more"))}{icon("arrow")}</a>')
-    btns.append(tg_btn(ctx, "welcome", "btn btn--ghost"))
+    hub = g.site.get("hub") or {}
+    images = cfg.get("images") or {}
+    seconds = float(cfg.get("slide_seconds", 2))
+    ms = int(seconds * 1000)
+    media, tos, texts, segs = [], [], [], []
+    for i, d in enumerate(dests):
+        on = " is-on" if i == 0 else ""
+        name = ctx.L(d["name"])
+        src = images.get(d["slug"]) or d.get("image", "")
+        if core.available(src):
+            default, srcset = image_set(ctx, src)
+            pos = d.get("image_position", "")
+            style = f' style="object-position:{e(pos)}"' if pos else ""
+            # rasm ostida xarita ham turadi: internet boʻlmasa yoki rasm ochilmasa — xarita koʻrinadi
+            vis = route_visual(ctx, d) + (f'<img class="wslide__img" data-src="{e(default)}" data-srcset="{e(srcset)}" '
+                   f'sizes="(max-width: 760px) 100vw, 460px" alt="" width="900" height="1000" decoding="async"{style}>')
+        else:
+            vis = route_visual(ctx, d)
+        cap = "" if "<img" not in vis else f'<figcaption class="wslide__cap">{icon("pin", 2)}{e(name)}</figcaption>'
+        media.append(f'<figure class="wslide{on}" data-href="{e(ctx.href(dest_path(lang, d["slug"])))}" data-name="{e(name)}">{vis}{cap}</figure>')
+        code = d.get("iata", "")
+        letters = ("".join(f'<span style="--j:{j}">{e(ch)}</span>' for j, ch in enumerate(code)) if code
+                   else f'<span class="wpop__globe">{icon("globe", 1.8)}</span>')
+        tos.append(f'<span class="wto{on}"><b class="wto__code">{letters}</b><small>{e(name)}</small></span>')
+        places = (ctx.L(d.get("places")) or [])[:3] if isinstance(ctx.L(d.get("places")), list) else []
+        fields = []
+        if places:
+            fields.append(f'<div><dt>{e(ctx.t("popup_cities"))}</dt><dd>{e(", ".join(places))}</dd></div>')
+        season = ctx.L(d.get("season_short"))
+        if season:
+            fields.append(f'<div><dt>{e(ctx.t("season_label"))}</dt><dd>{e(season)}</dd></div>')
+        texts.append(f'<div class="wtx{on}"><h2 class="wtx__title">{e(ctx.t("popup_title", to=ctx.L(d.get("to")) or name))}</h2>'
+                     f'<p class="wtx__text">{e(ctx.L(d.get("short")))}</p>'
+                     f'{"<dl class=wtx__fields>" + "".join(fields) + "</dl>" if fields else ""}</div>')
+        cur = ' aria-current="true"' if i == 0 else ""
+        segs.append(f'<button type="button" class="wseg" data-go="{i}"{cur} aria-label="{e(name)}"><i></i></button>')
+    first = dests[0]
+    tg = tg_btn(ctx, "welcome", "btn btn--ghost wpop__tg", "popup_tg")
     delay = int(cfg.get("delay_ms", 1500))
-    return f"""<dialog class="wpop" data-welcome data-delay="{delay}" aria-labelledby="wpop-title" aria-describedby="wpop-text">
+    return f"""<dialog class="wpop" data-welcome data-delay="{delay}" data-interval="{ms}" style="--wp-ms:{ms}ms" aria-label="{e(ctx.t("popup_label"))}">
   <div class="wpop__bg" aria-hidden="true"></div>
-  <div class="wpop__card">
-    <button class="wpop__x" type="button" data-close aria-label="{e(ctx.t("popup_close"))}">{icon("x", 2.2)}</button>
-    {media}
-    <div class="wpop__body">
-      <h2 id="wpop-title" class="wpop__title" tabindex="-1" autofocus>{e(title)}</h2>
-      <p id="wpop-text" class="wpop__text">{e(ctx.L(cfg.get("text")))}</p>
-      <div class="wpop__btns">{"".join(b for b in btns if b)}</div>
+  <div class="wpop__card" tabindex="-1" autofocus>
+    <div class="wpop__media" data-hold>
+      {"".join(media)}
+      <div class="wpop__top">
+        <div class="wpop__prog" role="group" aria-label="{e(ctx.t("popup_label"))}">{"".join(segs)}</div>
+        <button type="button" class="wpop__pause" data-wpause aria-pressed="false" data-l-pause="{e(ctx.t("slide_pause"))}" data-l-play="{e(ctx.t("slide_play"))}" aria-label="{e(ctx.t("slide_pause"))}">{icon("pause", 2.4, "i-pause")}{icon("play", 2.4, "i-play")}</button>
+        <button class="wpop__x" type="button" data-close aria-label="{e(ctx.t("popup_close"))}">{icon("x", 2.2)}</button>
+      </div>
+    </div>
+    <div class="wpop__ticket">
+      <div class="wpop__route" aria-hidden="true">
+        <span class="wfrom"><b>{e(hub.get("iata", ""))}</b><small>{e(ctx.L(hub.get("name")))}</small></span>
+        <span class="wpath"><i class="wpath__line"></i><span class="wpath__fly">{PLANE_SVG}</span></span>
+        <span class="wtos">{"".join(tos)}</span>
+      </div>
+      <div class="wtxs">{"".join(texts)}</div>
+      <div class="wpop__btns">
+        <a class="btn btn--primary wpop__go" href="{e(ctx.href(dest_path(lang, first["slug"])))}" data-go-link><span>{e(ctx.t("dest_more"))}</span><b data-go-name>{e(ctx.L(first["name"]))}</b>{icon("arrow")}</a>
+        {tg}
+      </div>
       <button class="wpop__later" type="button" data-close>{e(ctx.t("popup_later"))}</button>
     </div>
   </div>
@@ -146,7 +267,7 @@ def hero_block(ctx):
     return f"""<section class="hero" data-scroll="exit" data-pointer aria-labelledby="hero-title">
   <div class="hero__media">{slides_media}</div>
   <svg class="hero__trail" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560 C 220 520, 420 420, 600 300 S 900 120, 1040 60" pathLength="1"/></svg>
-  <div class="hero__plane" aria-hidden="true"><div class="hero__plane-in">{PLANE_SVG}</div></div>
+  <div class="hero__plane" aria-hidden="true"><div class="hero__plane-in">{HERO_JET_SVG}</div></div>
   <div class="container hero__inner">
     <div class="hero__content">
       <p class="hero__tag anim" style="--d:0">{e(slogan)}</p>

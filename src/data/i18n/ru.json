@@ -248,5 +248,9 @@
   "slide_play": "Возобновить смену фото",
   "popup_close": "Закрыть окно",
   "popup_later": "Посмотрю позже",
-  "price_request_hint": "Точную цену назовёт менеджер"
+  "price_request_hint": "Точную цену назовёт менеджер",
+  "popup_label": "Популярные направления",
+  "popup_title": "Путешествие {to}",
+  "popup_cities": "Города",
+  "popup_tg": "Telegram"
 }

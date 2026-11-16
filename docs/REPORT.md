@@ -162,3 +162,15 @@ README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/bu
 
 **Cheklov:** havola orqali ochiladigan onlayn versiyada tashqi (Unsplash) rasmlar bloklanadi — u yerda fon 2 ta oʻz rasmi (Istanbul, mehmonxona) bilan almashadi; hostingdagi va zip versiyada — 8 ta. Facebook belgisi qoʻyilmadi: sahifa manzili berilmagan (`site.json → social` ga qoʻshilsa, avtomatik chiqadi).
 
+---
+
+## 13. Yangilanish: yangi samolyot, almashadigan kirish oynasi (2026-11-16)
+
+- **Bosh sahifadagi samolyot qayta chizildi:** yuqoridan koʻrinishdagi yoʻlovchi layneri — hajmli fyuzelyaj, strelasimon qanotlar, toʻq koʻk dvigatellar, ConTur toʻq sariq dumi va qanot uchlari, navigatsiya chiroqlari, dvigatellar ortidan kondensat izlari (uchib kelganda izlar choʻziladi), osmondagi soya. Telefonda sarlavha yonida koʻrinadi (oldin pastki panel ortida qolardi).
+- **Kirish oynasi — "bort chiptasi":** endi faqat Turkiya emas — Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand va Yevropa **har 2 soniyada** almashadi. Chapda (telefonda tepada) davlat rasmi, oʻngda chipta: TAS → IST/DXB/TBS/JED/BKK (harflar tablo kabi almashadi), "…ga sayohat", qisqa tavsif, shaharlar, mavsum; "Batafsil" tugmasi oʻsha davlat sahifasiga olib boradi. Yuqorida "stories" uslubidagi vaqt chiziqlari (bosib tanlash mumkin), chiptada samolyot har safar TAS dan manzilga uchadi. Chipta qirrasida teshik-chiziq va yarim doira kesiklar.
+- Almashinuv sichqoncha tugmalar ustida, pauza tugmasi, telefonda rasmni bosib turish va klaviatura fokusida toʻxtaydi; "kamroq harakat" sozlamasida avtomatik almashmaydi. Rasmlar oldindan yuklanadi, tayyor boʻlmagan rasmga oʻtilmaydi; rasm ochilmasa — oʻrnida nuqtali xaritada Toshkentdan yoʻnalish chiziladi.
+
+**Testlar:** brauzer testlari 42/42; yangi funksiyalar testi 59/59 (6 yoʻnalish ~2 soniyada almashadi, "Batafsil" havolasi ham almashadi, tugma ustida toʻxtaydi, chiziq bosib tanlash, pauza, iPhone 12 va 320 px telefonda sigʻadi, internetsiz xarita koʻrinishi); `file://` 16/16; onlayn 19/19; 8 kenglik × 10 sahifa — gorizontal scroll va JS xatosi yoʻq. Kadr tezligi (Pixel 5, CPU 4× sekin): oyna ochilishi 52, fon slayderi 60, scroll 60 kadr/s.
+
+**Cheklov:** havola orqali ochiladigan onlayn versiyada tashqi rasmlar bloklanadi — u yerda Turkiyadan boshqa davlatlar rasm oʻrnida xaritadagi yoʻnalish bilan koʻrinadi. Zip (taqdimot) va hostingdagi versiyada 6 ta davlatning hammasi rasm bilan.
+

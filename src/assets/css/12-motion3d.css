@@ -8,14 +8,16 @@
 .hero__media-in { position: absolute; inset: 0; }
 .hero__trail { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero__trail path { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
-.hero__plane { position: absolute; right: 7%; top: 19%; width: clamp(44px, 5.5vw, 88px); color: #fff; pointer-events: none; }
+.hero__plane { position: absolute; right: 8%; top: 17%; width: clamp(64px, 8.5vw, 136px); pointer-events: none; }
 .hero__plane-in { transform: rotate(-24deg); will-change: transform; }
-.hero__plane svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 10, 30, .45)); }
+.hero__plane .jet { display: block; width: 100%; height: auto; overflow: visible; }
+.motion-on .jet__trails { transform-box: view-box; transform-origin: 99px 100px; animation: trails-in 2.8s cubic-bezier(.3, .55, .15, 1) .45s both; }
+@keyframes trails-in { from { opacity: 0; transform: scaleX(.04); } 35% { opacity: 1; } }
 .hero__scroll { position: absolute; left: 50%; bottom: 22px; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, .72); }
 .hero__scroll-line { position: relative; width: 1.5px; height: 34px; overflow: hidden; background: rgba(255, 255, 255, .25); }
 .hero__scroll-line::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--orange); }
 .hero__scroll:hover { color: #fff; }
-@media (max-width: 960px) { .hero__scroll, .hero__trail { display: none; } .hero__plane { top: auto; bottom: 46%; right: 6%; } }
+@media (max-width: 960px) { .hero__scroll, .hero__trail { display: none; } .hero__plane { top: 168px; right: 5%; width: clamp(60px, 13vw, 96px); } }
 
 .motion-on .hero__media {
   transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--p, 0) * 22% + var(--my, 0) * -10px), 0) scale(calc(1.07 + var(--p, 0) * .14));

@@ -112,6 +112,9 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await pw.goto(base);
   const opened = await pw.waitForSelector('.wpop[open]', { timeout: 6000 }).then(() => true, () => false);
   ok(opened, 'kirish oynasi ochildi');
+  ok(await pw.locator('.wslide').count() >= 2, 'oynada bir nechta yoʻnalish: ' + await pw.locator('.wslide').count());
+  const rotated = await pw.waitForFunction(() => !document.querySelectorAll('.wslide')[0].classList.contains('is-on'), null, { timeout: 4500 }).then(() => true, () => false);
+  ok(rotated, 'oynadagi yoʻnalish ~2 soniyada almashdi');
   await pw.keyboard.press('Escape'); await pw.waitForTimeout(400);
   ok(!(await pw.evaluate(() => document.querySelector('.wpop').open)), 'Escape bilan yopildi');
   const n = await pw.locator('.hslide').count();

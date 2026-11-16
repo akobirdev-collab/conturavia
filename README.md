@@ -179,14 +179,14 @@ Token faqat serverda saqlanadi, brauzerga chiqmaydi. Himoya: honeypot, vaqt teks
 ## Bosh sahifa: fon rasmlari, kirish oynasi, narxlar
 
 - **Fon rasmlari almashib turadi** — `site.json` → `hero_slides` (rasm, joy nomi, kadrlash nuqtasi) va `hero_slide_seconds` (standart 6 soniya). Rasm sekin yaqinlashadi (Ken Burns), keyingisi yumshoq almashadi; pastda nuqtalar (faol nuqta vaqtni koʻrsatadi), joy nomi va pauza tugmasi. Birinchi rasm darhol, qolganlari navbati kelganda yuklanadi; ochilmagan rasm tashlab ketiladi. Sahifa yashirilganda, hero ekrandan chiqqanda yoki oyna ochiq paytda toʻxtaydi.
-- **Kirish oynasi** — `site.json` → `welcome_popup` (`enabled`, `delay_ms`, `destination`, `image`, `title`, `text`). Bosh sahifaga kirgandan ~2 soniya keyin xiralashgan fon ustida chiqadi, brauzer seansida **bir marta**. Esc, ✕, "Keyinroq koʻraman" yoki fonni bosish bilan yopiladi; fokus oyna ichida qoladi. Oʻchirish: `"enabled": false`.
+- **Kirish oynasi ("bort chiptasi")** — `site.json` → `welcome_popup`: `destinations` (qaysi yoʻnalishlar, tartib bilan), `slide_seconds` (standart 2), `delay_ms`, `images` (ixtiyoriy: yoʻnalish rasmini almashtirish, masalan `{"baa": "assets/img/own/dubai.jpg"}`). Bosh sahifaga kirgandan ~2 soniya keyin xiralashgan fon ustida chiqadi, brauzer seansida **bir marta**. Ichida yoʻnalishlar har 2 soniyada almashadi: rasm, TAS → aeroport kodi (tablo harflaridek almashadi), "Turkiyaga sayohat" sarlavhasi, shaharlar, mavsum va shu davlat sahifasiga "Batafsil" havolasi — hammasi `destinations.json` dan olinadi. Yuqoridagi chiziqlar vaqtni koʻrsatadi (bosib tanlash mumkin), chiptadagi samolyot TAS dan manzilga uchadi. Toʻxtaydi: sichqoncha tugmalar ustida, pauza tugmasi, telefonda rasmni bosib turish, klaviatura fokusi. Rasm ochilmasa (internet yoʻq) — oʻrnida xaritada Toshkentdan yoʻnalish koʻrinadi. Esc, ✕, "Keyinroq koʻraman" yoki fonni bosish bilan yopiladi. Oʻchirish: `"enabled": false`.
 - **Narxlar koʻrsatilmaydi** — `site.json` → `"show_prices": false`. Tur kartalari va sahifalarida "Narxi soʻrov boʻyicha", narx boʻyicha saralash va schema.org `Offer` yoʻq. Narxlarni qaytarish: `true` (tours.json dagi narxlar ishlatiladi).
 
 ## Animatsiyalar (3D va scroll)
 
 Kutubxonasiz, faqat CSS `transform`/`opacity` + kichik JS (`src/assets/js/07-motion.js`, `boot/boot.js`):
 
-- **Hero:** sarlavha harflari 3D aylanib chiqadi, fon va tablo sichqonchaga qarab siljiydi (parallaks), samolyot iz qoldirib uchib keladi; pastga aylantirganda sarlavha qatorlari ikki tomonga ajraladi, samolyot kattalashib uchib ketadi.
+- **Hero:** sarlavha harflari 3D aylanib chiqadi, fon va tablo sichqonchaga qarab siljiydi (parallaks), samolyot (yuqoridan koʻrinish, ConTur rangli dum, dvigatellar ortidan kondensat izlari) uchib keladi; pastga aylantirganda sarlavha qatorlari ikki tomonga ajraladi, samolyot kattalashib uchib ketadi.
 - **Katta matn lentasi:** slogan va yoʻnalishlar scroll bilan qarama-qarshi tomonga siljiydi.
 - **3D hikoya boʻlimi** (Apple saytlaridagi kabi "yopishqoq"): rasmlar 3D burilib joyiga keladi, bilet aylanadi, matn soʻzma-soʻz yonadi.
 - **Kartalar:** sichqoncha bilan 3D egiladi va yaltiraydi; scroll'da navbatma-navbat pastdan burilib chiqadi.

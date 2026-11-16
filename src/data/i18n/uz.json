@@ -248,5 +248,9 @@
   "slide_play": "Rasmlar almashinuvini davom ettirish",
   "popup_close": "Oynani yopish",
   "popup_later": "Keyinroq koʻraman",
-  "price_request_hint": "Aniq narxni menejer aytadi"
+  "price_request_hint": "Aniq narxni menejer aytadi",
+  "popup_label": "Mashhur yoʻnalishlar",
+  "popup_title": "{to} sayohat",
+  "popup_cities": "Shaharlar",
+  "popup_tg": "Telegram"
 }

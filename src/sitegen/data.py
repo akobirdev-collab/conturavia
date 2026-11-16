@@ -193,6 +193,12 @@ class Site:
             if ok:
                 self.destinations.append(d)
         self.dest_by_slug = {d["slug"]: d for d in self.destinations}
+        wp = self.site.get("welcome_popup") or {}
+        for slug in wp.get("destinations") or []:
+            if slug not in self.dest_by_slug:
+                self.warn("site.json → welcome_popup.destinations", f"'{slug}' yoʻnalishi topilmadi — kirish oynasida koʻrsatilmaydi")
+        for slug, src in (wp.get("images") or {}).items():
+            self.check_image(src, f"site.json → welcome_popup.images.{slug}")
 
     def _validate_hotels(self):
         self.hotels = {}

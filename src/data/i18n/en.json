@@ -248,5 +248,9 @@
   "slide_play": "Play the slideshow",
   "popup_close": "Close this window",
   "popup_later": "Maybe later",
-  "price_request_hint": "A manager will tell you the exact price"
+  "price_request_hint": "A manager will tell you the exact price",
+  "popup_label": "Popular destinations",
+  "popup_title": "Travel to {to}",
+  "popup_cities": "Cities",
+  "popup_tg": "Telegram"
 }
