@@ -2,15 +2,15 @@
   "_izoh": "Interfeys matnlari (oʻzbekcha). Kalitlar ru.json bilan bir xil boʻlishi shart — build.py tekshiradi. {n}, {name} kabi joylar avtomatik toʻldiriladi.",
 
   "meta_title_home": "ConTur — turlar va aviachiptalar Toshkentdan",
-  "meta_desc_home": "Tur paketlari, aviachiptalar, mehmonxona tanlash va sayohat sugʻurtasi. Toshkentdan Turkiya, BAA, Misr, Tailand va boshqa yoʻnalishlarga.",
+  "meta_desc_home": "Turpaketlar, aviachiptalar, mehmonxonalar, viza boʻyicha yordam va aeroport transferlari. Toshkentdan Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand va Yevropaga.",
   "meta_title_tours": "Tur paketlari va narxlar — ConTur",
   "meta_desc_tours": "Toshkentdan tur paketlari: yoʻnalish, mehmonxona, ovqatlanish turi, davomiylik va narx. Davlat boʻyicha filtrlang va narx boʻyicha saralang.",
   "meta_title_destinations": "Sayohat yoʻnalishlari — ConTur",
-  "meta_desc_destinations": "Turkiya, Maldiv orollari, Misr, BAA, Vyetnam, Malayziya va Tailand: mashhur joylar, qulay mavsum va xizmatlar.",
+  "meta_desc_destinations": "Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand, Yevropa va boshqa yoʻnalishlar: mashhur joylar, qulay mavsum va xizmatlar.",
   "meta_title_services": "Xizmatlar: aviachiptalar, turlar, mehmonxonalar — ConTur",
-  "meta_desc_services": "Aviachiptalar, tur paketlari, mehmonxona tanlash va sayohat sugʻurtasi — ConTur bilan bitta murojaatda.",
+  "meta_desc_services": "Xalqaro va ichki sayohatlar, turpaketlar, guruhli safarlar, aviachiptalar, mehmonxonalar, viza boʻyicha yordam va aeroport transferlari.",
   "meta_title_about": "Biz haqimizda — ConTur",
-  "meta_desc_about": "ConTur — Toshkentdagi aviachiptalar va turistik xizmatlar agentligi. Qanday ishlaymiz va qanday yordam beramiz.",
+  "meta_desc_about": "ConTuravia — qulay, ishonchli va unutilmas sayohatlarni tashkil etuvchi turistik kompaniya. Sayohatingiz — bizning masʼuliyatimiz!",
   "meta_title_gallery": "Fotogalereya — ConTur",
   "meta_desc_gallery": "Sayohat yoʻnalishlaridan suratlar: plyajlar, shaharlar va diqqatga sazovor joylar.",
   "meta_title_contacts": "Aloqa: telefon va Telegram — ConTur",
@@ -41,7 +41,7 @@
 
   "hero_title_1": "Dunyoning eng goʻzal",
   "hero_title_2": "manzillari sari sayohat",
-  "hero_text": "Turkiya, BAA, Misr, Tailand va boshqa yoʻnalishlarga turlar va aviachiptalar. Sana va sayohatchilar sonini yozing — menejer mos variantlarni narxi bilan yuboradi.",
+  "hero_text": "Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand va Yevropaga turlar va aviachiptalar. Sana va sayohatchilar sonini yozing — menejer mos variantlarni narxi bilan yuboradi.",
   "hero_btn_tours": "Tur paketlarini koʻrish",
   "hero_btn_contact": "Biz bilan bogʻlanish",
   "board_title": "Toshkentdan",
@@ -71,7 +71,7 @@
   "map_from": "Toshkent",
 
   "tours_title": "Tur paketlari",
-  "tours_text": "Mehmonxona, ovqatlanish va narxi koʻrsatilgan tayyor paketlar. Narx sanaga qarab oʻzgarishi mumkin — aniq narxni menejer tasdiqlaydi.",
+  "tours_text": "Har bir paketda aviabilet, mehmonxona, ovqatlanish, transfer, ekskursiyalar va shartlar koʻrsatiladi. Aniq narxni menejer tasdiqlaydi.",
   "tours_all": "Barcha tur paketlari",
   "tours_empty_title": "Joriy tur paketlarini menejerdan soʻrang",
   "tours_empty_text": "Tur narxlari sana va mehmonxonaga qarab tez-tez oʻzgaradi. Yoʻnalish, sana va sayohatchilar sonini yozing — mavjud variantlarni narxi bilan yuboramiz.",
@@ -143,7 +143,7 @@
   "dest_back": "Barcha yoʻnalishlar",
 
   "services_title": "Xizmatlar",
-  "services_text": "Bitta murojaatda — chipta, tur, mehmonxona va sugʻurta.",
+  "services_text": "Sayohatning barcha bosqichlari bir joyda: chipta, tur, mehmonxona, viza va transfer.",
   "services_all": "Barcha xizmatlar",
   "services_page_lead": "Sayohatning asosiy qismlarini bir joyda tashkil qilamiz. Qaysi xizmat kerakligini yozing — menejer variantlarni narxi bilan yuboradi.",
   "service_ask": "Shu xizmat boʻyicha yozish",
@@ -232,5 +232,11 @@
   "nf_btn": "Bosh sahifaga qaytish",
 
   "presentation_banner": "Taqdimot versiyasi: tur paketlari, mehmonxonalar va narxlar namunaviy — haqiqiy takliflar keyinroq qoʻshiladi.",
+  "pkg_title": "Har bir turpaketda koʻrsatiladi",
+  "story_more": "Biz haqimizda batafsil",
+  "tour_excursions": "Qoʻshimcha ekskursiyalar",
+  "tour_payment": "Toʻlov va bron qilish shartlari",
+  "c_company": "Kompaniya",
+  "scroll_hint": "Pastga aylantiring",
   "demo_banner": "DEMO koʻrinish: tur paketlari va mehmonxonalar toʻqib chiqarilgan, sariq belgilar — yetishmayotgan maʼlumotlar. Bu versiya hostingga yuklanmaydi."
 }

@@ -6,7 +6,7 @@
 .rmap__arc { fill: none; stroke: var(--orange); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .85; transition: opacity .3s, stroke-width .3s; }
 .rmap__hub-ring { fill: rgba(254, 106, 0, .18); stroke: rgba(254, 106, 0, .55); stroke-width: 1.5; }
 .rmap__hub-dot { fill: var(--orange); stroke: #fff; stroke-width: 3; }
-.rmap__label { font-family: var(--font); font-size: 22px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: var(--navy-900); stroke-width: 6px; stroke-linejoin: round; }
+.rmap__label { font-family: var(--font); font-size: 26px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: var(--navy-900); stroke-width: 6px; stroke-linejoin: round; }
 .rmap__label--hub { fill: var(--orange-300); }
 .rmap__pin { cursor: pointer; outline: none; }
 .rmap__halo { fill: rgba(255, 255, 255, 0); transition: fill .25s; }

@@ -31,10 +31,10 @@
   "contacts": {
     "phone": "+998507810550",
     "phone_display": "+998 50 781 05 50",
-    "telegram": "conturavia_uz",
+    "telegram": "ConTuravia_uz",
     "instagram": "conturavia.uz",
     "whatsapp": "",
-    "email": "",
+    "email": "conturaviauz@gmail.com",
     "city": { "uz": "Toshkent", "ru": "Ташкент" },
     "address": { "uz": "", "ru": "" },
     "hours": { "uz": "", "ru": "" },
@@ -56,6 +56,8 @@
 
   "images": {
     "hero": "unsplash:1537162998323-3d3675e0e87c",
-    "flight": "unsplash:1436491865332-7a61a109cc05"
+    "flight": "unsplash:1436491865332-7a61a109cc05",
+    "story_a": "assets/img/own/istanbul-galata.jpg",
+    "story_b": "assets/img/own/hotel-pool.jpg"
   }
 }

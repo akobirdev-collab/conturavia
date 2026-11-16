@@ -47,11 +47,11 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await page.goto(base + 'galereya/');
   await page.click('.gal__item:nth-child(1) .gal__link');
   await page.waitForTimeout(300);
-  ok((await page.locator('.lb__count').innerText()) === '1 / 9', 'hisoblagich 1 / 9');
+  ok((await page.locator('.lb__count').innerText()) === '1 / 14', 'hisoblagich 1 / 14');
   await page.keyboard.press('ArrowRight');
-  ok((await page.locator('.lb__count').innerText()) === '2 / 9', 'ArrowRight → 2 / 9');
+  ok((await page.locator('.lb__count').innerText()) === '2 / 14', 'ArrowRight → 2 / 14');
   await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
-  ok((await page.locator('.lb__count').innerText()) === '9 / 9', 'ArrowLeft aylanadi → 9 / 9');
+  ok((await page.locator('.lb__count').innerText()) === '14 / 14', 'ArrowLeft aylanadi → 14 / 14');
   ok((await page.locator('.lb__credit').innerText()).includes('Unsplash'), 'foto muallifi ko‘rsatiladi');
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
   ok(await page.evaluate(() => !!document.activeElement.closest('.lb')), 'Tab fokus lightbox ichida qoladi');
@@ -69,8 +69,8 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await page.goto(base + 'yonalishlar/');
   await page.click('.chip[data-filter="city"]');
   const vis = await page.locator('.dgrid > li:visible').count();
-  ok(vis === 3, 'Shaharlar filtri (turkiya, baa, malayziya): ' + vis + ' ta');
-  ok((await page.locator('.rmap__pin').count()) === 7, 'xaritada 7 ta pin');
+  ok(vis === 6, 'Shaharlar filtri (6 ta): ' + vis + ' ta');
+  ok((await page.locator('.rmap__pin').count()) === 10, 'xaritada 10 ta pin');
   const pinHref = await page.getAttribute('.rmap__pin[data-slug="misr"]', 'href');
   ok(pinHref === '../misr/', 'pin yo‘nalish sahifasiga olib boradi: ' + pinHref);
 

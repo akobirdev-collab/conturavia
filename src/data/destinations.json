@@ -1,10 +1,10 @@
 {
-  "_izoh": "Turistik yoʻnalishlar (davlatlar). slug — sahifa manzili (lotin harflarida, masalan /turkiya/). Yangi davlat qoʻshish: docs/DATA.md",
+  "_izoh": "Turistik yoʻnalishlar (davlatlar). slug — sahifa manzili (lotin harflarida, masalan /turkiya/). Yangi davlat qoʻshish: docs/DATA.md Birinchi 6 tasi bosh sahifada va 'Toshkentdan' tablosida koʻrsatiladi.",
   "destinations": [
     {
       "slug": "turkiya",
       "published": true,
-      "image": "unsplash:1527838832700-5059252407fa",
+      "image": "assets/img/own/istanbul-galata.jpg",
       "iata": "IST",
       "tags": [
         "sea",
@@ -54,6 +54,283 @@
       "map": {
         "lat": 41.0,
         "lon": 28.98,
+        "label": "top"
+      },
+      "image_position": "50% 32%"
+    },
+    {
+      "slug": "baa",
+      "published": true,
+      "image": "unsplash:1512453979798-5ea266f8880c",
+      "iata": "DXB",
+      "tags": [
+        "city",
+        "family",
+        "sea"
+      ],
+      "name": {
+        "uz": "BAA",
+        "ru": "ОАЭ"
+      },
+      "to": {
+        "uz": "BAAga",
+        "ru": "в ОАЭ"
+      },
+      "short": {
+        "uz": "Zamonaviy Dubay, choʻl va plyajlar",
+        "ru": "Современный Дубай, пустыня и пляжи"
+      },
+      "about": {
+        "uz": "BAA — zamonaviy shaharlar, savdo markazlari, plyajlar va choʻl safarilari. Dubay qisqa sayohat va xarid uchun, Abu-Dabi va Ras-al-Xayma esa tinchroq dam olish uchun tanlanadi.",
+        "ru": "ОАЭ — современные города, торговые центры, пляжи и сафари по пустыне. Дубай выбирают для коротких поездок и шопинга, Абу-Даби и Рас-эль-Хайму — для более спокойного отдыха."
+      },
+      "places": {
+        "uz": [
+          "Dubay",
+          "Abu-Dabi",
+          "Sharja",
+          "Ras-al-Xayma"
+        ],
+        "ru": [
+          "Дубай",
+          "Абу-Даби",
+          "Шарджа",
+          "Рас-эль-Хайма"
+        ]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda oktyabrdan aprelgacha; yozda havo juda issiq.",
+        "ru": "Самый комфортный период обычно с октября по апрель; летом очень жарко."
+      },
+      "season_short": {
+        "uz": "Oktabr–aprel",
+        "ru": "Октябрь–апрель"
+      },
+      "map": {
+        "lat": 25.2,
+        "lon": 55.27,
+        "label": "bottom"
+      }
+    },
+    {
+      "slug": "gruziya",
+      "published": true,
+      "image": "unsplash:1636137705197-461854694b28",
+      "iata": "TBS",
+      "tags": [
+        "city",
+        "adventure",
+        "sea"
+      ],
+      "name": {
+        "uz": "Gruziya",
+        "ru": "Грузия"
+      },
+      "to": {
+        "uz": "Gruziyaga",
+        "ru": "в Грузию"
+      },
+      "short": {
+        "uz": "Tbilisi, Batumi va togʻ manzaralari",
+        "ru": "Тбилиси, Батуми и горные пейзажи"
+      },
+      "about": {
+        "uz": "Qadimiy Tbilisi koʻchalari, Qora dengiz boʻyidagi Batumi va Kavkaz togʻlari — bitta safarda shahar, dengiz va togʻ dam olishi. Gruziya oshxonasi va mehmondoʻstligi bilan mashhur.",
+        "ru": "Старинные улицы Тбилиси, черноморский Батуми и Кавказские горы — город, море и горы в одной поездке. Грузия славится кухней и гостеприимством."
+      },
+      "places": {
+        "uz": [
+          "Tbilisi",
+          "Batumi",
+          "Mtsxeta",
+          "Kazbegi (Stepansminda)",
+          "Gudauri"
+        ],
+        "ru": [
+          "Тбилиси",
+          "Батуми",
+          "Мцхета",
+          "Казбеги (Степанцминда)",
+          "Гудаури"
+        ]
+      },
+      "season": {
+        "uz": "Shahar sayohatlari uchun bahor va kuz qulay. Batumida dengiz mavsumi — iyun–sentabr, togʻ-changʻi dam olishi — dekabr–mart.",
+        "ru": "Для городских поездок удобны весна и осень. Пляжный сезон в Батуми — июнь–сентябрь, горнолыжный отдых — декабрь–март."
+      },
+      "season_short": {
+        "uz": "Yil boʻyi",
+        "ru": "Круглый год"
+      },
+      "map": {
+        "lat": 41.72,
+        "lon": 44.79,
+        "label": "top"
+      }
+    },
+    {
+      "slug": "saudiya",
+      "published": true,
+      "image": "unsplash:1649225550894-338a246cc2be",
+      "iata": "JED",
+      "tags": [
+        "city",
+        "sea"
+      ],
+      "name": {
+        "uz": "Saudiya Arabistoni",
+        "ru": "Саудовская Аравия"
+      },
+      "to": {
+        "uz": "Saudiya Arabistoniga",
+        "ru": "в Саудовскую Аравию"
+      },
+      "short": {
+        "uz": "Jidda va Qizil dengiz sohili",
+        "ru": "Джидда и побережье Красного моря"
+      },
+      "about": {
+        "uz": "Jidda — Qizil dengiz boʻyidagi yirik shahar: tarixiy Al-Balad mavzesi, uzun sohil boʻyi (korniş) va zamonaviy markazlar. Jidda va boshqa yoʻnalishlarga sayohatlarni tashkil qilamiz.",
+        "ru": "Джидда — крупный город на берегу Красного моря: исторический район Аль-Балад, длинная набережная Корниш и современные кварталы. Организуем поездки в Джидду и другие направления."
+      },
+      "places": {
+        "uz": [
+          "Jidda",
+          "Al-Balad",
+          "Jidda kornishi",
+          "Ar-Riyod",
+          "Al-Ula"
+        ],
+        "ru": [
+          "Джидда",
+          "Аль-Балад",
+          "Корниш Джидды",
+          "Эр-Рияд",
+          "Аль-Ула"
+        ]
+      },
+      "season": {
+        "uz": "Eng qulay vaqt — oktabr–aprel. Yozda havo juda issiq boʻladi.",
+        "ru": "Лучшее время — октябрь–апрель. Летом очень жарко."
+      },
+      "season_short": {
+        "uz": "Oktabr–aprel",
+        "ru": "Октябрь–апрель"
+      },
+      "map": {
+        "lat": 21.54,
+        "lon": 39.17,
+        "label": "bottom"
+      }
+    },
+    {
+      "slug": "tailand",
+      "published": true,
+      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "iata": "BKK",
+      "tags": [
+        "sea",
+        "adventure",
+        "family"
+      ],
+      "name": {
+        "uz": "Tailand",
+        "ru": "Таиланд"
+      },
+      "to": {
+        "uz": "Tailandga",
+        "ru": "в Таиланд"
+      },
+      "short": {
+        "uz": "Orollar, ibodatxonalar va plyajlar",
+        "ru": "Острова, храмы и пляжи"
+      },
+      "about": {
+        "uz": "Tailand — orollar, ibodatxonalar, plyajlar va jonli shaharlar. Pxuket va Krabi plyaj uchun, Bangkok esa shahar va xaridlar uchun tanlanadi.",
+        "ru": "Таиланд — острова, храмы, пляжи и яркие города. Пхукет и Краби выбирают для пляжного отдыха, Бангкок — для города и шопинга."
+      },
+      "places": {
+        "uz": [
+          "Pxuket",
+          "Pattayya",
+          "Bangkok",
+          "Krabi",
+          "Samui oroli"
+        ],
+        "ru": [
+          "Пхукет",
+          "Паттайя",
+          "Бангкок",
+          "Краби",
+          "Остров Самуи"
+        ]
+      },
+      "season": {
+        "uz": "Eng qulay davr odatda noyabrdan martgacha.",
+        "ru": "Самый комфортный период обычно с ноября по март."
+      },
+      "season_short": {
+        "uz": "Noyabr–mart",
+        "ru": "Ноябрь–март"
+      },
+      "map": {
+        "lat": 13.75,
+        "lon": 100.5,
+        "label": "left"
+      }
+    },
+    {
+      "slug": "yevropa",
+      "published": true,
+      "image": "unsplash:1761953442061-c9cf55edfb48",
+      "iata": "",
+      "tags": [
+        "city",
+        "family"
+      ],
+      "name": {
+        "uz": "Yevropa",
+        "ru": "Европа"
+      },
+      "to": {
+        "uz": "Yevropaga",
+        "ru": "в Европу"
+      },
+      "short": {
+        "uz": "Mashhur Yevropa shaharlari",
+        "ru": "Популярные города Европы"
+      },
+      "about": {
+        "uz": "Parij, Rim, Praga, Vena, Barselona kabi mashhur Yevropa shaharlari: tarixiy markazlar, muzeylar va meʼmoriy obidalar. Qaysi shaharlarni koʻrmoqchi ekaningizni yozing — mos variantlarni taklif qilamiz. Shengen vizasi boʻyicha maslahat beramiz.",
+        "ru": "Популярные города Европы — Париж, Рим, Прага, Вена, Барселона: исторические центры, музеи и памятники архитектуры. Напишите, какие города хотите увидеть, — предложим подходящие варианты. Консультируем по шенгенской визе."
+      },
+      "places": {
+        "uz": [
+          "Parij",
+          "Rim",
+          "Praga",
+          "Vena",
+          "Barselona"
+        ],
+        "ru": [
+          "Париж",
+          "Рим",
+          "Прага",
+          "Вена",
+          "Барселона"
+        ]
+      },
+      "season": {
+        "uz": "Shahar sayohatlari uchun aprel–iyun va sentabr–oktabr qulay; dekabrda Rojdestvo yarmarkalari boʻladi.",
+        "ru": "Для городских поездок удобны апрель–июнь и сентябрь–октябрь; в декабре проходят рождественские ярмарки."
+      },
+      "season_short": {
+        "uz": "Aprel–oktabr",
+        "ru": "Апрель–октябрь"
+      },
+      "map": {
+        "lat": 50.08,
+        "lon": 14.42,
         "label": "top"
       }
     },
@@ -166,60 +443,6 @@
       }
     },
     {
-      "slug": "baa",
-      "published": true,
-      "image": "unsplash:1512453979798-5ea266f8880c",
-      "iata": "DXB",
-      "tags": [
-        "city",
-        "family",
-        "sea"
-      ],
-      "name": {
-        "uz": "BAA",
-        "ru": "ОАЭ"
-      },
-      "to": {
-        "uz": "BAAga",
-        "ru": "в ОАЭ"
-      },
-      "short": {
-        "uz": "Zamonaviy Dubay, choʻl va plyajlar",
-        "ru": "Современный Дубай, пустыня и пляжи"
-      },
-      "about": {
-        "uz": "BAA — zamonaviy shaharlar, savdo markazlari, plyajlar va choʻl safarilari. Dubay qisqa sayohat va xarid uchun, Abu-Dabi va Ras-al-Xayma esa tinchroq dam olish uchun tanlanadi.",
-        "ru": "ОАЭ — современные города, торговые центры, пляжи и сафари по пустыне. Дубай выбирают для коротких поездок и шопинга, Абу-Даби и Рас-эль-Хайму — для более спокойного отдыха."
-      },
-      "places": {
-        "uz": [
-          "Dubay",
-          "Abu-Dabi",
-          "Sharja",
-          "Ras-al-Xayma"
-        ],
-        "ru": [
-          "Дубай",
-          "Абу-Даби",
-          "Шарджа",
-          "Рас-эль-Хайма"
-        ]
-      },
-      "season": {
-        "uz": "Eng qulay davr odatda oktyabrdan aprelgacha; yozda havo juda issiq.",
-        "ru": "Самый комфортный период обычно с октября по апрель; летом очень жарко."
-      },
-      "season_short": {
-        "uz": "Oktabr–aprel",
-        "ru": "Октябрь–апрель"
-      },
-      "map": {
-        "lat": 25.2,
-        "lon": 55.27,
-        "label": "bottom"
-      }
-    },
-    {
       "slug": "vyetnam",
       "published": true,
       "image": "unsplash:1519451241324-20b4ea2c4220",
@@ -326,62 +549,6 @@
         "lat": 3.14,
         "lon": 101.69,
         "label": "right"
-      }
-    },
-    {
-      "slug": "tailand",
-      "published": true,
-      "image": "unsplash:1552465011-b4e21bf6e79a",
-      "iata": "BKK",
-      "tags": [
-        "sea",
-        "adventure",
-        "family"
-      ],
-      "name": {
-        "uz": "Tailand",
-        "ru": "Таиланд"
-      },
-      "to": {
-        "uz": "Tailandga",
-        "ru": "в Таиланд"
-      },
-      "short": {
-        "uz": "Orollar, ibodatxonalar va plyajlar",
-        "ru": "Острова, храмы и пляжи"
-      },
-      "about": {
-        "uz": "Tailand — orollar, ibodatxonalar, plyajlar va jonli shaharlar. Pxuket va Krabi plyaj uchun, Bangkok esa shahar va xaridlar uchun tanlanadi.",
-        "ru": "Таиланд — острова, храмы, пляжи и яркие города. Пхукет и Краби выбирают для пляжного отдыха, Бангкок — для города и шопинга."
-      },
-      "places": {
-        "uz": [
-          "Pxuket",
-          "Pattayya",
-          "Bangkok",
-          "Krabi",
-          "Samui oroli"
-        ],
-        "ru": [
-          "Пхукет",
-          "Паттайя",
-          "Бангкок",
-          "Краби",
-          "Остров Самуи"
-        ]
-      },
-      "season": {
-        "uz": "Eng qulay davr odatda noyabrdan martgacha.",
-        "ru": "Самый комфортный период обычно с ноября по март."
-      },
-      "season_short": {
-        "uz": "Noyabr–mart",
-        "ru": "Ноябрь–март"
-      },
-      "map": {
-        "lat": 13.75,
-        "lon": 100.5,
-        "label": "left"
       }
     }
   ]

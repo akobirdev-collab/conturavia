@@ -117,7 +117,8 @@ def build(args):
         return 1
 
     css, js = bundle_css(), bundle_js()
-    site.version = hashlib.md5((css + js).encode("utf-8")).hexdigest()[:8]
+    js_boot = (SRC / "assets" / "js" / "boot" / "boot.js").read_text(encoding="utf-8")
+    site.version = hashlib.md5((css + js + js_boot).encode("utf-8")).hexdigest()[:8]
 
     try:
         rendered = []   # (fayl yoʻli, ctx, html)
@@ -158,6 +159,7 @@ def build(args):
                     ignore=shutil.ignore_patterns(".gitkeep", ".DS_Store", "css", "js", "originals"))
     write(out, "assets/css/style.css", css)
     write(out, "assets/js/main.js", js)
+    write(out, "assets/js/boot.js", (SRC / "assets" / "js" / "boot" / "boot.js").read_text(encoding="utf-8"))
     write(out, "assets/img/map-dots.svg", mapgen.dots_svg())
     for rel_path, ctx, html in rendered:
         write(out, rel_path, finalize(ctx, html))

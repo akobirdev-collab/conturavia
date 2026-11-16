@@ -31,6 +31,7 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 | `analytics` | `google_tag_id`, `yandex_metrica_id` |
 | `lead_form.enabled` | Ariza formasi (PHP kerak). Standart: `false` |
 | `images.hero`, `images.flight` | Bosh sahifa rasmlari |
+| `images.story_a`, `images.story_b` | Bosh sahifadagi 3D hikoya boʻlimi rasmlari (tik va yotiq) |
 
 ## company.json — kompaniya haqida
 
@@ -38,6 +39,8 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 
 ```json
 {
+  "name": "ConTuravia",
+  "slogan":  { "uz": "Sayohatingiz — bizning masʼuliyatimiz!", "ru": "..." },
   "about":   { "uz": "Kompaniya haqida 2–4 gap...", "ru": "..." },
   "history": { "uz": "...", "ru": "..." },
   "mission": { "uz": "...", "ru": "..." },
@@ -50,13 +53,20 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
   "team": [ { "name": "Dilnoza Karimova", "role": { "uz": "Menejer", "ru": "Менеджер" }, "photo": "assets/img/team/dilnoza.jpg" } ],
   "office_photos": [ "assets/img/office/1.jpg", { "image": "assets/img/office/2.jpg", "caption": { "uz": "Qabulxona", "ru": "Приёмная" } } ],
   "partners": [ { "name": "Turkish Airlines", "logo": "assets/img/partners/tk.svg", "url": "https://..." } ],
-  "process": [ ...qadamlar ("Qanday ishlaymiz")... ]
+  "process": [ ...qadamlar ("Qanday ishlaymiz")... ],
+  "package_includes": [ { "icon": "plane", "text": { "uz": "Aviabilet", "ru": "Авиабилет" } } ],
+  "price_factors": { "uz": "Narxlar sana, aviakompaniya ... qarab belgilanadi.", "ru": "..." }
 }
 ```
+
+`slogan` — hero va "Biz haqimizda" sahifasida; `about` — bosh sahifadagi 3D hikoya boʻlimida (soʻzlar scroll bilan yonadi).
+`package_includes` va `price_factors` — "Har bir turpaketda koʻrsatiladi" bloki (bosh sahifa, Tur paketlari, Biz haqimizda).
 
 Litsenziya va yuridik nom kiritilsa: "Biz haqimizda" sahifasida "Rasmiy maʼlumotlar" bloki, footerda "Litsenziat" qatori va schema.org `legalName` paydo boʻladi.
 
 ## destinations.json — yoʻnalishlar
+
+Birinchi 6 ta yoʻnalish (fayldagi tartibda) bosh sahifada va hero tablosida chiqadi.
 
 | Maydon | Majburiy | Tavsif |
 |---|---|---|
@@ -70,6 +80,7 @@ Litsenziya va yuridik nom kiritilsa: "Biz haqimizda" sahifasida "Rasmiy maʼlumo
 | `season`, `season_short` | | Mavsum matni va qisqa koʻrinishi ("May–oktabr") |
 | `map` | | `{"lat": 41.0, "lon": 28.98, "label": "top"}` — xaritadagi nuqta; `label`: top/bottom/left/right |
 | `gallery` | | Qoʻshimcha rasmlar (2+ boʻlsa sahifada galereya chiqadi) |
+| `image_position` | | Mahalliy rasm kadri, masalan `"50% 32%"` (tik rasmda minora tepasi koʻrinsin) |
 | `published` | | `false` — yashirish |
 
 ## tours.json — tur paketlari
@@ -95,6 +106,8 @@ Litsenziya va yuridik nom kiritilsa: "Biz haqimizda" sahifasida "Rasmiy maʼlumo
 | `room` | | Xona turi |
 | `meal` | | `RO` ovqatsiz, `BB` nonushta, `HB` nonushta+kechki, `FB` toʻliq pansion, `AI` hammasi kiritilgan, `UAI` ultra |
 | `includes`, `excludes`, `conditions` | | Roʻyxatlar (ikki tilli) |
+| `excursions` | | Qoʻshimcha ekskursiyalar roʻyxati |
+| `payment_terms` | | Toʻlov va bron qilish shartlari roʻyxati |
 | `itinerary` | | `[{"title": {...}, "text": {...}}]` — kunlik dastur |
 | `gallery` | | Qoʻshimcha rasmlar |
 | `featured` | | `true` — bosh sahifada koʻrsatiladi (eng koʻpi 3 ta) |
@@ -121,7 +134,7 @@ Litsenziya va yuridik nom kiritilsa: "Biz haqimizda" sahifasida "Rasmiy maʼlumo
 `[{"icon": "plane", "title": {...}, "text": {...}, "details": {...}}]`. **Faqat haqiqatda koʻrsatiladigan xizmatlar.**
 Masalan, viza yordami, transfer yoki ekskursiyalar kompaniya tomonidan tasdiqlansa qoʻshiladi.
 
-Mavjud ikonlar: `plane, suitcase, bed, shield, passport` (viza), `bus` (transfer), `camera` (ekskursiya), `globe, ticket, users, building, award, calendar, map, pin, phone, mail, check, info, sun, moon, utensils, star, telegram`.
+Mavjud ikonlar: `plane, suitcase, bed, shield, passport` (viza), `bus` (transfer), `camera` (ekskursiya), `graduation` (oʻquvchilar), `globe, ticket, users, building, award, calendar, map, pin, phone, mail, check, info, sun, moon, utensils, star, telegram`.
 
 ## gallery.json — fotogalereya
 

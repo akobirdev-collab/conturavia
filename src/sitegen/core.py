@@ -109,6 +109,30 @@ def fmt_date(lang, value):
     return t(lang, "date_format", d=d.day, month=month, y=d.year)
 
 
+def split_words(text, start=0):
+    """Animatsiya uchun soʻzlarni <span class="wd"> ga ajratadi (matn oʻqilishi oʻzgarmaydi)."""
+    words = []
+    for w in str(text).split():
+        if w in ("—", "–", "-") and words:      # tire qator boshiga tushib qolmasin
+            words[-1] += "\u00a0" + w
+        else:
+            words.append(w)
+    out = [f'<span class="wd" style="--i:{start + i}">{e(w)}</span>' for i, w in enumerate(words)]
+    return " ".join(out)
+
+
+def split_chars(text, start=0):
+    """Hero sarlavhasi uchun: soʻz -> harflar (ekran oʻqigichdan yashiriladi, toʻliq matn alohida beriladi)."""
+    words, i = [], start
+    for w in str(text).split():
+        chars = []
+        for ch in w:
+            chars.append(f'<span class="ch" style="--i:{i}">{e(ch)}</span>')
+            i += 1
+        words.append(f'<span class="w">{"".join(chars)}</span>')
+    return " ".join(words), i
+
+
 # ---------------------------------------------------------------- manzillar
 def prefix(lang):
     return "" if lang == G.default_lang else f"{lang}/"
@@ -192,11 +216,11 @@ def _local_variants(src):
     """assets/img/x/foo.jpg -> mavjud foo-480.webp ... variantlari."""
     p = G.src / src
     found = []
-    for w in PHOTO_WIDTHS:
-        v = p.with_name(f"{p.stem}-{w}.webp")
-        if v.exists():
-            found.append((w, str(v.relative_to(G.src)).replace("\\", "/")))
-    return found
+    for v in p.parent.glob(f"{p.stem}-*.webp"):
+        suffix = v.stem[len(p.stem) + 1:]
+        if suffix.isdigit():
+            found.append((int(suffix), str(v.relative_to(G.src)).replace("\\", "/")))
+    return sorted(found)
 
 
 def image_set(ctx, src, ratio=None):
@@ -217,7 +241,7 @@ def image_set(ctx, src, ratio=None):
     variants = _local_variants(src)
     if variants:
         srcset = ", ".join(f"{ctx.href(p)} {w}w" for w, p in variants)
-        default = next((p for w, p in variants if w == 1200), variants[-1][1])
+        default = next((p for w, p in variants if w >= 1000), variants[-1][1])
         return ctx.href(default), srcset
     return ctx.href(src), ""
 
@@ -246,13 +270,15 @@ def og_image(src):
     return abs_url(src)
 
 
-def img(ctx, src, cls="", sizes="100vw", alt="", eager=False, w=1200, h=800, crop=True):
+def img(ctx, src, cls="", sizes="100vw", alt="", eager=False, w=1200, h=800, crop=True, pos=""):
     if not src:
         return ""
     default, srcset = image_set(ctx, src, (h / w) if crop else None)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     ss = f' srcset="{e(srcset)}" sizes="{e(sizes)}"' if srcset else ""
     c = f' class="{cls}"' if cls else ""
+    if pos:   # mahalliy rasm uchun kadrlash nuqtasi (masalan "50% 30%")
+        c += f' style="object-position:{e(pos)}"'
     return (f'<img{c} src="{e(default)}"{ss} alt="{e(alt)}" width="{w}" height="{h}" '
             f'{load} decoding="async">')
 
@@ -295,6 +321,7 @@ ICONS = {
     "refresh": '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
     "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     "youtube": '<path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+    "graduation": '<path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
     "link": '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
 }
 FILLED = {

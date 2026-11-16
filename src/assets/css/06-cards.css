@@ -7,8 +7,11 @@
 .dgrid--bento > .s-7 { grid-column: span 7; height: 420px; }
 .dgrid--bento > .s-5 { grid-column: span 5; height: 420px; }
 .dgrid--bento > .s-6 { grid-column: span 6; }
-.dgrid--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.dgrid--grid > li { height: 360px; }
+.dgrid--bento > .s-12 { grid-column: span 12; height: 360px; }
+.dgrid--grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dgrid--grid > li { grid-column: span 2; height: 360px; }
+.dgrid--grid > li:last-child:nth-child(3n+1) { grid-column: span 6; }
+.dgrid--grid > li:nth-last-child(2):nth-child(3n+1), .dgrid--grid > li:last-child:nth-child(3n+2) { grid-column: span 3; }
 .dgrid--row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dgrid--row > li { height: 260px; }
 .dgrid > li[hidden] { display: none; }
@@ -45,12 +48,13 @@
 @media (max-width: 1000px) {
   .dgrid--bento, .dgrid--grid, .dgrid--row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .dgrid--bento > li, .dgrid--bento > .s-5, .dgrid--bento > .s-6 { grid-column: span 1; height: 300px; }
-  .dgrid--bento > .s-7 { grid-column: span 2; height: 340px; }
-  .dgrid--grid > li { height: 320px; }
+  .dgrid--bento > .s-7, .dgrid--bento > .s-12 { grid-column: span 2; height: 340px; }
+  .dgrid--grid > li, .dgrid--grid > li:nth-last-child(2):nth-child(3n+1), .dgrid--grid > li:last-child:nth-child(3n+2), .dgrid--grid > li:last-child:nth-child(3n+1) { grid-column: span 1; height: 320px; }
+  .dgrid--grid > li:last-child:nth-child(odd) { grid-column: span 2; }
 }
 @media (max-width: 600px) {
   .dgrid--bento, .dgrid--grid, .dgrid--row { grid-template-columns: minmax(0, 1fr); }
-  .dgrid--bento > li, .dgrid--bento > .s-7, .dgrid--grid > li { grid-column: span 1; height: 280px; }
+  .dgrid--bento > li, .dgrid--bento > .s-7, .dgrid--bento > .s-12, .dgrid--grid > li, .dgrid--grid > li:last-child:nth-child(odd), .dgrid--grid > li:last-child:nth-child(3n+1), .dgrid--grid > li:nth-last-child(2):nth-child(3n+1), .dgrid--grid > li:last-child:nth-child(3n+2) { grid-column: span 1; height: 280px; }
   .dgrid--row > li { height: 220px; }
 }
 
@@ -99,18 +103,19 @@
 .empty__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 900px) { .empty { grid-template-columns: minmax(0, 1fr); } .empty__btns .btn { flex: 1 1 200px; } }
 
-/* ---------- Xizmatlar ---------- */
-.svcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.svc { padding: 28px 28px 8px 0; }
-.svc + .svc { padding-left: 28px; border-left: 1px solid var(--line); }
-.svc__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 14px; background: var(--bg-soft); color: var(--navy); }
+/* ---------- Xizmatlar (3 ustunli toʻr) ---------- */
+.svcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.svc { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
+.svc:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid var(--line); }
+.svc__icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 14px; background: var(--bg-soft); color: var(--navy); transition: background-color .3s, color .3s, transform .5s var(--ease); }
 .section--soft .svc__icon { background: #fff; }
+.svc:hover .svc__icon { background: var(--navy); color: #fff; transform: translateY(-3px) rotate(-6deg); }
 .svc__icon svg { width: 26px; height: 26px; }
 .svc__title { margin-bottom: 8px; font-size: 19px; }
 .svc p { font-size: 15px; color: var(--muted); }
 @media (max-width: 960px) {
   .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .svc, .svc + .svc { padding: 24px 20px 24px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .svc, .svc:not(:nth-child(3n+1)) { padding: 24px 20px 24px 0; border-left: 0; }
   .svc:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
 }
 @media (max-width: 520px) {

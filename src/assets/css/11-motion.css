@@ -1,7 +1,7 @@
 /* Animatsiyalar: faqat transform va opacity. Foydalanuvchi "kamroq harakat" tanlasa — oʻchiriladi. */
 @media (prefers-reduced-motion: no-preference) {
   /* Hero: matnlar ketma-ket chiqadi, fon rasmi bir marta yengil "joylashadi" */
-  .hero .anim { animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
+  .hero .anim { animation: rise .9s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
   .hero__img { animation: settle 2.6s cubic-bezier(.25, .6, .3, 1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
   @keyframes settle { from { transform: scale(1.08); } }
@@ -11,9 +11,9 @@
   .js .reveal.is-visible { opacity: 1; transform: none; }
 
   /* Xarita: marshrut chiziqlari bir marta chiziladi */
-  .js .rmap__arc { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.45, 0, .2, 1), opacity .3s, stroke-width .3s; transition-delay: calc(var(--i, 0) * 120ms + 200ms), 0s, 0s; }
+  .js .rmap__arc { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.45, 0, .2, 1), opacity .3s, stroke-width .3s; transition-delay: calc(var(--i, 0) * 70ms + 150ms), 0s, 0s; }
   .js .is-visible .rmap__arc { stroke-dashoffset: 0; }
-  .js .rmap__pin { opacity: 0; transition: opacity .5s ease; transition-delay: calc(var(--i, 0) * 120ms + 900ms); }
+  .js .rmap__pin { opacity: 0; transition: opacity .5s ease; transition-delay: calc(var(--i, 0) * 70ms + 500ms); }
   .js .is-visible .rmap__pin { opacity: 1; }
 }
 

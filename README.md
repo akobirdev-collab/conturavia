@@ -173,6 +173,19 @@ Hozir **oʻchiq**. Bu bronlash emas — faqat "menga qoʻngʻiroq qiling" soʻro
 
 Token faqat serverda saqlanadi, brauzerga chiqmaydi. Himoya: honeypot, vaqt tekshiruvi, IP-limit (10 daqiqada 5 ta), maydon tekshiruvi, `config.php` ga brauzerdan kirish yopiq.
 
+## Animatsiyalar (3D va scroll)
+
+Kutubxonasiz, faqat CSS `transform`/`opacity` + kichik JS (`src/assets/js/07-motion.js`, `boot/boot.js`):
+
+- **Hero:** sarlavha harflari 3D aylanib chiqadi, fon va tablo sichqonchaga qarab siljiydi (parallaks), samolyot iz qoldirib uchib keladi; pastga aylantirganda sarlavha qatorlari ikki tomonga ajraladi, samolyot kattalashib uchib ketadi.
+- **Katta matn lentasi:** slogan va yoʻnalishlar scroll bilan qarama-qarshi tomonga siljiydi.
+- **3D hikoya boʻlimi** (Apple saytlaridagi kabi "yopishqoq"): rasmlar 3D burilib joyiga keladi, bilet aylanadi, matn soʻzma-soʻz yonadi.
+- **Kartalar:** sichqoncha bilan 3D egiladi va yaltiraydi; scroll'da navbatma-navbat pastdan burilib chiqadi.
+- **Xarita:** qoʻnayotgan samolyotdan koʻrinishdek egilib ochiladi, marshrutlar chiziladi.
+- Sarlavhalar soʻzma-soʻz chiqadi; davlat sahifasida rasm parallaksi.
+
+Telefonlarda yengillashtirilgan (sichqoncha effektlari va "yopishqoq" boʻlim oʻchadi). Tizimda "kamroq harakat" yoqilgan boʻlsa — hammasi oʻchadi, sayt oddiy holatda koʻrinadi.
+
 ## Analitika
 
 `site.json` → `analytics.google_tag_id` (`G-XXXX`) yoki `yandex_metrica_id`. Kiritilmasa hech narsa yuklanmaydi.

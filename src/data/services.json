@@ -2,10 +2,43 @@
   "_izoh": "Kompaniya HAQIQATDA koʻrsatadigan xizmatlar. Tasdiqlanmagan xizmatni qoʻshmang. Mavjud ikonlar: docs/DATA.md",
   "services": [
     {
+      "icon": "globe",
+      "title": {
+        "uz": "Xalqaro va ichki turistik sayohatlar",
+        "ru": "Международные и внутренние путешествия"
+      },
+      "text": {
+        "uz": "Chet elga va Oʻzbekiston boʻylab sayohatlarni tashkil qilamiz.",
+        "ru": "Организуем поездки за рубеж и по Узбекистану."
+      }
+    },
+    {
+      "icon": "suitcase",
+      "title": {
+        "uz": "Individual va oilaviy turpaketlar",
+        "ru": "Индивидуальные и семейные турпакеты"
+      },
+      "text": {
+        "uz": "Parvoz, mehmonxona va transfer — sanalaringiz va byudjetingizga mos paketda.",
+        "ru": "Перелёт, отель и трансфер — в пакете под ваши даты и бюджет."
+      }
+    },
+    {
+      "icon": "users",
+      "title": {
+        "uz": "Guruhli va korporativ sayohatlar",
+        "ru": "Групповые и корпоративные поездки"
+      },
+      "text": {
+        "uz": "Jamoalar, tashkilotlar va doʻstlar guruhi uchun safarlar.",
+        "ru": "Поездки для коллективов, компаний и групп друзей."
+      }
+    },
+    {
       "icon": "plane",
       "title": {
-        "uz": "Aviachiptalar",
-        "ru": "Авиабилеты"
+        "uz": "Aviachiptalarni bron qilish",
+        "ru": "Бронирование авиабилетов"
       },
       "text": {
         "uz": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish.",
@@ -13,25 +46,47 @@
       }
     },
     {
-      "icon": "suitcase",
-      "title": {
-        "uz": "Tur paketlar",
-        "ru": "Турпакеты"
-      },
-      "text": {
-        "uz": "Parvoz, mehmonxona va transfer — bitta paketda.",
-        "ru": "Перелёт, отель и трансфер — одним пакетом."
-      }
-    },
-    {
       "icon": "bed",
       "title": {
-        "uz": "Mehmonxonalar",
-        "ru": "Отели"
+        "uz": "Mehmonxonalarni tanlash va bron qilish",
+        "ru": "Подбор и бронирование отелей"
       },
       "text": {
         "uz": "Byudjet va talablaringizga mos joylashuv.",
         "ru": "Размещение под ваш бюджет и пожелания."
+      }
+    },
+    {
+      "icon": "passport",
+      "title": {
+        "uz": "Viza olish boʻyicha maslahat va yordam",
+        "ru": "Консультация и помощь с визой"
+      },
+      "text": {
+        "uz": "Kerakli hujjatlar va topshirish tartibi boʻyicha maslahat beramiz.",
+        "ru": "Подскажем, какие документы нужны и как их подать."
+      }
+    },
+    {
+      "icon": "bus",
+      "title": {
+        "uz": "Aeroport transferlari",
+        "ru": "Трансферы из аэропорта"
+      },
+      "text": {
+        "uz": "Aeroportda kutib olish va mehmonxonagacha yetkazish.",
+        "ru": "Встреча в аэропорту и доставка до отеля."
+      }
+    },
+    {
+      "icon": "graduation",
+      "title": {
+        "uz": "Maktab oʻquvchilari va talabalar uchun guruhli safarlar",
+        "ru": "Групповые поездки для школьников и студентов"
+      },
+      "text": {
+        "uz": "Maktab va oliygohlar guruhlari uchun safarlarni tashkil qilamiz.",
+        "ru": "Организуем поездки для групп школ и вузов."
       }
     },
     {

@@ -25,9 +25,10 @@ def convert(path: Path, Image):
     n = 0
     with Image.open(path) as im:
         im = im.convert("RGB")
-        for w in WIDTHS:
-            if im.width < w and w != WIDTHS[0]:
-                continue
+        widths = [w for w in WIDTHS if w < im.width] or [WIDTHS[0]]
+        if im.width <= WIDTHS[-1] and im.width not in widths:
+            widths.append(im.width)          # asl oʻlchamdagi variant ham (sifat yoʻqolmasin)
+        for w in widths:
             out = path.with_name(f"{path.stem}-{w}.webp")
             h = round(im.height * w / im.width)
             im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=78, method=6)

@@ -132,3 +132,17 @@ README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/bu
 - **Rasmlar** hozircha Unsplash CDN dan (vaqtinchalik, galereyada "Foto: Unsplash"). Internetli kompyuterda `fetch_images.py` bilan lokal qilish yoki oʻz suratlari bilan almashtirish kerak.
 - Shrift Google Fonts'dan yuklanadi; xohlansa lokal (self-host) qilish mumkin (CSP ham moslashtiriladi).
 - Bosh sahifa va ichki sahifalarning `og:image` i umumiy (`og-image.jpg`); davlat va tur sahifalarida oʻz rasmi.
+
+---
+
+## 11. Yangilanish: 3D animatsiyalar va yangi maʼlumotlar (2026-11-16)
+
+**Qoʻshilgan maʼlumotlar (loyiha egasidan):** slogan "Sayohatingiz — bizning masʼuliyatimiz!", kompaniya haqida matn (ConTuravia), email `conturaviauz@gmail.com`, Telegram `@ConTuravia_uz`; 8 ta xizmat (oldingi "Sayohat sugʻurtasi" saqlandi — jami 9); yangi yoʻnalishlar: Gruziya, Saudiya Arabistoni, Yevropa (oldingi Maldiv, Misr, Vyetnam, Malayziya saqlandi — jami 10); "Har bir turpaketda koʻrsatiladi" bloki va narx qanday belgilanishi; ikki rasm (Istanbul — Galata minorasi, mehmonxona) — Turkiya kartasi, 3D hikoya boʻlimi va galereyada.
+
+**Yangi rasmlar:** Tbilisi (Vadym Lebedych), Jidda (Yasser Mutwakil), Praga (Emir Kutluay) — Unsplash bepul litsenziyasi, muallif galereyada koʻrsatilgan.
+
+**Xarita** gʻarbga — Yevropagacha kengaytirildi (Italiya, Fransiya, Ispaniya, Boltiq qirgʻoqlari), 10 ta pin.
+
+**Animatsiyalar** — README → "Animatsiyalar" boʻlimi.
+
+**Testlar:** build (35 / 43 sahifa) xatosiz; `check_site.py` — hammasi joyida; brauzer testlari 32/32; 8 ta ekran kengligi × 13 sahifa (scroll bilan) — gorizontal scroll va JS xatosi yoʻq; taqdimot versiyasi `file://` orqali 16/16.

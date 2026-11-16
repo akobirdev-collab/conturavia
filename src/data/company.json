@@ -1,43 +1,128 @@
 {
   "_izoh": "Kompaniya haqidagi maʼlumotlar. FAQAT haqiqiy, tasdiqlangan maʼlumot kiriting. Boʻsh maydon saytda koʻrinmaydi. Namuna: docs/DATA.md",
-
-  "about": { "uz": "", "ru": "" },
-  "history": { "uz": "", "ru": "" },
-  "mission": { "uz": "", "ru": "" },
-
+  "name": "ConTuravia",
+  "slogan": {
+    "uz": "Sayohatingiz — bizning masʼuliyatimiz!",
+    "ru": "Ваше путешествие — наша ответственность!"
+  },
+  "about": {
+    "uz": "ConTuravia — mijozlar uchun qulay, ishonchli va unutilmas sayohatlarni tashkil etishga yoʻnaltirilgan turistik kompaniya. Biz individual va guruhli sayohatlar, aviachiptalar, mehmonxonalar va turistik xizmatlarni taklif etamiz.",
+    "ru": "ConTuravia — туристическая компания, которая организует для клиентов удобные, надёжные и незабываемые путешествия. Мы предлагаем индивидуальные и групповые поездки, авиабилеты, отели и туристические услуги."
+  },
+  "history": {
+    "uz": "",
+    "ru": ""
+  },
+  "mission": {
+    "uz": "",
+    "ru": ""
+  },
   "founded_year": null,
   "legal_name": "",
   "license": {
     "number": "",
-    "issued_by": { "uz": "", "ru": "" },
+    "issued_by": {
+      "uz": "",
+      "ru": ""
+    },
     "date": ""
   },
   "registration": {
     "inn": ""
   },
-
   "stats": [],
   "advantages": [],
   "team": [],
   "office_photos": [],
   "partners": [],
-
   "process": [
     {
-      "title": { "uz": "Yozasiz yoki qoʻngʻiroq qilasiz", "ru": "Вы пишете или звоните" },
-      "text": { "uz": "Qayerga, qachon va necha kishi borishini ayting.", "ru": "Расскажите, куда, когда и сколько человек едет." }
+      "title": {
+        "uz": "Yozasiz yoki qoʻngʻiroq qilasiz",
+        "ru": "Вы пишете или звоните"
+      },
+      "text": {
+        "uz": "Qayerga, qachon va necha kishi borishini ayting.",
+        "ru": "Расскажите, куда, когда и сколько человек едет."
+      }
     },
     {
-      "title": { "uz": "Variantlarni olasiz", "ru": "Получаете варианты" },
-      "text": { "uz": "Menejer mos reys va turlarni narxi bilan yuboradi.", "ru": "Менеджер присылает подходящие рейсы и туры с ценами." }
+      "title": {
+        "uz": "Variantlarni olasiz",
+        "ru": "Получаете варианты"
+      },
+      "text": {
+        "uz": "Menejer mos reys va turlarni narxi bilan yuboradi.",
+        "ru": "Менеджер присылает подходящие рейсы и туры с ценами."
+      }
     },
     {
-      "title": { "uz": "Tanlaysiz va tasdiqlaysiz", "ru": "Выбираете и подтверждаете" },
-      "text": { "uz": "Eng maʼqul variantni tanlaysiz, biz rasmiylashtiramiz.", "ru": "Вы выбираете лучший вариант, мы оформляем." }
+      "title": {
+        "uz": "Tanlaysiz va tasdiqlaysiz",
+        "ru": "Выбираете и подтверждаете"
+      },
+      "text": {
+        "uz": "Eng maʼqul variantni tanlaysiz, biz rasmiylashtiramiz.",
+        "ru": "Вы выбираете лучший вариант, мы оформляем."
+      }
     },
     {
-      "title": { "uz": "Sayohatga chiqasiz", "ru": "Отправляетесь в путь" },
-      "text": { "uz": "Chipta va hujjatlar qoʻlingizda.", "ru": "Билеты и документы у вас на руках." }
+      "title": {
+        "uz": "Sayohatga chiqasiz",
+        "ru": "Отправляетесь в путь"
+      },
+      "text": {
+        "uz": "Chipta va hujjatlar qoʻlingizda.",
+        "ru": "Билеты и документы у вас на руках."
+      }
     }
-  ]
+  ],
+  "package_includes": [
+    {
+      "icon": "plane",
+      "text": {
+        "uz": "Aviabilet",
+        "ru": "Авиабилет"
+      }
+    },
+    {
+      "icon": "bed",
+      "text": {
+        "uz": "Mehmonxona va yashash sharoitlari",
+        "ru": "Отель и условия проживания"
+      }
+    },
+    {
+      "icon": "utensils",
+      "text": {
+        "uz": "Ovqatlanish turi",
+        "ru": "Тип питания"
+      }
+    },
+    {
+      "icon": "bus",
+      "text": {
+        "uz": "Aeroport transferi",
+        "ru": "Трансфер из аэропорта"
+      }
+    },
+    {
+      "icon": "camera",
+      "text": {
+        "uz": "Qoʻshimcha ekskursiyalar",
+        "ru": "Дополнительные экскурсии"
+      }
+    },
+    {
+      "icon": "ticket",
+      "text": {
+        "uz": "Toʻlov va bron qilish shartlari",
+        "ru": "Условия оплаты и бронирования"
+      }
+    }
+  ],
+  "price_factors": {
+    "uz": "Narxlar sana, aviakompaniya, mehmonxona va yoʻlovchilar soniga qarab belgilanadi.",
+    "ru": "Цены зависят от даты, авиакомпании, отеля и количества пассажиров."
+  }
 }

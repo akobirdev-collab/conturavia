@@ -27,8 +27,8 @@
         "ru": "Что входит в стоимость тура?"
       },
       "a": {
-        "uz": "Odatda parvoz, mehmonxona va transfer. Ovqatlanish turi, sugʻurta va ekskursiyalar paketga qarab farq qiladi — taklifda hammasi alohida koʻrsatiladi.",
-        "ru": "Обычно перелёт, отель и трансфер. Тип питания, страховка и экскурсии зависят от пакета — в предложении всё указывается отдельно."
+        "uz": "Har bir turpaketda aviabilet, mehmonxona va yashash sharoitlari, ovqatlanish turi, aeroport transferi, qoʻshimcha ekskursiyalar hamda toʻlov va bron qilish shartlari koʻrsatiladi. Narxlar sana, aviakompaniya, mehmonxona va yoʻlovchilar soniga qarab belgilanadi.",
+        "ru": "В каждом турпакете указаны авиабилет, отель и условия проживания, тип питания, трансфер из аэропорта, дополнительные экскурсии, а также условия оплаты и бронирования. Цены зависят от даты, авиакомпании, отеля и количества пассажиров."
       }
     },
     {
@@ -47,8 +47,8 @@
         "ru": "Нужна ли виза?"
       },
       "a": {
-        "uz": "Talablar mamlakat va fuqarolikka qarab farq qiladi va vaqti-vaqti bilan oʻzgaradi. Yoʻnalishni tanlaganingizda amaldagi talablar haqida aytib beramiz.",
-        "ru": "Требования зависят от страны и гражданства и периодически меняются. Когда вы выберете направление, расскажем об актуальных требованиях."
+        "uz": "Talablar mamlakat va fuqarolikka qarab farq qiladi va vaqti-vaqti bilan oʻzgaradi. Viza olish boʻyicha maslahat beramiz va hujjatlarni tayyorlashda yordam beramiz.",
+        "ru": "Требования зависят от страны и гражданства и периодически меняются. Консультируем по получению визы и помогаем подготовить документы."
       }
     },
     {

@@ -3,7 +3,7 @@ import json
 from datetime import date
 
 from . import core
-from .core import (abs_url, contacts, e, icon, ig_url, json_ld, page_path, tel_url, tg_url, wa_url)
+from .core import (abs_url, contacts, e, icon, ig_url, json_ld, page_path, split_words, tel_url, tg_url, wa_url)
 
 
 # ---------------------------------------------------------------- tugmalar / havolalar
@@ -97,6 +97,7 @@ def head(ctx, title, desc, alternates, ld=None, og_img="", preload="", noindex=F
         parts.append(preload)
     parts += [
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">',
+        f'<script src="{r("assets/js/boot.js")}?v={G.version}"></script>',
         f'<link rel="stylesheet" href="{r("assets/css/style.css")}?v={G.version}">',
     ]
     an = G.site.get("analytics", {})
@@ -269,7 +270,7 @@ def page_head(ctx, title, lead="", crumb_items=None, extra=""):
     return f"""<section class="page-head">
   <div class="container">
     {cr}
-    <h1 class="page-head__title">{e(title)}</h1>
+    <h1 class="page-head__title">{split_words(title)}</h1>
     {lead_html}{extra}
   </div>
 </section>"""

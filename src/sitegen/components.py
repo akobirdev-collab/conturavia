@@ -1,7 +1,7 @@
 """Qayta ishlatiladigan bloklar: kartalar, xizmatlar, FAQ, aloqa, galereya va h.k."""
 from . import core
 from .core import (contacts, dest_path, e, fmt_date, fmt_price, full_image, icon, ig_url, img,
-                   nights_text, page_path, tel_url, tg_url, tour_path, wa_url)
+                   nights_text, page_path, split_words, tel_url, tg_url, tour_path, wa_url)
 from .layout import call_btn, ext, phone_display, tg_btn, wa_btn
 
 FALLBACK = ["#2F6CAD", "#17899A", "#9C6B34", "#3E6597", "#357552", "#2C4A72", "#1A7C7C"]
@@ -10,7 +10,7 @@ FALLBACK = ["#2F6CAD", "#17899A", "#9C6B34", "#3E6597", "#357552", "#2C4A72", "#
 # ---------------------------------------------------------------- umumiy
 def section_head(title_id, title, text="", link_html="", cls=""):
     p = f'<p class="section-head__text">{e(text)}</p>' if text else ""
-    return (f'<div class="section-head {cls} reveal"><div><h2 id="{title_id}" class="section-title">{e(title)}</h2>{p}</div>'
+    return (f'<div class="section-head {cls} reveal"><div><h2 id="{title_id}" class="section-title">{split_words(title)}</h2>{p}</div>'
             f'{link_html}</div>')
 
 
@@ -54,9 +54,9 @@ def dest_card(ctx, d, i, cls="", sizes="(max-width: 600px) 100vw, 50vw", w=900, 
                    if season else "")
     code = f'<span class="dcard__code" aria-hidden="true">{e(hub)} → {e(d.get("iata", ""))}</span>' if d.get("iata") else ""
     return (f'<a class="dcard {cls}" href="{ctx.href(dest_path(ctx.lang, d["slug"]))}" data-tags="{e(" ".join(d.get("tags", [])))}" '
-            f'style="--fb:{FALLBACK[i % len(FALLBACK)]}">'
-            f'{img(ctx, d["image"], "dcard__img", sizes, alt="", w=w, h=h)}'
-            f'<span class="dcard__shade" aria-hidden="true"></span>'
+            f'data-tilt style="--fb:{FALLBACK[i % len(FALLBACK)]}">'
+            f'{img(ctx, d["image"], "dcard__img", sizes, alt="", w=w, h=h, pos=d.get("image_position", ""))}'
+            f'<span class="dcard__shade" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span>'
             f'<span class="dcard__body">{code}'
             f'<span class="dcard__title">{e(ctx.L(d["name"]))}</span>'
             f'<span class="dcard__text">{e(ctx.L(d["short"]))}</span>{season_html}</span>'
@@ -65,12 +65,12 @@ def dest_card(ctx, d, i, cls="", sizes="(max-width: 600px) 100vw, 50vw", w=900, 
 
 def dest_grid(ctx, dests, layout="bento"):
     cards = []
-    pattern = ["s-7", "s-5", "s-4", "s-4", "s-4", "s-6", "s-6"]
+    pattern = ["s-7", "s-5", "s-4", "s-4", "s-4", "s-12"] if len(dests) == 6 else ["s-7", "s-5", "s-4", "s-4", "s-4", "s-6", "s-6"]
     for i, d in enumerate(dests):
         cls = pattern[i % len(pattern)] if layout == "bento" else ""
-        big = cls in ("s-7", "s-6")
+        big = cls in ("s-7", "s-6", "s-12")
         sizes = "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, " + ("720px" if big else "480px")
-        cards.append(f'<li class="{cls}">{dest_card(ctx, d, i, sizes=sizes)}</li>')
+        cards.append(f'<li class="{cls}" style="--k:{i}">{dest_card(ctx, d, i, sizes=sizes)}</li>')
     return f'<ul class="dgrid dgrid--{layout}" role="list">{"".join(cards)}</ul>'
 
 
@@ -93,8 +93,8 @@ def tour_card(ctx, tr, i=0, heading="h3"):
     demo = f'<span class="tcard__demo">{e(ctx.t("demo_badge"))}</span>' if tr.get("_demo") else ""
     price = tr.get("price")
     data = (f'data-country="{e(tr["destination"])}" data-nights="{tr["nights"]}" data-order="{i}" '
-            f'data-price="{price if price is not None else ""}" data-currency="{e(tr.get("currency", ""))}"')
-    return f"""<article class="tcard" {data}>
+            f'data-price="{price if price is not None else ""}" data-currency="{e(tr.get("currency", ""))}" style="--k:{i}"')
+    return f"""<article class="tcard" {data} data-tilt>
   <div class="tcard__media">{img(ctx, tr["image"], "tcard__img", "(max-width: 700px) 100vw, 400px", alt="", w=800, h=520)}{demo}</div>
   <div class="tcard__body">
     <p class="tcard__route"><span aria-hidden="true">{e(hub)}</span><span class="tcard__line" aria-hidden="true">{icon("plane", 1.8)}</span><span aria-hidden="true">{e(d.get("iata", ""))}</span><span class="tcard__place">{e(place)}</span></p>
@@ -126,10 +126,26 @@ def tours_empty(ctx, place="tours_empty", title_tag="h2", dest=None):
 # ---------------------------------------------------------------- xizmatlar, qadamlar, FAQ
 def services_row(ctx, services):
     items = "".join(
-        f'<li class="svc"><span class="svc__icon">{icon(s["icon"], 1.8)}</span>'
+        f'<li class="svc" style="--k:{i}"><span class="svc__icon">{icon(s["icon"], 1.8)}</span>'
         f'<h3 class="svc__title">{e(ctx.L(s["title"]))}</h3><p>{e(ctx.L(s["text"]))}</p></li>'
-        for s in services)
+        for i, s in enumerate(services))
     return f'<ul class="svcs reveal" role="list">{items}</ul>'
+
+
+def package_block(ctx, place="pkg"):
+    """'Har bir turpaketda koʻrsatiladi' — company.json → package_includes, price_factors."""
+    co = core.G.company
+    items = co.get("package_includes") or []
+    if not items:
+        return ""
+    lis = "".join(f'<li style="--k:{i}"><span class="pkg__icon">{icon(x.get("icon", "check"), 1.8)}</span><span>{e(ctx.L(x["text"]))}</span></li>'
+                  for i, x in enumerate(items))
+    note = ctx.L(co.get("price_factors"))
+    note_html = f'<p class="pkg__note">{icon("info", 2)}<span>{e(note)}</span></p>' if note else ""
+    return f"""<div class="pkg reveal" aria-labelledby="{place}-title">
+  <h3 id="{place}-title" class="pkg__title">{e(ctx.t("pkg_title"))}</h3>
+  <ul class="pkg__list" role="list">{lis}</ul>{note_html}
+</div>"""
 
 
 def steps(ctx, items):
@@ -212,7 +228,9 @@ def contact_cards(ctx, place="contacts"):
     btns = [tg_btn(ctx, place)]
     if wa_url():
         btns.append(wa_btn(ctx, place, "btn btn--light"))
+    cname = G.company.get("name") or G.site.get("name", "")
     main = f"""<div class="cmain">
+    <p class="cmain__brand">{e(cname)}</p>
     <p class="cmain__label">{e(ctx.t("c_phone"))}</p>
     <a class="cmain__phone" href="{e(tel_url())}" data-track="phone" data-place="{place}">{e(phone_display())}</a>
     {info_html}

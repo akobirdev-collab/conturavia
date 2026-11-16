@@ -25,7 +25,9 @@
 .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: var(--s-7); align-items: end; }
 .hero__tag { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .02em; color: var(--orange-300); }
 .hero__title { margin: var(--s-4) 0 var(--s-5); font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -.04em; color: #fff; }
-.hero__title span { display: inline-block; }
+.hero__line { display: inline-block; }
+.hero__title .w { display: inline-block; perspective: 600px; }
+.hero__title .ch { display: inline-block; }
 .hero__text { max-width: 560px; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255, 255, 255, .88); }
 .hero__btns { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 

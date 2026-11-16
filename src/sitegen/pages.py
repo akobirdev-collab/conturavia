@@ -2,9 +2,9 @@
 from . import core
 from .components import (contact_band, contact_cards, dest_card, dest_grid, faq_list, gallery_items,
                          lead_form, lightbox_strings, more_link, price_html, reviews_list, section_head,
-                         services_row, stars, steps, tour_card, tours_empty, tours_list)
+                         package_block, services_row, stars, steps, tour_card, tours_empty, tours_list)
 from .core import (Ctx, contacts, dest_path, e, fmt_date, icon, image_set, img, nights_text, og_image,
-                   page_path, tour_path, wa_url)
+                   page_path, split_chars, split_words, tour_path, wa_url)
 from .layout import call_btn, crumbs, crumbs_ld, missing, page, page_head, tg_btn, wa_btn
 from .mapgen import route_map
 from . import seo
@@ -34,92 +34,176 @@ def tours_for_lang(lang, tours=None):
 
 
 # ================================================================ BOSH SAHIFA
-def home(lang):
-    ctx = Ctx(lang, page_path(lang, "home"), "home")
-    site = G().site
+HOME_DESTS = 6   # bosh sahifa va tabloda koʻrsatiladigan yoʻnalishlar soni (destinations.json tartibida)
+
+PLANE_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+             '<path d="M60 28.6 37.5 26 25 4h-6l6.5 22L11 24.5 6 17H2l3.2 15L2 47h4l5-7.5 14.5-1.5L19 60h6l12.5-22L60 35.4c2.6-.4 2.6-6.4 0-6.8Z" fill="currentColor"/>'
+             '</svg>')
+
+
+def hero_block(ctx):
+    g = G()
+    site = g.site
+    lang = ctx.lang
     hero_src = (site.get("images") or {}).get("hero", "")
-    default, srcset = image_set(ctx, hero_src)
-    preload = (f'<link rel="preload" as="image" href="{e(default)}" imagesrcset="{e(srcset)}" imagesizes="100vw" fetchpriority="high">'
-               if srcset else "")
     hub = site.get("hub") or {}
-    board_rows = "".join(
-        f'<li><a class="board__row" href="{ctx.href(dest_path(lang, d["slug"]))}">'
-        f'<span class="board__code">{e(d.get("iata", ""))}</span>'
-        f'<span class="board__name">{e(ctx.L(d["name"]))}</span>'
-        f'<span class="board__season">{e(ctx.L(d.get("season_short")))}</span>'
-        f'{icon("arrow_ne", 2)}</a></li>'
-        for d in G().destinations)
-    blocks = [f"""<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">{img(ctx, hero_src, "hero__img", "100vw", eager=True, w=1920, h=1080, crop=False)}</div>
+    slogan = ctx.L(g.company.get("slogan")) or ctx.L(site.get("tagline"))
+    l1, n = split_chars(ctx.t("hero_title_1"))
+    l2, _ = split_chars(ctx.t("hero_title_2"), n)
+    rows = []
+    for d in g.destinations[:HOME_DESTS]:
+        code = (f'<span class="board__code">{e(d["iata"])}</span>' if d.get("iata")
+                else f'<span class="board__code board__code--icon">{icon("globe", 1.8)}</span>')
+        rows.append(f'<li><a class="board__row" href="{ctx.href(dest_path(lang, d["slug"]))}">{code}'
+                    f'<span class="board__name">{e(ctx.L(d["name"]))}</span>'
+                    f'<span class="board__season">{e(ctx.L(d.get("season_short")))}</span>{icon("arrow_ne", 2)}</a></li>')
+    return f"""<section class="hero" data-scroll="exit" data-pointer aria-labelledby="hero-title">
+  <div class="hero__media"><div class="hero__media-in">{img(ctx, hero_src, "hero__img", "100vw", eager=True, w=1920, h=1080, crop=False)}</div></div>
+  <svg class="hero__trail" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560 C 220 520, 420 420, 600 300 S 900 120, 1040 60" pathLength="1"/></svg>
+  <div class="hero__plane" aria-hidden="true"><div class="hero__plane-in">{PLANE_SVG}</div></div>
   <div class="container hero__inner">
     <div class="hero__content">
-      <p class="hero__tag anim" style="--d:0">{e(ctx.L(site.get("tagline")))}</p>
-      <h1 id="hero-title" class="hero__title"><span class="anim" style="--d:1">{e(ctx.t("hero_title_1"))}</span> <span class="anim" style="--d:2">{e(ctx.t("hero_title_2"))}</span></h1>
+      <p class="hero__tag anim" style="--d:0">{e(slogan)}</p>
+      <h1 id="hero-title" class="hero__title"><span class="sr-only">{e(ctx.t("hero_title_1"))} {e(ctx.t("hero_title_2"))}</span><span class="hero__line hero__line--1" aria-hidden="true">{l1}</span> <span class="hero__line hero__line--2" aria-hidden="true">{l2}</span></h1>
       <p class="hero__text anim" style="--d:3">{e(ctx.t("hero_text"))}</p>
       <div class="hero__btns anim" style="--d:4">
         <a class="btn btn--primary btn--lg" href="{ctx.href(page_path(lang, "tours"))}">{e(ctx.t("hero_btn_tours"))}{icon("arrow")}</a>
         <a class="btn btn--glass btn--lg" href="{ctx.href(page_path(lang, "contacts"))}">{e(ctx.t("hero_btn_contact"))}</a>
       </div>
     </div>
-    <nav class="board anim" style="--d:5" aria-label="{e(ctx.t("board_label"))}">
-      <p class="board__head"><span>{e(ctx.t("board_title"))} <b>{e(hub.get("iata", ""))}</b></span><span>{e(ctx.t("season_label"))}</span></p>
-      <ul class="board__list">{board_rows}</ul>
-    </nav>
+    <div class="hero__side anim" style="--d:5">
+      <nav class="board" data-tilt aria-label="{e(ctx.t("board_label"))}">
+        <p class="board__head"><span>{e(ctx.t("board_title"))} <b>{e(hub.get("iata", ""))}</b></span><span>{e(ctx.t("season_label"))}</span></p>
+        <ul class="board__list">{"".join(rows)}</ul>
+        <span class="glare" aria-hidden="true"></span>
+      </nav>
+    </div>
   </div>
-</section>"""]
+  <a class="hero__scroll" href="#dest-title"><span class="hero__scroll-line" aria-hidden="true"></span>{e(ctx.t("scroll_hint"))}</a>
+</section>"""
+
+
+def marquee_block(ctx):
+    """Scroll bilan siljiydigan katta matn (dekorativ; slogan sahifada boshqa joyda ham bor)."""
+    g = G()
+    slogan = ctx.L(g.company.get("slogan"))
+    if not slogan:
+        return ""
+    plane = f'<span class="mq__sep">{PLANE_SVG}</span>'
+    row_a = (f"<span>{e(slogan)}</span>{plane}") * 3
+    names = "".join(f"<span>{e(ctx.L(d['name']))}</span><span class=\"mq__dot\">✦</span>" for d in g.destinations) * 2
+    return f"""<section class="mq" data-scroll="through" aria-hidden="true">
+  <p class="mq__row mq__row--a">{row_a}</p>
+  <p class="mq__row mq__row--b">{names}</p>
+</section>"""
+
+
+def story_block(ctx):
+    """Apple-uslubidagi 'yopishqoq' 3D hikoya: slogan, kompaniya haqida, rasmlar va bilet."""
+    g = G()
+    co = g.company
+    about = ctx.L(co.get("about"))
+    slogan = ctx.L(co.get("slogan"))
+    imgs = g.site.get("images") or {}
+    a, b = imgs.get("story_a"), imgs.get("story_b")
+    if not (about and slogan and a and b):
+        return ""
+    words = about.split()
+    n = len(words)
+    about_html = " ".join(f'<span class="sw" style="--i:{i}">{e(w)}</span>' for i, w in enumerate(words))
+    first = g.destinations[0] if g.destinations else None
+    hub = g.site.get("hub") or {}
+    to_code = (first or {}).get("iata", "")
+    to_name = ctx.L((first or {}).get("name"))
+    return f"""<section class="story3d" data-scroll="pin" aria-labelledby="story-title">
+  <div class="story3d__sticky">
+    <div class="container story3d__grid">
+      <div class="story3d__text">
+        <p class="story3d__brand">{e(co.get("name") or g.site.get("name", ""))}</p>
+        <h2 id="story-title" class="story3d__title">{split_words(slogan)}</h2>
+        <p class="story3d__about" style="--n:{n}">{about_html}</p>
+        <a class="link-more" href="{ctx.href(page_path(ctx.lang, "about"))}">{e(ctx.t("story_more"))}{icon("arrow")}</a>
+      </div>
+      <div class="story3d__stage" aria-hidden="true">
+        <figure class="s3 s3--a">{img(ctx, a, "", "(max-width: 900px) 70vw, 420px", alt="", w=800, h=1100)}</figure>
+        <figure class="s3 s3--b">{img(ctx, b, "", "(max-width: 900px) 70vw, 460px", alt="", w=900, h=560)}</figure>
+        <div class="s3 s3--ticket">
+          <div class="tk tk--front">
+            <span class="tk__row"><b>{e(hub.get("iata", ""))}</b><i>{PLANE_SVG}</i><b>{e(to_code)}</b></span>
+            <span class="tk__cities"><span>{e(ctx.L(hub.get("name")))}</span><span>{e(to_name)}</span></span>
+          </div>
+          <div class="tk tk--back"><span class="tk__brand"><i>{PLANE_SVG}</i>{e(co.get("name") or g.site.get("name", ""))}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def home(lang):
+    ctx = Ctx(lang, page_path(lang, "home"), "home")
+    g = G()
+    site = g.site
+    hero_src = (site.get("images") or {}).get("hero", "")
+    default, srcset = image_set(ctx, hero_src)
+    preload = (f'<link rel="preload" as="image" href="{e(default)}" imagesrcset="{e(srcset)}" imagesizes="100vw" fetchpriority="high">'
+               if srcset else "")
+    blocks = [hero_block(ctx), marquee_block(ctx)]
 
     blocks.append(f"""<section class="section" aria-labelledby="dest-title"><div class="container">
   {section_head("dest-title", ctx.t("dest_title"), ctx.t("dest_text"), more_link(ctx.href(page_path(lang, "destinations")), ctx.t("dest_all")))}
-  <div class="reveal">{dest_grid(ctx, G().destinations, "bento")}</div>
+  <div class="reveal reveal--stagger">{dest_grid(ctx, g.destinations[:HOME_DESTS], "bento")}</div>
 </div></section>""")
+
+    blocks.append(story_block(ctx))
 
     tours = tours_for_lang(lang, featured_tours())
     if tours:
         tours_html = f"""{section_head("tours-title", ctx.t("tours_title"), ctx.t("tours_text"), more_link(ctx.href(page_path(lang, "tours")), ctx.t("tours_all")))}
-  <div class="reveal">{tours_list(ctx, tours)}</div>"""
+  <div class="reveal reveal--stagger">{tours_list(ctx, tours)}</div>"""
     else:
-        tours_html = f"""{section_head("tours-title", ctx.t("tours_title"))}
+        tours_html = f"""{section_head("tours-title", ctx.t("tours_title"), ctx.t("tours_text"))}
   {tours_empty(ctx, "home_tours", "h3")}"""
-    blocks.append(f'<section class="section section--soft" aria-labelledby="tours-title"><div class="container">{tours_html}</div></section>')
+    blocks.append(f'<section class="section section--soft" aria-labelledby="tours-title"><div class="container">{tours_html}{package_block(ctx, "home-pkg")}</div></section>')
 
     blocks.append(f"""<section class="section section--night" aria-labelledby="map-title"><div class="container mapsec">
   <div class="mapsec__text reveal">
-    <h2 id="map-title" class="section-title">{e(ctx.t("map_title"))}</h2>
+    <h2 id="map-title" class="section-title">{split_words(ctx.t("map_title"))}</h2>
     <p>{e(ctx.t("map_text"))}</p>
     {tg_btn(ctx, "map", "btn btn--primary", "map_btn")}
   </div>
-  <div class="mapsec__map reveal">{route_map(ctx, G().destinations)}</div>
+  <div class="mapsec__map reveal" data-scroll="enter">{route_map(ctx, g.destinations)}</div>
 </div></section>""")
 
     blocks.append(f"""<section class="section" aria-labelledby="services-title"><div class="container">
   {section_head("services-title", ctx.t("services_title"), ctx.t("services_text"), more_link(ctx.href(page_path(lang, "services")), ctx.t("services_all")))}
-  {services_row(ctx, G().services)}
+  {services_row(ctx, g.services)}
 </div></section>""")
 
-    process = G().company.get("process") or []
+    process = g.company.get("process") or []
     if process:
         blocks.append(f"""<section class="section section--soft" aria-labelledby="how-title"><div class="container">
   {section_head("how-title", ctx.t("how_title"), ctx.t("how_text"))}
   {steps(ctx, process)}
 </div></section>""")
 
-    if G().reviews:
+    if g.reviews:
         blocks.append(f"""<section class="section" aria-labelledby="reviews-title"><div class="container">
   {section_head("reviews-title", ctx.t("reviews_title"))}
-  {reviews_list(ctx, G().reviews)}
+  {reviews_list(ctx, g.reviews)}
 </div></section>""")
 
     ld = [seo.org_ld(ctx), seo.website_ld(ctx)]
-    if G().faq:
+    if g.faq:
         blocks.append(f"""<section class="section" id="faq" aria-labelledby="faq-title"><div class="container faq-wrap">
-  <div class="faq-aside reveal"><h2 id="faq-title" class="section-title">{e(ctx.t("faq_title"))}</h2><p>{e(ctx.t("faq_more"))}</p>{tg_btn(ctx, "faq", "btn btn--navy")}</div>
-  <div class="reveal">{faq_list(ctx, G().faq)}</div>
+  <div class="faq-aside reveal"><h2 id="faq-title" class="section-title">{split_words(ctx.t("faq_title"))}</h2><p>{e(ctx.t("faq_more"))}</p>{tg_btn(ctx, "faq", "btn btn--navy")}</div>
+  <div class="reveal">{faq_list(ctx, g.faq)}</div>
 </div></section>""")
-        ld.append(seo.faq_ld(ctx, G().faq))
+        ld.append(seo.faq_ld(ctx, g.faq))
 
     blocks.append(contact_band(ctx, "home_band"))
-    html = page(ctx, ctx.t("meta_title_home"), ctx.t("meta_desc_home"), "\n".join(blocks), alts_for("home"),
-                ld=ld, overlay=True, og_img=og_image(site.get("brand", {}).get("og_image")) if G().url else "",
+    html = page(ctx, ctx.t("meta_title_home"), ctx.t("meta_desc_home"), "\n".join(b for b in blocks if b), alts_for("home"),
+                ld=ld, overlay=True, og_img=og_image(site.get("brand", {}).get("og_image")) if g.url else "",
                 preload=preload)
     return ctx, html
 
@@ -130,6 +214,9 @@ def tours_page(lang):
     tours = tours_for_lang(lang)
     title = ctx.t("nav_tours")
     blocks = [page_head(ctx, title, ctx.t("tours_text"), [(title, None)])]
+    pkg = package_block(ctx, "tours-pkg")
+    if pkg:
+        blocks.append(f'<section class="section section--pkg"><div class="container">{pkg}</div></section>')
     if tours:
         countries = []
         for tr in tours:
@@ -241,6 +328,14 @@ def tour_page(lang, tr):
         if exc:
             cols += f'<div class="incl incl--no"><h3>{e(ctx.t("tour_excludes"))}</h3><ul>' + "".join(f"<li>{icon('x', 2.4)}{e(x)}</li>" for x in exc) + "</ul></div>"
         sections.append(f'<section class="tsec" aria-label="{e(ctx.t("tour_includes"))}"><div class="incls">{cols}</div></section>')
+    exc_list = ctx.L(tr.get("excursions")) or []
+    if exc_list:
+        sections.append(f'<section class="tsec" aria-labelledby="s-exc"><h2 id="s-exc">{e(ctx.t("tour_excursions"))}</h2><ul class="conds">'
+                        + "".join(f"<li>{icon('camera', 2)}{e(x)}</li>" for x in exc_list) + "</ul></section>")
+    pay = ctx.L(tr.get("payment_terms")) or []
+    if pay:
+        sections.append(f'<section class="tsec" aria-labelledby="s-pay"><h2 id="s-pay">{e(ctx.t("tour_payment"))}</h2><ul class="conds">'
+                        + "".join(f"<li>{icon('ticket', 2)}{e(x)}</li>" for x in pay) + "</ul></section>")
     cond = ctx.L(tr.get("conditions")) or []
     if cond:
         sections.append(f'<section class="tsec" aria-labelledby="s-cond"><h2 id="s-cond">{e(ctx.t("tour_conditions"))}</h2><ul class="conds">'
@@ -315,12 +410,12 @@ def destinations_page(lang):
     blocks.append(f"""<section class="section section--tight" aria-label="{e(title)}"><div class="container" data-dest-filter>
   <div class="chips js-only" role="group" aria-label="{e(ctx.t("filter_label"))}">{"".join(chips)}</div>
   <p class="sr-only" data-filter-status aria-live="polite" data-tpl="{e(ctx.t("filter_status"))}"></p>
-  {dest_grid(ctx, dests, "grid")}
+  <div class="reveal reveal--stagger">{dest_grid(ctx, dests, "grid")}</div>
   <div class="dest-missing"><span>{e(ctx.t("dest_missing"))}</span>{tg_btn(ctx, "dest_missing", "btn btn--ghost btn--sm", "dest_missing_btn")}</div>
 </div></section>""")
     blocks.append(f"""<section class="section section--night" aria-labelledby="map-title"><div class="container mapsec">
-  <div class="mapsec__text reveal"><h2 id="map-title" class="section-title">{e(ctx.t("map_title"))}</h2><p>{e(ctx.t("map_text"))}</p>{tg_btn(ctx, "map", "btn btn--primary", "map_btn")}</div>
-  <div class="mapsec__map reveal">{route_map(ctx, dests)}</div>
+  <div class="mapsec__text reveal"><h2 id="map-title" class="section-title">{split_words(ctx.t("map_title"))}</h2><p>{e(ctx.t("map_text"))}</p>{tg_btn(ctx, "map", "btn btn--primary", "map_btn")}</div>
+  <div class="mapsec__map reveal" data-scroll="enter">{route_map(ctx, dests)}</div>
 </div></section>""")
     blocks.append(contact_band(ctx, "dest_band"))
     ld = [crumbs_ld(ctx, [(title, None)])]
@@ -363,8 +458,8 @@ def destination_page(lang, d, idx):
     hub = (g.site.get("hub") or {}).get("iata", "")
     main = f"""<div class="container dest-top">
   {crumbs(ctx, crumb_items)}
-  <div class="dest-hero" style="--fb:#2C4A72">
-    {img(ctx, d["image"], "dest-hero__img", "(max-width: 1240px) 100vw, 1200px", alt=ctx.L(d["short"]), eager=True, w=1600, h=800)}
+  <div class="dest-hero" data-scroll="exit" style="--fb:#2C4A72">
+    {img(ctx, d["image"], "dest-hero__img", "(max-width: 1240px) 100vw, 1200px", alt=ctx.L(d["short"]), eager=True, w=1600, h=800, pos=d.get("image_position", ""))}
     <div class="dest-hero__body">
       {f'<p class="dest-hero__code" aria-hidden="true">{e(hub)} → {e(d["iata"])}</p>' if d.get("iata") else ""}
       <h1>{e(name)}</h1><p>{e(ctx.L(d["short"]))}</p>
@@ -423,7 +518,7 @@ def about_page(lang):
     co = g.company
     title = ctx.t("about_title")
     intro = ctx.L(co.get("about")) or ctx.t("about_intro")
-    blocks = [page_head(ctx, title, "", [(title, None)])]
+    blocks = [page_head(ctx, title, ctx.L(co.get("slogan")), [(title, None)])]
 
     facts = []
     if co.get("founded_year"):
@@ -474,6 +569,7 @@ def about_page(lang):
     blocks.append(f"""<section class="section section--soft" aria-labelledby="what-title"><div class="container">
   {section_head("what-title", ctx.t("about_what"), ctx.t("services_text"), more_link(ctx.href(page_path(lang, "services")), ctx.t("services_all")))}
   {services_row(ctx, g.services)}
+  {package_block(ctx, "about-pkg")}
 </div></section>""")
 
     adv = co.get("advantages") or []
