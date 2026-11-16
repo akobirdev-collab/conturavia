@@ -41,20 +41,97 @@ PLANE_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
              '</svg>')
 
 
+def hero_slides():
+    """Almashib turadigan fon rasmlari (site.json → hero_slides). Mavjud boʻlmaganlari tashlab ketiladi."""
+    site = G().site
+    slides = [s for s in (site.get("hero_slides") or []) if core.available(s.get("image"))]
+    if not slides:
+        imgs = site.get("images") or {}
+        for key in ("hero", "story_b", "story_a"):
+            if core.available(imgs.get(key)):
+                slides = [{"image": imgs[key]}]
+                break
+    return slides
+
+
 def home_hero_src():
-    """Hero rasmi; onlayn rejimda tashqi rasm bloklansa — loyihadagi mahalliy rasm."""
-    imgs = G().site.get("images") or {}
-    for key in ("hero", "story_b", "story_a"):
-        if core.available(imgs.get(key)):
-            return imgs[key]
-    return imgs.get("hero", "")
+    slides = hero_slides()
+    return slides[0]["image"] if slides else ""
+
+
+def slides_html(ctx):
+    """Hero fon slayderi: birinchi rasm darhol, qolganlari JS bilan navbat kelganda yuklanadi."""
+    slides = hero_slides()
+    figs, dots = [], []
+    for i, s in enumerate(slides):
+        cap = ctx.L(s.get("caption"))
+        pos = s.get("position", "")
+        if i == 0:
+            pic = img(ctx, s["image"], "hslide__img", "100vw", eager=True, w=1920, h=1080, crop=False, pos=pos)
+        else:
+            default, srcset = image_set(ctx, s["image"])
+            style = f' style="object-position:{e(pos)}"' if pos else ""
+            pic = (f'<img class="hslide__img" data-src="{e(default)}" data-srcset="{e(srcset)}" sizes="100vw" alt="" '
+                   f'width="1920" height="1080" decoding="async"{style}>')
+        active = " is-active" if i == 0 else ""
+        figs.append(f'<figure class="hslide{active}" data-caption="{e(cap)}">{pic}</figure>')
+        cur = ' aria-current="true"' if i == 0 else ""
+        dots.append(f'<button type="button" class="hdots__dot" data-go="{i}"{cur} aria-label="{e(ctx.t("slide_label", n=i + 1))}{(": " + e(cap)) if cap else ""}"><i></i></button>')
+    seconds = G().site.get("hero_slide_seconds", 6)
+    first_cap = ctx.L(slides[0].get("caption")) if slides else ""
+    controls = ""
+    if len(slides) > 1:
+        controls = (f'<div class="hdots" data-slides-ui style="--slide-ms:{int(seconds * 1000)}ms">'
+                    f'<button type="button" class="hdots__pause" data-pause data-l-pause="{e(ctx.t("slide_pause"))}" data-l-play="{e(ctx.t("slide_play"))}" aria-label="{e(ctx.t("slide_pause"))}">'
+                    f'{icon("pause", 2.4, "i-pause")}{icon("play", 2.4, "i-play")}</button>'
+                    f'<div class="hdots__list" role="group" aria-label="{e(ctx.t("slides_label"))}">{"".join(dots)}</div>'
+                    f'<p class="hdots__cap"{"" if first_cap else " hidden"}>{icon("pin", 2)}<span>{e(first_cap)}</span></p></div>')
+    media = (f'<div class="hero__media-in" data-slides data-interval="{int(seconds * 1000)}" style="--slide-ms:{int(seconds * 1000)}ms">'
+             f'{"".join(figs)}</div>')
+    return media, controls
+
+
+def welcome_popup(ctx):
+    """Saytga kirganda bir marta chiqadigan oyna (site.json → welcome_popup). JS boʻlmasa koʻrinmaydi."""
+    g = G()
+    cfg = g.site.get("welcome_popup") or {}
+    title = ctx.L(cfg.get("title"))
+    if not cfg.get("enabled") or not title:
+        return ""
+    lang = ctx.lang
+    dest = next((d for d in g.destinations if d["slug"] == cfg.get("destination")), None)
+    src = cfg.get("image") or (dest or {}).get("image", "")
+    media = ""
+    if core.available(src):
+        place = f'<span class="wpop__place">{icon("pin", 2)}{e(ctx.L(dest["name"]))}</span>' if dest else ""
+        media = (f'<div class="wpop__media">{img(ctx, src, "wpop__img", "(max-width: 600px) 100vw, 520px", w=1040, h=640, pos=cfg.get("image_position", "50% 35%"))}'
+                 f'{place}</div>')
+    btns = []
+    if dest:
+        btns.append(f'<a class="btn btn--primary" href="{ctx.href(dest_path(lang, dest["slug"]))}" data-close-on-go>'
+                    f'{e(ctx.t("dest_more"))}{icon("arrow")}</a>')
+    btns.append(tg_btn(ctx, "welcome", "btn btn--ghost"))
+    delay = int(cfg.get("delay_ms", 1500))
+    return f"""<dialog class="wpop" data-welcome data-delay="{delay}" aria-labelledby="wpop-title" aria-describedby="wpop-text">
+  <div class="wpop__bg" aria-hidden="true"></div>
+  <div class="wpop__card">
+    <button class="wpop__x" type="button" data-close aria-label="{e(ctx.t("popup_close"))}">{icon("x", 2.2)}</button>
+    {media}
+    <div class="wpop__body">
+      <h2 id="wpop-title" class="wpop__title" tabindex="-1" autofocus>{e(title)}</h2>
+      <p id="wpop-text" class="wpop__text">{e(ctx.L(cfg.get("text")))}</p>
+      <div class="wpop__btns">{"".join(b for b in btns if b)}</div>
+      <button class="wpop__later" type="button" data-close>{e(ctx.t("popup_later"))}</button>
+    </div>
+  </div>
+</dialog>"""
 
 
 def hero_block(ctx):
     g = G()
     site = g.site
     lang = ctx.lang
-    hero_src = home_hero_src()
+    slides_media, slides_ui = slides_html(ctx)
     hub = site.get("hub") or {}
     slogan = ctx.L(g.company.get("slogan")) or ctx.L(site.get("tagline"))
     l1, n = split_chars(ctx.t("hero_title_1"))
@@ -67,7 +144,7 @@ def hero_block(ctx):
                     f'<span class="board__name">{e(ctx.L(d["name"]))}</span>'
                     f'<span class="board__season">{e(ctx.L(d.get("season_short")))}</span>{icon("arrow_ne", 2)}</a></li>')
     return f"""<section class="hero" data-scroll="exit" data-pointer aria-labelledby="hero-title">
-  <div class="hero__media"><div class="hero__media-in">{img(ctx, hero_src, "hero__img", "100vw", eager=True, w=1920, h=1080, crop=False)}</div></div>
+  <div class="hero__media">{slides_media}</div>
   <svg class="hero__trail" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560 C 220 520, 420 420, 600 300 S 900 120, 1040 60" pathLength="1"/></svg>
   <div class="hero__plane" aria-hidden="true"><div class="hero__plane-in">{PLANE_SVG}</div></div>
   <div class="container hero__inner">
@@ -79,6 +156,7 @@ def hero_block(ctx):
         <a class="btn btn--primary btn--lg" href="{ctx.href(page_path(lang, "tours"))}">{e(ctx.t("hero_btn_tours"))}{icon("arrow")}</a>
         <a class="btn btn--glass btn--lg" href="{ctx.href(page_path(lang, "contacts"))}">{e(ctx.t("hero_btn_contact"))}</a>
       </div>
+      {slides_ui}
     </div>
     <div class="hero__side anim" style="--d:5">
       <nav class="board" data-tilt aria-label="{e(ctx.t("board_label"))}">
@@ -213,7 +291,7 @@ def home(lang):
     blocks.append(contact_band(ctx, "home_band"))
     html = page(ctx, ctx.t("meta_title_home"), ctx.t("meta_desc_home"), "\n".join(b for b in blocks if b), alts_for("home"),
                 ld=ld, overlay=True, og_img=og_image(site.get("brand", {}).get("og_image")) if g.url else "",
-                preload=preload)
+                preload=preload, extra=welcome_popup(ctx))
     return ctx, html
 
 
@@ -372,7 +450,7 @@ def tour_page(lang, tr):
   {f'<p class="pricebox__upd">{icon("refresh")}{e(ctx.t("price_updated", date=upd))}</p>' if upd else ""}
   {f'<p class="pricebox__note">{e(note)}</p>' if note else ""}
   <div class="pricebox__btns">{tg_btn(ctx, "tour_aside", "btn btn--primary btn--block")}{call_btn(ctx, "tour_aside", "btn btn--ghost btn--block")}{wa_btn(ctx, "tour_aside", "btn btn--ghost btn--block", wa_text) if wa_url() else ""}</div>
-  <p class="pricebox__hint">{e(ctx.t("tour_price_hint"))}</p>
+  <p class="pricebox__hint">{e(ctx.t("tour_price_hint") if tr.get("price") is not None else (ctx.L(g.company.get("price_factors")) or ctx.t("price_request_hint")))}</p>
 </aside>"""
 
     similar = [x for x in tours_for_lang(lang) if x["slug"] != tr["slug"] and x["destination"] == tr["destination"]]

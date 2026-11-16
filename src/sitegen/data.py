@@ -247,7 +247,7 @@ class Site:
                 upd = parse_date(tr.get("price_updated"))
                 if not upd:
                     self.err(w + " → price_updated", "narx yangilangan sana YYYY-MM-DD formatida boʻlishi shart")
-                elif (self.today - upd).days > 45:
+                elif (self.today - upd).days > 45 and self.site.get("show_prices") is not False:
                     self.warn(w + " → price_updated", f"narx {(self.today - upd).days} kun oldin yangilangan — tekshiring")
             if tr.get("meal") and tr["meal"] not in MEALS:
                 self.err(w + " → meal", f"ovqatlanish kodi: {', '.join(MEALS)}")
@@ -275,8 +275,13 @@ class Site:
             if missing and len(self.errors) == n_err:
                 self.warn(w, f"{', '.join(missing)} tilida sarlavha yoʻq — bu tilda sahifa yaratilmaydi")
             if len(self.errors) == n_err:
+                if self.site.get("show_prices") is False:
+                    # site.json → "show_prices": false — narxlar saytda umuman koʻrsatilmaydi
+                    # ("Narxi soʻrov boʻyicha"), narx boʻyicha saralash va schema Offer ham boʻlmaydi
+                    for key in ("price", "currency", "price_basis", "price_updated"):
+                        tr.pop(key, None)
                 self.tours.append(tr)
-        if len(currencies) > 1:
+        if len(currencies) > 1 and self.site.get("show_prices") is not False:
             self.warn("tours.json", "turli valyutalar ishlatilgan — narx boʻyicha saralash avval valyuta, keyin narx boʻyicha ishlaydi")
 
     def _validate_services(self):

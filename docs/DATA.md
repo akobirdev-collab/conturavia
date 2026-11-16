@@ -15,7 +15,8 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 | `name` | Brend nomi (`ConTur`) |
 | `tagline` | Qisqa shior (hero va footer) |
 | `url` | Domen: `https://contur.uz`. Boʻsh boʻlsa sitemap/canonical yaratilmaydi |
-| `default_lang`, `languages` | Tillar. Asosiy til `/` da, qolganlari `/ru/` kabi prefiks bilan |
+| `default_lang`, `languages` | Tillar (uz, en, ru). Asosiy til `/` da, qolganlari `/en/`, `/ru/` prefiksi bilan |
+| `show_prices` | `false` — narxlar saytda umuman koʻrsatilmaydi ("Narxi soʻrov boʻyicha"). `true` — tours.json dagi narxlar chiqadi |
 | `brand` | `theme_color`, logo fayllari, `og_image` (ijtimoiy tarmoqlar uchun 1200×630) |
 | `hub` | Joʻnash shahri: `iata` (TAS), `name`, `lat`, `lon` — xarita markazi |
 | `navigation` | Menyu tartibi: `home, tours, destinations, services, about, gallery, contacts` |
@@ -24,7 +25,7 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 | `contacts.telegram`, `instagram` | Foydalanuvchi nomi, `@` siz |
 | `contacts.whatsapp` | Raqam (`+998...`). Kiritilsa, WhatsApp tugmalari paydo boʻladi |
 | `contacts.email` | Kiritilsa, footer va aloqa sahifasida chiqadi |
-| `contacts.city`, `address`, `hours` | Ikki tilli. Manzil kiritilsa, schema.org ga ham qoʻshiladi |
+| `contacts.city`, `address`, `hours` | Uch tilli. Manzil kiritilsa, schema.org ga ham qoʻshiladi |
 | `contacts.map_embed_url` | Google/Yandex xarita "embed" havolasi (iframe). CSP avtomatik moslashadi |
 | `contacts.map_link` | Embed oʻrniga oddiy "Xaritada ochish" havolasi |
 | `social` | Qoʻshimcha tarmoqlar: `[{"type": "facebook", "label": "Facebook", "url": "https://..."}]` |
@@ -32,6 +33,9 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 | `lead_form.enabled` | Ariza formasi (PHP kerak). Standart: `false` |
 | `images.hero`, `images.flight` | Bosh sahifa rasmlari |
 | `images.story_a`, `images.story_b` | Bosh sahifadagi 3D hikoya boʻlimi rasmlari (tik va yotiq) |
+| `hero_slides` | Bosh sahifa fonida almashib turadigan rasmlar: `[{"image": "...", "caption": {"uz": "Istanbul, Turkiya", ...}, "position": "50% 38%"}]`. `caption` va `position` ixtiyoriy |
+| `hero_slide_seconds` | Har bir rasm necha soniya turadi (standart 6) |
+| `welcome_popup` | Kirish oynasi: `enabled`, `delay_ms` (kechikish, ms), `destination` ("Batafsil" tugmasi qaysi yoʻnalishga), `image`, `title`, `text` (uch tilli). Seansda bir marta chiqadi |
 
 ## company.json — kompaniya haqida
 
@@ -95,7 +99,7 @@ Birinchi 6 ta yoʻnalish (fayldagi tartibda) bosh sahifada va hero tablosida chi
 | `image` | ✓ | Asosiy rasm |
 | `city` | | Shahar |
 | `summary`, `description` | | Qisqa va toʻliq tavsif (paragraflar orasida boʻsh qator: `\n\n`) |
-| `price` | | Raqam. Yoʻq boʻlsa — "Narxi soʻrov boʻyicha" |
+| `price` | | Raqam. Yoʻq boʻlsa yoki `site.json → show_prices: false` boʻlsa — "Narxi soʻrov boʻyicha" |
 | `currency` | narx bilan ✓ | `USD`, `EUR`, `UZS` |
 | `price_basis` | narx bilan ✓ | `per_person` (1 kishi), `per_person_dbl` (2 kishilik xonada 1 kishi), `per_room`, `per_group`, `total` |
 | `price_updated` | narx bilan ✓ | `YYYY-MM-DD` |
@@ -105,7 +109,7 @@ Birinchi 6 ta yoʻnalish (fayldagi tartibda) bosh sahifada va hero tablosida chi
 | `hotel` | | `hotels.json` dagi kalit |
 | `room` | | Xona turi |
 | `meal` | | `RO` ovqatsiz, `BB` nonushta, `HB` nonushta+kechki, `FB` toʻliq pansion, `AI` hammasi kiritilgan, `UAI` ultra |
-| `includes`, `excludes`, `conditions` | | Roʻyxatlar (ikki tilli) |
+| `includes`, `excludes`, `conditions` | | Roʻyxatlar (uch tilli) |
 | `excursions` | | Qoʻshimcha ekskursiyalar roʻyxati |
 | `payment_terms` | | Toʻlov va bron qilish shartlari roʻyxati |
 | `itinerary` | | `[{"title": {...}, "text": {...}}]` — kunlik dastur |

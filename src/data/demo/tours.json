@@ -8,18 +8,22 @@
       "destination": "turkiya",
       "city": {
         "uz": "Antaliya",
+        "en": "Antalya",
         "ru": "Анталья"
       },
       "title": {
         "uz": "Antaliya: dengiz boʻyida 7 kecha",
+        "en": "Antalya: 7 nights by the sea",
         "ru": "Анталья: 7 ночей у моря"
       },
       "summary": {
         "uz": "Oilaviy dam olish uchun plyaj boʻyidagi mehmonxona, hammasi kiritilgan.",
+        "en": "A beachfront hotel for a family holiday, all inclusive.",
         "ru": "Отель на первой линии для семейного отдыха, всё включено."
       },
       "description": {
         "uz": "Bu namunaviy paket tur sahifasi qanday koʻrinishini koʻrsatish uchun yaratilgan. Haqiqiy paketda bu yerda mehmonxona joylashuvi, plyaj, bolalar uchun sharoitlar va reys tafsilotlari yoziladi.",
+        "en": "This sample package shows what a tour page looks like. A real package would describe the hotel location, the beach, facilities for children and flight details here.",
         "ru": "Этот демонстрационный пакет создан, чтобы показать, как выглядит страница тура. В реальном пакете здесь описываются расположение отеля, пляж, условия для детей и детали перелёта."
       },
       "nights": 7,
@@ -29,6 +33,7 @@
       "price_basis": "per_person_dbl",
       "price_note": {
         "uz": "Aviachipta narxga kiritilgan.",
+        "en": "The flight is included in the price.",
         "ru": "Авиаперелёт включён в стоимость."
       },
       "price_updated": "2026-11-10",
@@ -40,6 +45,7 @@
       "hotel": "namuna-resort-antaliya",
       "room": {
         "uz": "Standart xona, bogʻ manzarasi",
+        "en": "Standard room, garden view",
         "ru": "Стандартный номер с видом на сад"
       },
       "meal": "AI",
@@ -50,6 +56,13 @@
           "Hammasi kiritilgan ovqatlanish",
           "Aeroport — mehmonxona transferi",
           "Tibbiy sugʻurta"
+        ],
+        "en": [
+          "Tashkent — Antalya — Tashkent flights",
+          "7 nights at the hotel",
+          "All-inclusive meals",
+          "Airport — hotel transfer",
+          "Medical insurance"
         ],
         "ru": [
           "Авиабилеты Ташкент — Анталья — Ташкент",
@@ -64,6 +77,10 @@
           "Ekskursiyalar",
           "Shaxsiy xarajatlar"
         ],
+        "en": [
+          "Excursions",
+          "Personal expenses"
+        ],
         "ru": [
           "Экскурсии",
           "Личные расходы"
@@ -73,30 +90,36 @@
         {
           "title": {
             "uz": "Uchib kelish",
+            "en": "Arrival",
             "ru": "Прилёт"
           },
           "text": {
             "uz": "Aeroportda kutib olish va mehmonxonaga transfer.",
+            "en": "Airport pick-up and transfer to the hotel.",
             "ru": "Встреча в аэропорту и трансфер в отель."
           }
         },
         {
           "title": {
             "uz": "Dam olish kunlari",
+            "en": "Free days",
             "ru": "Дни отдыха"
           },
           "text": {
             "uz": "Plyaj va mehmonxona hududida erkin vaqt.",
+            "en": "Free time on the beach and at the hotel.",
             "ru": "Свободное время на пляже и территории отеля."
           }
         },
         {
           "title": {
             "uz": "Qaytish",
+            "en": "Departure",
             "ru": "Вылет домой"
           },
           "text": {
             "uz": "Mehmonxonadan chiqish va aeroportga transfer.",
+            "en": "Hotel check-out and transfer to the airport.",
             "ru": "Выезд из отеля и трансфер в аэропорт."
           }
         }
@@ -105,6 +128,10 @@
         "uz": [
           "Narx 2 kishilik xonada 1 kishi uchun.",
           "Pasport safar tugaganidan keyin kamida 6 oy amal qilishi kerak."
+        ],
+        "en": [
+          "Price per person in a double room.",
+          "Your passport must be valid for at least 6 months after the trip ends."
         ],
         "ru": [
           "Цена за 1 человека при размещении в двухместном номере.",
@@ -121,6 +148,10 @@
           "Antaliya eski shahri (Kaleichi)",
           "Duden sharsharasi"
         ],
+        "en": [
+          "Antalya Old Town (Kaleiçi)",
+          "Düden Waterfalls"
+        ],
         "ru": [
           "Старый город Анталии (Калеичи)",
           "Водопад Дюден"
@@ -129,6 +160,9 @@
       "payment_terms": {
         "uz": [
           "Namuna: bron uchun oldindan toʻlov, qolgan qismi joʻnashdan oldin."
+        ],
+        "en": [
+          "Example: a deposit when booking, the rest before departure."
         ],
         "ru": [
           "Пример: предоплата при бронировании, остаток — до вылета."
@@ -142,18 +176,22 @@
       "destination": "baa",
       "city": {
         "uz": "Dubay",
+        "en": "Dubai",
         "ru": "Дубай"
       },
       "title": {
         "uz": "Dubay: shahar va plyaj, 5 kecha",
+        "en": "Dubai: city and beach, 5 nights",
         "ru": "Дубай: город и пляж, 5 ночей"
       },
       "summary": {
         "uz": "Qisqa sayohat: shahar markaziga yaqin mehmonxona, nonushta bilan.",
+        "en": "A short trip: a hotel near the centre, breakfast included.",
         "ru": "Короткая поездка: отель рядом с центром, с завтраками."
       },
       "description": {
         "uz": "Namunaviy paket. Haqiqiy paketda mehmonxona joylashuvi, metro va plyajgacha masofa koʻrsatiladi.",
+        "en": "Sample package. A real package would give the hotel location and the distance to the metro and the beach.",
         "ru": "Демонстрационный пакет. В реальном пакете указываются расположение отеля и расстояние до метро и пляжа."
       },
       "nights": 5,
@@ -169,6 +207,7 @@
       "hotel": "namuna-hotel-dubay",
       "room": {
         "uz": "Superior xona",
+        "en": "Superior room",
         "ru": "Номер Superior"
       },
       "meal": "BB",
@@ -177,6 +216,12 @@
           "Aviachipta",
           "Mehmonxonada 5 kecha",
           "Nonushta",
+          "Transfer"
+        ],
+        "en": [
+          "Flights",
+          "5 nights at the hotel",
+          "Breakfast",
           "Transfer"
         ],
         "ru": [
@@ -191,6 +236,10 @@
           "Turistik soliq (mehmonxonada toʻlanadi)",
           "Ekskursiyalar"
         ],
+        "en": [
+          "Tourism tax (paid at the hotel)",
+          "Excursions"
+        ],
         "ru": [
           "Туристический налог (оплачивается в отеле)",
           "Экскурсии"
@@ -200,6 +249,9 @@
       "conditions": {
         "uz": [
           "Viza talablarini menejer bilan aniqlang."
+        ],
+        "en": [
+          "Check visa requirements with a manager."
         ],
         "ru": [
           "Визовые требования уточняйте у менеджера."
@@ -215,18 +267,22 @@
       "destination": "tailand",
       "city": {
         "uz": "Pxuket",
+        "en": "Phuket",
         "ru": "Пхукет"
       },
       "title": {
         "uz": "Pxuket: orolda 10 kecha",
+        "en": "Phuket: 10 nights on the island",
         "ru": "Пхукет: 10 ночей на острове"
       },
       "summary": {
         "uz": "Uzoq dam olish: plyaj, orollarga sayohat va tropik tabiat.",
+        "en": "A long holiday: beaches, island trips and tropical nature.",
         "ru": "Долгий отдых: пляж, поездки на острова и тропическая природа."
       },
       "description": {
         "uz": "Namunaviy paket. Haqiqiy paketda reys (toʻgʻridan-toʻgʻri yoki ulanishli) va mehmonxona tafsilotlari yoziladi.",
+        "en": "Sample package. A real package would list the flight (direct or connecting) and hotel details.",
         "ru": "Демонстрационный пакет. В реальном пакете указываются рейс (прямой или со стыковкой) и детали отеля."
       },
       "nights": 10,
@@ -242,6 +298,7 @@
       "hotel": "namuna-resort-pxuket",
       "room": {
         "uz": "Deluxe xona",
+        "en": "Deluxe room",
         "ru": "Номер Deluxe"
       },
       "meal": "BB",
@@ -252,6 +309,13 @@
           "Nonushta",
           "Transfer",
           "Sugʻurta"
+        ],
+        "en": [
+          "Flights",
+          "10 nights at the hotel",
+          "Breakfast",
+          "Transfer",
+          "Insurance"
         ],
         "ru": [
           "Авиабилеты",
@@ -265,6 +329,9 @@
         "uz": [
           "Ekskursiyalar"
         ],
+        "en": [
+          "Excursions"
+        ],
         "ru": [
           "Экскурсии"
         ]
@@ -273,36 +340,43 @@
         {
           "title": {
             "uz": "1-kun: Uchib kelish",
+            "en": "Day 1: Arrival",
             "ru": "День 1: Прилёт"
           },
           "text": {
             "uz": "Transfer va joylashish.",
+            "en": "Transfer and check-in.",
             "ru": "Трансфер и заселение."
           }
         },
         {
           "title": {
             "uz": "2–10-kunlar: Dam olish",
+            "en": "Days 2–10: Holiday",
             "ru": "Дни 2–10: Отдых"
           },
           "text": {
             "uz": "Erkin vaqt, ixtiyoriy ekskursiyalar.",
+            "en": "Free time, optional excursions.",
             "ru": "Свободное время, экскурсии по желанию."
           }
         },
         {
           "title": {
             "uz": "11-kun: Qaytish",
+            "en": "Day 11: Departure",
             "ru": "День 11: Вылет"
           },
           "text": {
             "uz": "Aeroportga transfer.",
+            "en": "Transfer to the airport.",
             "ru": "Трансфер в аэропорт."
           }
         }
       ],
       "conditions": {
         "uz": [],
+        "en": [],
         "ru": []
       },
       "image": "unsplash:1552465011-b4e21bf6e79a",
@@ -317,18 +391,22 @@
       "destination": "misr",
       "city": {
         "uz": "Xurgada",
+        "en": "Hurghada",
         "ru": "Хургада"
       },
       "title": {
         "uz": "Xurgada: Qizil dengizda 7 kecha",
+        "en": "Hurghada: 7 nights on the Red Sea",
         "ru": "Хургада: 7 ночей на Красном море"
       },
       "summary": {
         "uz": "Plyaj va snorkeling uchun, hammasi kiritilgan.",
+        "en": "For beach time and snorkelling, all inclusive.",
         "ru": "Для пляжного отдыха и снорклинга, всё включено."
       },
       "description": {
         "uz": "Namunaviy paket.",
+        "en": "Sample package.",
         "ru": "Демонстрационный пакет."
       },
       "nights": 7,
@@ -350,6 +428,12 @@
           "Ovqatlanish",
           "Transfer"
         ],
+        "en": [
+          "Flights",
+          "Hotel",
+          "Meals",
+          "Transfer"
+        ],
         "ru": [
           "Авиабилеты",
           "Отель",
@@ -360,6 +444,9 @@
       "excludes": {
         "uz": [
           "Viza yigʻimi"
+        ],
+        "en": [
+          "Visa fee"
         ],
         "ru": [
           "Визовый сбор"

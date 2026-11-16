@@ -6,12 +6,24 @@
   var fab = $('.fab');
   var overlay = header && header.classList.contains('header--overlay');
   var ticking = false;
+  /* Taqdimot rejimida header banner ostida turadi — banner scroll boʻlib ketgach, tepaga qotadi */
+  var pinAt = 0;
+  function measure() {
+    if (!header || !overlay || !header.closest('.is-demo')) return;
+    var was = header.classList.contains('is-pinned');
+    header.classList.remove('is-pinned');
+    pinAt = header.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
+    if (was) header.classList.add('is-pinned');
+  }
+  measure();
+  window.addEventListener('resize', function () { measure(); onScroll(); });
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) {
       header.classList.toggle('is-scrolled', y > 8);
-      if (overlay) header.classList.toggle('is-solid', y > 40);
+      if (overlay) header.classList.toggle('is-solid', y > Math.max(40, pinAt));
+      if (pinAt) header.classList.toggle('is-pinned', y >= pinAt);
     }
     if (fab) fab.classList.toggle('is-visible', y > 480);
     ticking = false;
@@ -20,6 +32,17 @@
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
+
+  /* Til tanlash menyusi: tashqariga bosilganda yoki Esc bosilganda yopiladi */
+  $$('[data-langdd]').forEach(function (dd) {
+    var sum = dd.querySelector('summary');
+    document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.open) { dd.open = false; if (sum) sum.focus(); }
+    });
+    dd.addEventListener('toggle', function () { if (sum) sum.setAttribute('aria-expanded', dd.open ? 'true' : 'false'); });
+    if (sum) sum.setAttribute('aria-expanded', 'false');
+  });
 
   /* Mobil menyu */
   var burger = $('.burger');

@@ -3,22 +3,27 @@
   "categories": {
     "travel": {
       "uz": "Sayohatlar",
+      "en": "Travel",
       "ru": "Путешествия"
     },
     "hotels": {
       "uz": "Mehmonxonalar",
+      "en": "Hotels",
       "ru": "Отели"
     },
     "beaches": {
       "uz": "Plyajlar",
+      "en": "Beaches",
       "ru": "Пляжи"
     },
     "cities": {
       "uz": "Shaharlar",
+      "en": "Cities",
       "ru": "Города"
     },
     "landmarks": {
       "uz": "Diqqatga sazovor joylar",
+      "en": "Landmarks",
       "ru": "Достопримечательности"
     }
   },
@@ -29,6 +34,7 @@
       "destination": "turkiya",
       "caption": {
         "uz": "Istanbul, Galata minorasi",
+        "en": "Istanbul, Galata Tower",
         "ru": "Стамбул, Галатская башня"
       },
       "credit": ""
@@ -38,6 +44,7 @@
       "category": "hotels",
       "caption": {
         "uz": "Mehmonxona",
+        "en": "Hotel",
         "ru": "Отель"
       },
       "credit": ""
@@ -48,6 +55,7 @@
       "destination": "gruziya",
       "caption": {
         "uz": "Tbilisi, Gruziya",
+        "en": "Tbilisi, Georgia",
         "ru": "Тбилиси, Грузия"
       },
       "credit": "Vadym Lebedych / Unsplash"
@@ -58,6 +66,7 @@
       "destination": "saudiya",
       "caption": {
         "uz": "Jidda, Saudiya Arabistoni",
+        "en": "Jeddah, Saudi Arabia",
         "ru": "Джидда, Саудовская Аравия"
       },
       "credit": "Yasser Mutwakil / Unsplash"
@@ -68,6 +77,7 @@
       "destination": "yevropa",
       "caption": {
         "uz": "Praga, Chexiya",
+        "en": "Prague, Czechia",
         "ru": "Прага, Чехия"
       },
       "credit": "Emir Kutluay / Unsplash"
@@ -119,6 +129,7 @@
       "category": "travel",
       "caption": {
         "uz": "Parvoz",
+        "en": "Flight",
         "ru": "Перелёт"
       },
       "credit": "Unsplash"
@@ -128,6 +139,7 @@
       "category": "travel",
       "caption": {
         "uz": "Sayohat",
+        "en": "Travel",
         "ru": "Путешествие"
       },
       "credit": "Unsplash"

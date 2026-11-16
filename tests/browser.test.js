@@ -11,6 +11,8 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.route(/fonts\./, r => r.abort());
   await ctx.route(/images\.unsplash\.com/, r => r.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
+  // Kirish oynasi alohida tekshiriladi; qolgan testlarga xalaqit bermasin
+  await ctx.addInitScript(() => { try { sessionStorage.setItem('contur-welcome-seen', '1'); } catch (e) {} });
   const errors = [];
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(e.message));
@@ -23,9 +25,9 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   ok((await page.locator('.tcard:visible').count()) === 1, 'Turkiya filtri: 1 ta karta');
   ok(page.url().includes('country=turkiya'), 'URL ga country qo‘shildi');
   await page.click('.chip[data-country="all"]');
-  await page.selectOption('[data-sort]', 'price-asc');
-  const prices = await page.$$eval('.tcard', els => els.map(e => +e.dataset.price));
-  ok(JSON.stringify(prices) === JSON.stringify([...prices].sort((a, c) => a - c)), 'narx o‘sish tartibida: ' + prices.join(','));
+  // site.json → "show_prices": false — narxlar va narx boʻyicha saralash yoʻq
+  ok(await page.locator('[data-sort] option[value^="price"]').count() === 0, 'narx boʻyicha saralash yoʻq (narxlar yashirilgan)');
+  ok(await page.locator('.tcard[data-price]').count() === 0 && await page.locator('.tprice--request').count() === 4, 'kartalarda narx oʻrniga «Narxi soʻrov boʻyicha»');
   await page.selectOption('[data-sort]', 'nights-desc');
   const nights = await page.$$eval('.tcard', els => els.map(e => +e.dataset.nights));
   ok(nights[0] === 10, 'davomiylik kamayish tartibida: ' + nights.join(','));
@@ -36,7 +38,11 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   ok(page.url().includes('turlar/dubay-5-kecha-namuna/'), 'karta bosilganda tur sahifasi ochiladi');
 
   console.log('Tur sahifasi: til almashtirish va lightbox');
-  const ruHref = await page.getAttribute('.header__actions .lang__item[hreflang="ru"]', 'href');
+  await page.click('.langdd__btn');
+  ok(await page.locator('.langdd__list').isVisible(), 'til menyusi ochildi (UZ / EN / RU)');
+  ok(await page.locator('.langdd__list a').count() === 3, '3 ta til');
+  const ruHref = await page.getAttribute('.langdd__list a[hreflang="ru"]', 'href');
+  await page.keyboard.press('Escape');
   ok(ruHref === '../../ru/turlar/dubay-5-kecha-namuna/', 'RU havola tur sahifasining RU versiyasiga: ' + ruHref);
   await page.click('.mosaic__tile--main');
   const lbOpen = await page.waitForSelector('.lb.is-open', { timeout: 3000 }).then(() => true, () => false);
@@ -96,6 +102,25 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await page.mouse.wheel(0, 600); await page.waitForTimeout(300);
   ok(await page.locator('.header.is-solid').count() === 1, 'scroll qilganda header oq');
   ok(await page.locator('.nav__link[aria-current="page"]').innerText() === 'Bosh sahifa', 'aktiv sahifa belgilangan');
+
+  console.log('Kirish oynasi va fon slayderi');
+  const wc = await b.newContext({ viewport: { width: 1280, height: 860 } });
+  await wc.route(/fonts\./, r => r.abort());
+  await wc.route(/images\.unsplash\.com/, r => r.fulfill({ status: 200, contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
+  const pw = await wc.newPage();
+  pw.on('pageerror', e => errors.push(e.message));
+  await pw.goto(base);
+  const opened = await pw.waitForSelector('.wpop[open]', { timeout: 6000 }).then(() => true, () => false);
+  ok(opened, 'kirish oynasi ochildi');
+  await pw.keyboard.press('Escape'); await pw.waitForTimeout(400);
+  ok(!(await pw.evaluate(() => document.querySelector('.wpop').open)), 'Escape bilan yopildi');
+  const n = await pw.locator('.hslide').count();
+  ok(n >= 2 && n === await pw.locator('.hdots__dot').count(), 'fon rasmlari: ' + n + ' ta, nuqtalar mos');
+  const changed = await pw.waitForFunction(() => !document.querySelectorAll('.hslide')[0].classList.contains('is-active'), null, { timeout: 9000 }).then(() => true, () => false);
+  ok(changed, 'fon rasmi avtomatik almashdi');
+  await pw.reload(); await pw.waitForTimeout(3000);
+  ok(!(await pw.evaluate(() => document.querySelector('.wpop').open)), 'qayta yuklanganda oyna chiqmaydi');
+  await wc.close();
 
   console.log('Kamroq harakat (prefers-reduced-motion)');
   const rm = await b.newContext({ reducedMotion: 'reduce' });

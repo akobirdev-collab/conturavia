@@ -5,10 +5,12 @@
       "icon": "globe",
       "title": {
         "uz": "Xalqaro va ichki turistik sayohatlar",
+        "en": "International and domestic travel",
         "ru": "Международные и внутренние путешествия"
       },
       "text": {
         "uz": "Chet elga va Oʻzbekiston boʻylab sayohatlarni tashkil qilamiz.",
+        "en": "We organise trips abroad and around Uzbekistan.",
         "ru": "Организуем поездки за рубеж и по Узбекистану."
       }
     },
@@ -16,10 +18,12 @@
       "icon": "suitcase",
       "title": {
         "uz": "Individual va oilaviy turpaketlar",
+        "en": "Individual and family tour packages",
         "ru": "Индивидуальные и семейные турпакеты"
       },
       "text": {
         "uz": "Parvoz, mehmonxona va transfer — sanalaringiz va byudjetingizga mos paketda.",
+        "en": "Flight, hotel and transfer in one package that fits your dates and budget.",
         "ru": "Перелёт, отель и трансфер — в пакете под ваши даты и бюджет."
       }
     },
@@ -27,10 +31,12 @@
       "icon": "users",
       "title": {
         "uz": "Guruhli va korporativ sayohatlar",
+        "en": "Group and corporate travel",
         "ru": "Групповые и корпоративные поездки"
       },
       "text": {
         "uz": "Jamoalar, tashkilotlar va doʻstlar guruhi uchun safarlar.",
+        "en": "Trips for teams, companies and groups of friends.",
         "ru": "Поездки для коллективов, компаний и групп друзей."
       }
     },
@@ -38,10 +44,12 @@
       "icon": "plane",
       "title": {
         "uz": "Aviachiptalarni bron qilish",
+        "en": "Flight booking",
         "ru": "Бронирование авиабилетов"
       },
       "text": {
         "uz": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish.",
+        "en": "Direct and connecting flights, one-way or return.",
         "ru": "Прямые и стыковочные рейсы, в одну сторону или туда-обратно."
       }
     },
@@ -49,10 +57,12 @@
       "icon": "bed",
       "title": {
         "uz": "Mehmonxonalarni tanlash va bron qilish",
+        "en": "Hotel selection and booking",
         "ru": "Подбор и бронирование отелей"
       },
       "text": {
         "uz": "Byudjet va talablaringizga mos joylashuv.",
+        "en": "Accommodation to suit your budget and preferences.",
         "ru": "Размещение под ваш бюджет и пожелания."
       }
     },
@@ -60,10 +70,12 @@
       "icon": "passport",
       "title": {
         "uz": "Viza olish boʻyicha maslahat va yordam",
+        "en": "Visa advice and assistance",
         "ru": "Консультация и помощь с визой"
       },
       "text": {
         "uz": "Kerakli hujjatlar va topshirish tartibi boʻyicha maslahat beramiz.",
+        "en": "We explain which documents you need and how to apply.",
         "ru": "Подскажем, какие документы нужны и как их подать."
       }
     },
@@ -71,10 +83,12 @@
       "icon": "bus",
       "title": {
         "uz": "Aeroport transferlari",
+        "en": "Airport transfers",
         "ru": "Трансферы из аэропорта"
       },
       "text": {
         "uz": "Aeroportda kutib olish va mehmonxonagacha yetkazish.",
+        "en": "Airport pick-up and drop-off at your hotel.",
         "ru": "Встреча в аэропорту и доставка до отеля."
       }
     },
@@ -82,10 +96,12 @@
       "icon": "graduation",
       "title": {
         "uz": "Maktab oʻquvchilari va talabalar uchun guruhli safarlar",
+        "en": "Group trips for school and university students",
         "ru": "Групповые поездки для школьников и студентов"
       },
       "text": {
         "uz": "Maktab va oliygohlar guruhlari uchun safarlarni tashkil qilamiz.",
+        "en": "We organise trips for school and university groups.",
         "ru": "Организуем поездки для групп школ и вузов."
       }
     },
@@ -93,10 +109,12 @@
       "icon": "shield",
       "title": {
         "uz": "Sayohat sugʻurtasi",
+        "en": "Travel insurance",
         "ru": "Страховка"
       },
       "text": {
         "uz": "Safar davomida xotirjamlik uchun polis.",
+        "en": "A policy for peace of mind on your trip.",
         "ru": "Полис для спокойствия в поездке."
       }
     }

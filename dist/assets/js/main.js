@@ -79,12 +79,24 @@ var CT = (function () {
   var fab = $('.fab');
   var overlay = header && header.classList.contains('header--overlay');
   var ticking = false;
+  /* Taqdimot rejimida header banner ostida turadi — banner scroll boʻlib ketgach, tepaga qotadi */
+  var pinAt = 0;
+  function measure() {
+    if (!header || !overlay || !header.closest('.is-demo')) return;
+    var was = header.classList.contains('is-pinned');
+    header.classList.remove('is-pinned');
+    pinAt = header.getBoundingClientRect().top + (window.scrollY || window.pageYOffset);
+    if (was) header.classList.add('is-pinned');
+  }
+  measure();
+  window.addEventListener('resize', function () { measure(); onScroll(); });
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) {
       header.classList.toggle('is-scrolled', y > 8);
-      if (overlay) header.classList.toggle('is-solid', y > 40);
+      if (overlay) header.classList.toggle('is-solid', y > Math.max(40, pinAt));
+      if (pinAt) header.classList.toggle('is-pinned', y >= pinAt);
     }
     if (fab) fab.classList.toggle('is-visible', y > 480);
     ticking = false;
@@ -93,6 +105,17 @@ var CT = (function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
+
+  /* Til tanlash menyusi: tashqariga bosilganda yoki Esc bosilganda yopiladi */
+  $$('[data-langdd]').forEach(function (dd) {
+    var sum = dd.querySelector('summary');
+    document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.open) { dd.open = false; if (sum) sum.focus(); }
+    });
+    dd.addEventListener('toggle', function () { if (sum) sum.setAttribute('aria-expanded', dd.open ? 'true' : 'false'); });
+    if (sum) sum.setAttribute('aria-expanded', 'false');
+  });
 
   /* Mobil menyu */
   var burger = $('.burger');
@@ -552,22 +575,27 @@ var CT = (function () {
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine) return;
 
+  /* Sichqoncha parallaksi: qiymat har kadrda maqsadga yumshoq yaqinlashadi (CSS transition ishlatilmaydi —
+     u scroll bilan bogʻliq harakatni ham kechiktirib, "sudralish" hissini beradi). */
   $$('[data-pointer]').forEach(function (el) {
-    var raf = 0, mx = 0, my = 0;
+    var raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+    function step() {
+      cx += (tx - cx) * 0.14;
+      cy += (ty - cy) * 0.14;
+      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002) { cx = tx; cy = ty; raf = 0; }
+      else raf = window.requestAnimationFrame(step);
+      el.style.setProperty('--mx', cx.toFixed(3));
+      el.style.setProperty('--my', cy.toFixed(3));
+    }
+    function kick() { if (!raf) raf = window.requestAnimationFrame(step); }
     el.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       var r = el.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      my = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (!raf) raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        el.style.setProperty('--mx', mx.toFixed(3));
-        el.style.setProperty('--my', my.toFixed(3));
-      });
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      kick();
     });
-    el.addEventListener('pointerleave', function () {
-      el.style.setProperty('--mx', '0');
-      el.style.setProperty('--my', '0');
-    });
+    el.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
   });
 
   $$('[data-tilt]').forEach(function (el) {
@@ -595,4 +623,259 @@ var CT = (function () {
       el.style.setProperty('--ry', '0deg');
     });
   });
+})();
+
+/* --- 08-slides.js --- */
+/* Hero fon rasmlari almashinuvi (slayder).
+   - Birinchi rasm HTML da darhol yuklanadi, qolganlari navbati yaqinlashganda (data-src → src).
+   - Rasm toʻliq yuklanib, dekod qilingandan keyingina koʻrsatiladi — almashishda "qotish" boʻlmaydi.
+   - Toʻxtaydi: foydalanuvchi pauza bossa, sahifa yashirilsa, hero ekrandan chiqsa, oyna (popup) ochiq boʻlsa.
+   - "Kamroq harakat" sozlamasida avtomatik almashmaydi (nuqtalar bilan qoʻlda almashtirish mumkin). */
+(function () {
+  'use strict';
+  var $ = CT.$, $$ = CT.$$;
+  var box = $('[data-slides]');
+  if (!box) return;
+  var slides = $$('.hslide', box);
+  var ui = $('[data-slides-ui]');
+  if (slides.length < 2 || !ui) return;
+
+  var dots = $$('.hdots__dot', ui);
+  var cap = $('.hdots__cap', ui);
+  var capText = cap ? $('span', cap) : null;
+  var pauseBtn = $('[data-pause]', ui);
+  var interval = parseInt(box.getAttribute('data-interval'), 10) || 6000;
+  var FADE = 1300;
+  var auto = !CT.reduced();
+  var cur = 0, timer = 0, started = 0, remaining = interval, prevTimer = 0, busy = false;
+  var reasons = {};
+
+  function imgOf(i) { return slides[i] && $('img', slides[i]); }
+  /* Rasmni yuklash; tayyor boʻlganda cb(true), xato boʻlsa cb(false) */
+  function load(i, cb) {
+    var im = imgOf(i);
+    if (!im) { if (cb) cb(false); return; }
+    var ds = im.getAttribute('data-src');
+    if (ds) {
+      var ss = im.getAttribute('data-srcset');
+      if (ss) im.setAttribute('srcset', ss);
+      im.setAttribute('src', ds);
+      im.removeAttribute('data-src');
+      im.removeAttribute('data-srcset');
+    }
+    if (!cb) return;
+    var done = false;
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      im.removeEventListener('load', onLoad);
+      im.removeEventListener('error', onErr);
+      if (ok && im.decode) {
+        im.decode().then(function () { cb(true); }, function () { cb(true); });
+      } else cb(ok);
+    }
+    function onLoad() { finish(true); }
+    function onErr() { finish(false); }
+    if (im.complete) { finish(im.naturalWidth > 0); return; }
+    im.addEventListener('load', onLoad);
+    im.addEventListener('error', onErr);
+  }
+
+  function playing() {
+    if (!auto) return false;
+    for (var k in reasons) if (reasons[k]) return false;
+    return true;
+  }
+  function stopTimer() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = 0;
+      remaining = Math.max(400, remaining - (Date.now() - started));
+    }
+  }
+  function startTimer() {
+    if (timer || !playing()) return;
+    started = Date.now();
+    timer = setTimeout(function () { timer = 0; remaining = interval; next(); }, remaining);
+  }
+  function sync() {
+    var on = playing();
+    ui.classList.toggle('is-playing', auto);
+    ui.classList.toggle('is-paused', !on);
+    box.classList.toggle('is-paused', !on);
+    if (on) startTimer(); else stopTimer();
+  }
+
+  function show(i) {
+    if (i === cur || busy) return;
+    busy = true;
+    load(i, function (ok) {
+      busy = false;
+      if (!ok) {   /* rasm ochilmasa — uni tashlab, keyingisiga oʻtamiz */
+        slides[i].setAttribute('data-broken', '');
+        if (dots[i]) dots[i].hidden = true;
+        var j = after(i);
+        if (j !== cur) show(j); else { remaining = interval; sync(); }
+        return;
+      }
+      var old = slides[cur];
+      clearTimeout(prevTimer);
+      slides.forEach(function (s) { s.classList.remove('is-prev'); });
+      old.classList.remove('is-active');
+      old.classList.add('is-prev');
+      slides[i].classList.add('is-active');
+      prevTimer = setTimeout(function () { old.classList.remove('is-prev'); }, FADE + 80);
+      dots.forEach(function (d, k) {
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (capText) {
+        var c = slides[i].getAttribute('data-caption') || '';
+        capText.textContent = c;
+        cap.hidden = !c;
+        cap.classList.remove('is-in');
+        void cap.offsetWidth;   /* animatsiyani qayta boshlash */
+        cap.classList.add('is-in');
+      }
+      cur = i;
+      stopTimer();
+      remaining = interval;
+      sync();
+      load((i + 1) % slides.length);   /* keyingi rasmni oldindan tayyorlab qoʻyamiz */
+    });
+  }
+  function after(from) {
+    var n = slides.length, i = from;
+    for (var k = 0; k < n; k++) {
+      i = (i + 1) % n;
+      if (i === cur || !slides[i].hasAttribute('data-broken')) return i;
+    }
+    return cur;
+  }
+  function next() {
+    var i = after(cur);
+    if (i !== cur) show(i); else { remaining = interval; sync(); }
+  }
+
+  dots.forEach(function (d, k) {
+    d.addEventListener('click', function () { show(k); });
+  });
+  if (pauseBtn) {
+    if (!auto) pauseBtn.hidden = true;
+    pauseBtn.addEventListener('click', function () {
+      reasons.user = !reasons.user;
+      pauseBtn.setAttribute('aria-label', pauseBtn.getAttribute(reasons.user ? 'data-l-play' : 'data-l-pause'));
+      pauseBtn.setAttribute('aria-pressed', reasons.user ? 'true' : 'false');
+      sync();
+    });
+  }
+  document.addEventListener('visibilitychange', function () { reasons.hidden = document.hidden; sync(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      reasons.offscreen = !en[0].isIntersecting;
+      sync();
+    }, { threshold: 0.05 }).observe(box.parentNode || box);
+  }
+  /* Boshqa skriptlar (masalan, kirish oynasi) slayderni toʻxtatib turishi mumkin */
+  CT.slides = {
+    hold: function (on) { reasons.modal = !!on; sync(); }
+  };
+
+  /* Birinchi rasm ochilmasa (internet sekin/bloklangan) — kutmasdan keyingisiga oʻtamiz */
+  var first = imgOf(0);
+  function firstFailed() {
+    slides[0].setAttribute('data-broken', '');
+    if (dots[0]) dots[0].hidden = true;
+    if (cur === 0) next();
+  }
+  if (first) {
+    if (first.complete && !first.naturalWidth && first.getAttribute('src')) firstFailed();
+    else first.addEventListener('error', firstFailed);
+  }
+
+  /* Ikkinchi rasmni sahifa toʻliq yuklangandan keyin tayyorlaymiz (birinchi ekran tezligiga taʼsir qilmaydi) */
+  function warm() { load(1); }
+  if (document.readyState === 'complete') setTimeout(warm, 600);
+  else window.addEventListener('load', function () { setTimeout(warm, 600); });
+  sync();
+})();
+
+/* --- 09-welcome.js --- */
+/* Kirish oynasi (popup): bosh sahifaga kirganda bir marta (brauzer seansi davomida) chiqadi.
+   Native <dialog>: fokus oyna ichida qoladi, Esc bilan yopiladi; fon bosilsa ham yopiladi.
+   Ochiq paytda fon slayderi toʻxtatiladi — xiralashtirilgan fon qayta hisoblanmaydi va telefon qotmaydi. */
+(function () {
+  'use strict';
+  var $ = CT.$, $$ = CT.$$;
+  var dlg = $('[data-welcome]');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var KEY = 'contur-welcome-seen';
+  var root = document.documentElement;
+
+  function seen() {
+    try { return window.sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function remember() {
+    try { window.sessionStorage.setItem(KEY, '1'); } catch (e) { /* saqlab boʻlmasa — faqat shu sahifada */ }
+  }
+  if (seen()) return;
+  /* Saytga ichki havola orqali qaytilganda (masalan, boshqa sahifadan "Bosh sahifa") chiqmaydi */
+  try {
+    if (document.referrer && new URL(document.referrer).host === location.host && location.protocol !== 'file:') { remember(); return; }
+  } catch (e) { /* eski brauzer */ }
+
+  var closing = false, lastFocus = null;
+  function open() {
+    if (seen() || dlg.open) return;
+    if (root.classList.contains('menu-open')) { setTimeout(open, 1500); return; }
+    remember();
+    lastFocus = document.activeElement;
+    if (CT.slides) CT.slides.hold(true);
+    /* Fon: hozir koʻrinib turgan hero rasmining xiralashtirilgan nusxasi (yangi yuklanmaydi — keshdan) */
+    var bg = $('.wpop__bg', dlg), im = $('.hslide.is-active img');
+    if (bg && im && im.naturalWidth > 0 && im.currentSrc) {
+      bg.style.backgroundImage = 'url("' + im.currentSrc.replace(/"/g, '%22') + '")';
+      try { bg.style.backgroundPosition = getComputedStyle(im).objectPosition; } catch (e) { /* */ }
+      dlg.classList.add('has-bg');
+    }
+    root.classList.add('wpop-open');
+    try { dlg.showModal(); } catch (e) { root.classList.remove('wpop-open'); return; }
+    dlg.classList.add('is-in');
+    CT.track && CT.track('welcome_popup', { action: 'open' });
+  }
+  function close() {
+    if (!dlg.open || closing) return;
+    closing = true;
+    dlg.classList.remove('is-in');
+    dlg.classList.add('is-out');
+    var fin = function () {
+      if (!closing) return;
+      closing = false;
+      dlg.classList.remove('is-out');
+      try { dlg.close(); } catch (e) { /* allaqachon yopilgan */ }
+    };
+    setTimeout(fin, CT.reduced() ? 0 : 260);
+  }
+  dlg.addEventListener('close', function () {
+    closing = false;
+    dlg.classList.remove('is-in', 'is-out');
+    root.classList.remove('wpop-open');
+    if (CT.slides) CT.slides.hold(false);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* */ }
+    }
+  });
+  /* Esc — animatsiya bilan yopamiz */
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  /* Fon (oynadan tashqari) bosilganda */
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', close); });
+  $$('a', dlg).forEach(function (a) {
+    a.addEventListener('click', function () { if (a.target === '_blank') close(); });
+  });
+
+  var delay = parseInt(dlg.getAttribute('data-delay'), 10);
+  if (isNaN(delay)) delay = 1500;
+  function arm() { setTimeout(function () { if (!document.hidden) open(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); setTimeout(open, 600); } }); }, delay); }
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm);
 })();

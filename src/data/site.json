@@ -2,14 +2,17 @@
   "_izoh": "Sayt sozlamalari va aloqa maʼlumotlari. Boʻsh maydonlar saytda koʻrinmaydi. Oʻzgartirgandan keyin: python3 src/build.py",
 
   "name": "ConTur",
-  "tagline": { "uz": "Air tickets & travel agency", "ru": "Air tickets & travel agency" },
+  "tagline": { "uz": "Air tickets & travel agency", "en": "Air tickets & travel agency", "ru": "Air tickets & travel agency" },
   "url": "",
 
   "default_lang": "uz",
   "languages": [
     { "code": "uz", "short": "UZ", "label": "Oʻzbekcha", "locale": "uz_UZ" },
+    { "code": "en", "short": "EN", "label": "English", "locale": "en_US" },
     { "code": "ru", "short": "RU", "label": "Русский", "locale": "ru_RU" }
   ],
+
+  "show_prices": false,
 
   "brand": {
     "theme_color": "#00408B",
@@ -21,7 +24,7 @@
 
   "hub": {
     "iata": "TAS",
-    "name": { "uz": "Toshkent", "ru": "Ташкент" },
+    "name": { "uz": "Toshkent", "en": "Tashkent", "ru": "Ташкент" },
     "lat": 41.26,
     "lon": 69.28
   },
@@ -35,9 +38,9 @@
     "instagram": "conturavia.uz",
     "whatsapp": "",
     "email": "conturaviauz@gmail.com",
-    "city": { "uz": "Toshkent", "ru": "Ташкент" },
-    "address": { "uz": "", "ru": "" },
-    "hours": { "uz": "", "ru": "" },
+    "city": { "uz": "Toshkent", "en": "Tashkent", "ru": "Ташкент" },
+    "address": { "uz": "", "en": "", "ru": "" },
+    "hours": { "uz": "", "en": "", "ru": "" },
     "map_embed_url": "",
     "map_link": ""
   },
@@ -59,5 +62,30 @@
     "flight": "unsplash:1436491865332-7a61a109cc05",
     "story_a": "assets/img/own/istanbul-galata.jpg",
     "story_b": "assets/img/own/hotel-pool.jpg"
+  },
+
+  "hero_slides": [
+    { "image": "unsplash:1537162998323-3d3675e0e87c" },
+    { "image": "assets/img/own/istanbul-galata.jpg", "position": "50% 38%", "caption": { "uz": "Istanbul, Turkiya", "en": "Istanbul, Turkey", "ru": "Стамбул, Турция" } },
+    { "image": "unsplash:1512453979798-5ea266f8880c", "caption": { "uz": "Dubay, BAA", "en": "Dubai, UAE", "ru": "Дубай, ОАЭ" } },
+    { "image": "unsplash:1636137705197-461854694b28", "caption": { "uz": "Tbilisi, Gruziya", "en": "Tbilisi, Georgia", "ru": "Тбилиси, Грузия" } },
+    { "image": "assets/img/own/hotel-pool.jpg", "caption": { "uz": "Dam olish maskanlari", "en": "Resort holidays", "ru": "Курортный отдых" } },
+    { "image": "unsplash:1649225550894-338a246cc2be", "caption": { "uz": "Jidda, Saudiya Arabistoni", "en": "Jeddah, Saudi Arabia", "ru": "Джидда, Саудовская Аравия" } },
+    { "image": "unsplash:1761953442061-c9cf55edfb48", "caption": { "uz": "Praga, Yevropa", "en": "Prague, Europe", "ru": "Прага, Европа" } },
+    { "image": "unsplash:1552465011-b4e21bf6e79a", "caption": { "uz": "Tailand", "en": "Thailand", "ru": "Таиланд" } }
+  ],
+  "hero_slide_seconds": 6,
+
+  "welcome_popup": {
+    "enabled": true,
+    "delay_ms": 1800,
+    "destination": "turkiya",
+    "image": "assets/img/own/istanbul-galata.jpg",
+    "title": { "uz": "Istanbul va Antaliyaga sayohat", "en": "Travel to Istanbul and Antalya", "ru": "Путешествие в Стамбул и Анталью" },
+    "text": {
+      "uz": "Tarixiy shaharlar va iliq dengiz. Sanalaringizni yozing — menejer mos variantlarni taklif qiladi.",
+      "en": "Historic cities and a warm sea. Send us your dates, and a manager will suggest suitable options.",
+      "ru": "Исторические города и тёплое море. Напишите даты — менеджер предложит подходящие варианты."
+    }
   }
 }

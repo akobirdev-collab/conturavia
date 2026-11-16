@@ -1,4 +1,4 @@
-# ConTur — turagentlik sayti (UZ / RU)
+# ConTur — turagentlik sayti (UZ / EN / RU)
 
 Turagentlikni tanishtiruvchi statik sayt: yoʻnalishlar, tur paketlari, xizmatlar, kompaniya haqida, fotogalereya va aloqa.
 Bronlash, onlayn toʻlov va foydalanuvchi kabineti **yoʻq** — mijoz telefon, Telegram yoki WhatsApp orqali bogʻlanadi.
@@ -79,20 +79,22 @@ docs/
 dist/                     ← tayyor sayt (hostingga)
 ```
 
-## Sahifalar (har biri UZ va RU)
+## Sahifalar (har biri UZ, EN va RU)
 
-| Sahifa | UZ | RU |
-|---|---|---|
-| Bosh sahifa | `/` | `/ru/` |
-| Tur paketlari | `/turlar/` | `/ru/turlar/` |
-| Tur (batafsil) | `/turlar/<slug>/` | `/ru/turlar/<slug>/` |
-| Yoʻnalishlar | `/yonalishlar/` | `/ru/yonalishlar/` |
-| Davlat sahifasi | `/turkiya/` … | `/ru/turkiya/` … |
-| Xizmatlar | `/xizmatlar/` | `/ru/xizmatlar/` |
-| Biz haqimizda | `/biz-haqimizda/` | `/ru/biz-haqimizda/` |
-| Fotogalereya | `/galereya/` | `/ru/galereya/` |
-| Aloqa | `/aloqa/` | `/ru/aloqa/` |
-| 404 | `/404.html` | — |
+| Sahifa | UZ | EN | RU |
+|---|---|---|---|
+| Bosh sahifa | `/` | `/en/` | `/ru/` |
+| Tur paketlari | `/turlar/` | `/en/turlar/` | `/ru/turlar/` |
+| Tur (batafsil) | `/turlar/<slug>/` | `/en/turlar/<slug>/` | `/ru/turlar/<slug>/` |
+| Yoʻnalishlar | `/yonalishlar/` | `/en/yonalishlar/` | `/ru/yonalishlar/` |
+| Davlat sahifasi | `/turkiya/` … | `/en/turkiya/` … | `/ru/turkiya/` … |
+| Xizmatlar | `/xizmatlar/` | `/en/xizmatlar/` | `/ru/xizmatlar/` |
+| Biz haqimizda | `/biz-haqimizda/` | `/en/biz-haqimizda/` | `/ru/biz-haqimizda/` |
+| Fotogalereya | `/galereya/` | `/en/galereya/` | `/ru/galereya/` |
+| Aloqa | `/aloqa/` | `/en/aloqa/` | `/ru/aloqa/` |
+| 404 | `/404.html` | — | — |
+
+Til headerdagi **UZ ▾** menyusidan tanlanadi (telefonda menyu ichida ham bor). Yonida Instagram va Telegram belgilari.
 
 ## Maʼlumotlarni oʻzgartirish
 
@@ -151,8 +153,8 @@ Katta asl fayllarni `src/assets/img/originals/` da saqlang — ular `dist/` ga k
 
 ### Tilni yangilash
 
-- Interfeys matnlari (tugmalar, sarlavhalar, meta): `src/data/i18n/uz.json` va `ru.json`. Kalitlar ikkala faylda bir xil boʻlishi shart — build tekshiradi.
-- Kontent matnlari (davlat, tur, FAQ…) — har bir maydon ichida `{"uz": "...", "ru": "..."}`.
+- Interfeys matnlari (tugmalar, sarlavhalar, meta): `src/data/i18n/uz.json`, `en.json` va `ru.json`. Kalitlar uchala faylda bir xil boʻlishi shart — build tekshiradi.
+- Kontent matnlari (davlat, tur, FAQ…) — har bir maydon ichida `{"uz": "...", "en": "...", "ru": "..."}`.
 - Oʻzbekcha yozuvda `ʻ` (oʻ, gʻ) va `ʼ` (tutuq belgisi) ishlatiladi.
 
 ## Hostingga joylashtirish
@@ -174,6 +176,12 @@ Hozir **oʻchiq**. Bu bronlash emas — faqat "menga qoʻngʻiroq qiling" soʻro
 
 Token faqat serverda saqlanadi, brauzerga chiqmaydi. Himoya: honeypot, vaqt tekshiruvi, IP-limit (10 daqiqada 5 ta), maydon tekshiruvi, `config.php` ga brauzerdan kirish yopiq.
 
+## Bosh sahifa: fon rasmlari, kirish oynasi, narxlar
+
+- **Fon rasmlari almashib turadi** — `site.json` → `hero_slides` (rasm, joy nomi, kadrlash nuqtasi) va `hero_slide_seconds` (standart 6 soniya). Rasm sekin yaqinlashadi (Ken Burns), keyingisi yumshoq almashadi; pastda nuqtalar (faol nuqta vaqtni koʻrsatadi), joy nomi va pauza tugmasi. Birinchi rasm darhol, qolganlari navbati kelganda yuklanadi; ochilmagan rasm tashlab ketiladi. Sahifa yashirilganda, hero ekrandan chiqqanda yoki oyna ochiq paytda toʻxtaydi.
+- **Kirish oynasi** — `site.json` → `welcome_popup` (`enabled`, `delay_ms`, `destination`, `image`, `title`, `text`). Bosh sahifaga kirgandan ~2 soniya keyin xiralashgan fon ustida chiqadi, brauzer seansida **bir marta**. Esc, ✕, "Keyinroq koʻraman" yoki fonni bosish bilan yopiladi; fokus oyna ichida qoladi. Oʻchirish: `"enabled": false`.
+- **Narxlar koʻrsatilmaydi** — `site.json` → `"show_prices": false`. Tur kartalari va sahifalarida "Narxi soʻrov boʻyicha", narx boʻyicha saralash va schema.org `Offer` yoʻq. Narxlarni qaytarish: `true` (tours.json dagi narxlar ishlatiladi).
+
 ## Animatsiyalar (3D va scroll)
 
 Kutubxonasiz, faqat CSS `transform`/`opacity` + kichik JS (`src/assets/js/07-motion.js`, `boot/boot.js`):
@@ -186,6 +194,8 @@ Kutubxonasiz, faqat CSS `transform`/`opacity` + kichik JS (`src/assets/js/07-mot
 - Sarlavhalar soʻzma-soʻz chiqadi; davlat sahifasida rasm parallaksi.
 
 Telefonlarda yengillashtirilgan (sichqoncha effektlari va "yopishqoq" boʻlim oʻchadi). Tizimda "kamroq harakat" yoqilgan boʻlsa — hammasi oʻchadi, sayt oddiy holatda koʻrinadi.
+
+**Tezlik (qotmasligi uchun):** scroll bilan bogʻliq harakatlarda CSS `transition` yoʻq (kechikish va "sudralish" boʻlmaydi), sichqoncha parallaksi JS da yumshatiladi; telefon va sensorli ekranlarda harakatlanayotgan fon ustidagi `backdrop-filter` (xira oyna) oʻchiriladi; kirish oynasining xira foni jonli blur emas — hero rasmining bir marta xiralashtirilgan nusxasi. Oʻlchov (Chromium, Pixel 5, CPU 4× sekinlashtirilgan): kirish animatsiyasi, slayder va butun sahifa scrolli — ~60 kadr/s.
 
 ## Analitika
 

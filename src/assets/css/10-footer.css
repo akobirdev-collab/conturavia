@@ -53,6 +53,7 @@
 .demo-banner--soft svg { color: var(--orange-300); }
 .is-presentation .tcard__demo, .is-presentation .pricebox__demo { background: rgba(255, 255, 255, .92); border-color: var(--line); color: var(--navy); }
 .is-demo .header--overlay { position: absolute; top: auto; }
+.is-demo .header--overlay.is-pinned { position: fixed; top: 0; }   /* banner ortda qolgach, header ekranda qotib turadi */
 .missing { padding: 14px 18px; border-radius: var(--r-md); border: 2px dashed var(--warn-line); background: var(--warn-bg); font-size: var(--fs-sm); color: #5C4300; }
 .missing code { padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, .7); font-size: 12px; }
 .missing-list { display: grid; gap: 10px; }

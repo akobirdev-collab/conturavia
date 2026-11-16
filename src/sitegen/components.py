@@ -92,8 +92,12 @@ def tour_card(ctx, tr, i=0, heading="h3"):
     upd_html = f'<span class="tcard__upd">{e(ctx.t("price_updated", date=upd))}</span>' if upd else ""
     demo = f'<span class="tcard__demo">{e(ctx.t("demo_badge"))}</span>' if tr.get("_demo") else ""
     price = tr.get("price")
-    data = (f'data-country="{e(tr["destination"])}" data-nights="{tr["nights"]}" data-order="{i}" '
-            f'data-price="{price if price is not None else ""}" data-currency="{e(tr.get("currency", ""))}" style="--k:{i}"')
+    data = f'data-country="{e(tr["destination"])}" data-nights="{tr["nights"]}" data-order="{i}" '
+    if price is not None:
+        data += f'data-price="{price}" data-currency="{e(tr.get("currency", ""))}" '
+    data += f'style="--k:{i}"'
+    if price is None:
+        upd_html = f'<span class="tcard__upd">{e(ctx.t("price_request_hint"))}</span>'
     return f"""<article class="tcard" {data} data-tilt>
   <div class="tcard__media">{img(ctx, tr["image"], "tcard__img", "(max-width: 700px) 100vw, 400px", alt="", w=800, h=520)}{demo}</div>
   <div class="tcard__body">

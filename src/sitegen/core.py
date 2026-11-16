@@ -17,7 +17,7 @@ PAGE_SLUGS = {
     "gallery": "galereya/",
     "contacts": "aloqa/",
 }
-RESERVED_SLUGS = {s.strip("/") for s in PAGE_SLUGS.values() if s} | {"ru", "uz", "assets", "api", "404"}
+RESERVED_SLUGS = {s.strip("/") for s in PAGE_SLUGS.values() if s} | {"ru", "uz", "en", "assets", "api", "404"}
 
 MEALS = ["RO", "BB", "HB", "FB", "AI", "UAI"]
 BASES = ["per_person", "per_person_dbl", "per_room", "per_group", "total"]
@@ -68,6 +68,8 @@ def plural(lang, n, key):
         if 2 <= n10 <= 4 and not 12 <= n100 <= 14:
             return forms[1]
         return forms[2]
+    if lang == "en":
+        return forms[0] if n == 1 else forms[1]
     return forms[0]
 
 
@@ -89,9 +91,9 @@ def fmt_number(n):
 def fmt_price(lang, price, currency):
     sym = t(lang, "cur_" + currency)
     num = fmt_number(price)
-    if currency == "USD" and lang == "uz":
-        return f"{num} {sym}"
-    return f"{num} {sym}"
+    if currency == "USD" and lang == "en":
+        return f"{sym}{num}"
+    return f"{num}\u00a0{sym}"
 
 
 def parse_date(s):
@@ -330,6 +332,9 @@ ICONS = {
     "utensils": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
     "chevron_left": '<path d="m15 18-6-6 6-6"/>',
+    "pause": '<path d="M9 5v14M15 5v14"/>',
+    "play": '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
+    "chevron_down": '<path d="m6 9 6 6 6-6"/>',
     "chevron_right": '<path d="m9 18 6-6-6-6"/>',
     "map": '<path d="M14.1 4.6 9.9 2.4a2 2 0 0 0-1.8 0L3.6 4.7A1 1 0 0 0 3 5.6v14.8a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.2a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V3.6a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0z"/><path d="M15 5.8v15M9 3.2v15"/>',
     "image": '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',

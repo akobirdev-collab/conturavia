@@ -2,9 +2,21 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Hero: matnlar ketma-ket chiqadi, fon rasmi bir marta yengil "joylashadi" */
   .hero .anim { animation: rise .9s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
-  .hero__img { animation: settle 2.6s cubic-bezier(.25, .6, .3, 1) both; }
+  .hero__media-in { animation: settle 2.6s cubic-bezier(.25, .6, .3, 1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
   @keyframes settle { from { transform: scale(1.08); } }
+
+  /* Fon rasmlari sekin yaqinlashadi/uzoqlashadi (faqat transform — videokarta bajaradi) */
+  .motion-on .hslide.is-active .hslide__img, .motion-on .hslide.is-prev .hslide__img { animation: kb-a calc(var(--slide-ms, 6000ms) + 1.6s) linear both; }
+  .motion-on .hslide:nth-child(even).is-active .hslide__img, .motion-on .hslide:nth-child(even).is-prev .hslide__img { animation-name: kb-b; }
+  .motion-on [data-slides].is-paused .hslide__img { animation-play-state: paused; }
+  @keyframes kb-a { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1%, -.6%, 0); } }
+  @keyframes kb-b { from { transform: scale(1.1) translate3d(1%, 0, 0); } to { transform: scale(1.02); } }
+  .motion-on .hdots.is-playing .hdots__dot[aria-current] i::after { animation: dot-fill var(--slide-ms, 6000ms) linear both; }
+  .motion-on .hdots.is-paused .hdots__dot[aria-current] i::after { animation-play-state: paused; }
+  @keyframes dot-fill { from { transform: scaleX(0); } }
+  .hdots__cap.is-in { animation: cap-in .6s var(--ease) both; }
+  @keyframes cap-in { from { opacity: 0; transform: translateY(8px); } }
 
   /* Scroll reveal (IntersectionObserver .is-visible qoʻshadi) */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -20,7 +32,7 @@
 /* Mobil qurilmalarda yengilroq */
 @media (prefers-reduced-motion: no-preference) and (max-width: 600px) {
   .js .reveal { transform: translateY(10px); transition-duration: .45s; }
-  .hero__img { animation: none; }
+  .hero__media-in { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

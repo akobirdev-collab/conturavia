@@ -1,10 +1,9 @@
 {
   "_izoh": "Interfeys matnlari (oʻzbekcha). Kalitlar ru.json bilan bir xil boʻlishi shart — build.py tekshiradi. {n}, {name} kabi joylar avtomatik toʻldiriladi.",
-
   "meta_title_home": "ConTur — turlar va aviachiptalar Toshkentdan",
   "meta_desc_home": "Turpaketlar, aviachiptalar, mehmonxonalar, viza boʻyicha yordam va aeroport transferlari. Toshkentdan Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand va Yevropaga.",
-  "meta_title_tours": "Tur paketlari va narxlar — ConTur",
-  "meta_desc_tours": "Toshkentdan tur paketlari: yoʻnalish, mehmonxona, ovqatlanish turi, davomiylik va narx. Davlat boʻyicha filtrlang va narx boʻyicha saralang.",
+  "meta_title_tours": "Tur paketlari — ConTur",
+  "meta_desc_tours": "Toshkentdan tur paketlari: yoʻnalish, mehmonxona, ovqatlanish turi, transfer va davomiylik. Davlat boʻyicha filtrlang, narxni menejerdan soʻrang.",
   "meta_title_destinations": "Sayohat yoʻnalishlari — ConTur",
   "meta_desc_destinations": "Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand, Yevropa va boshqa yoʻnalishlar: mashhur joylar, qulay mavsum va xizmatlar.",
   "meta_title_services": "Xizmatlar: aviachiptalar, turlar, mehmonxonalar — ConTur",
@@ -17,7 +16,6 @@
   "meta_desc_contacts": "ConTur bilan bogʻlanish: telefon, Telegram va Instagram. Yoʻnalish va sanalarni yozing — mos variantlarni taklif qilamiz.",
   "meta_title_dest": "{to} turlar va aviachiptalar — ConTur",
   "meta_title_tour": "{title} — ConTur",
-
   "nav_home": "Bosh sahifa",
   "nav_tours": "Tur paketlari",
   "nav_destinations": "Yoʻnalishlar",
@@ -38,7 +36,6 @@
   "quick_contact": "Tezkor aloqa",
   "crumbs_label": "Sahifa yoʻli",
   "crumb_home": "Bosh sahifa",
-
   "hero_title_1": "Dunyoning eng goʻzal",
   "hero_title_2": "manzillari sari sayohat",
   "hero_text": "Turkiya, BAA, Gruziya, Saudiya Arabistoni, Tailand va Yevropaga turlar va aviachiptalar. Sana va sayohatchilar sonini yozing — menejer mos variantlarni narxi bilan yuboradi.",
@@ -47,7 +44,6 @@
   "board_title": "Toshkentdan",
   "board_label": "Mashhur yoʻnalishlar",
   "season_label": "Mavsum",
-
   "dest_title": "Mashhur yoʻnalishlar",
   "dest_text": "Yoʻnalishni tanlang — mashhur joylar, qulay mavsum va xizmatlar haqida oʻqing.",
   "dest_all": "Barcha yoʻnalishlar",
@@ -62,14 +58,12 @@
   "filter_status": "Koʻrsatilmoqda: {n} ta yoʻnalish",
   "dest_missing": "Kerakli yoʻnalish roʻyxatda yoʻqmi?",
   "dest_missing_btn": "Soʻrab koʻring",
-
   "map_title": "Toshkentdan dunyoning istalgan nuqtasiga",
   "map_text": "Toʻgʻridan-toʻgʻri va ulanishli reyslar, bir tomonga yoki borib-qaytish. Yoʻnalish, sana va yoʻlovchilar sonini yozing.",
   "map_btn": "Chipta soʻrash",
   "map_label": "Toshkentdan yoʻnalishlar xaritasi",
   "map_note": "Sxematik xarita. Nuqtani bosing — yoʻnalish sahifasi ochiladi.",
   "map_from": "Toshkent",
-
   "tours_title": "Tur paketlari",
   "tours_text": "Har bir paketda aviabilet, mehmonxona, ovqatlanish, transfer, ekskursiyalar va shartlar koʻrsatiladi. Aniq narxni menejer tasdiqlaydi.",
   "tours_all": "Barcha tur paketlari",
@@ -95,9 +89,30 @@
   "basis_per_group": "guruh uchun",
   "basis_total": "butun paket uchun",
   "price_updated": "Narx yangilangan: {date}",
-  "plural_night": ["kecha", "kecha", "kecha"],
-  "plural_day": ["kun", "kun", "kun"],
-  "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
+  "plural_night": [
+    "kecha",
+    "kecha",
+    "kecha"
+  ],
+  "plural_day": [
+    "kun",
+    "kun",
+    "kun"
+  ],
+  "months": [
+    "yanvar",
+    "fevral",
+    "mart",
+    "aprel",
+    "may",
+    "iyun",
+    "iyul",
+    "avgust",
+    "sentabr",
+    "oktabr",
+    "noyabr",
+    "dekabr"
+  ],
   "date_format": "{d}-{month}, {y}",
   "cur_USD": "$",
   "cur_EUR": "€",
@@ -110,7 +125,6 @@
   "meal_UAI": "Ultra hammasi kiritilgan",
   "stars_label": "{n} yulduzli mehmonxona",
   "demo_badge": "Namuna",
-
   "tour_overview": "Tur haqida",
   "tour_photos": "Fotosuratlar",
   "tour_photos_all": "Barcha rasmlar ({n})",
@@ -120,8 +134,8 @@
   "tour_duration": "Davomiyligi",
   "tour_city": "Shahar",
   "tour_itinerary": "Sayohat dasturi",
-  "tour_includes": "Narxga kiradi",
-  "tour_excludes": "Narxga kirmaydi",
+  "tour_includes": "Paketga kiradi",
+  "tour_excludes": "Paketga kirmaydi",
   "tour_conditions": "Muhim shartlar",
   "tour_departures": "Joʻnash sanalari",
   "tour_price_title": "Narx",
@@ -130,7 +144,6 @@
   "tour_ask_text": "Telegramʼda yozing yoki qoʻngʻiroq qiling — sanalar va joylar mavjudligini tekshirib beramiz.",
   "tour_similar": "Shu yoʻnalishdagi boshqa turlar",
   "tour_about_dest": "{name} haqida",
-
   "dest_places": "Mashhur joylar",
   "dest_season": "Qachon borgan maʼqul",
   "dest_help": "Nimalarda yordam beramiz",
@@ -141,7 +154,6 @@
   "dest_cta_text": "Sanalar va yoʻlovchilar sonini yozing — mos variantlarni taklif qilamiz.",
   "dest_other": "Boshqa yoʻnalishlar",
   "dest_back": "Barcha yoʻnalishlar",
-
   "services_title": "Xizmatlar",
   "services_text": "Sayohatning barcha bosqichlari bir joyda: chipta, tur, mehmonxona, viza va transfer.",
   "services_all": "Barcha xizmatlar",
@@ -149,7 +161,6 @@
   "service_ask": "Shu xizmat boʻyicha yozish",
   "how_title": "Qanday ishlaymiz",
   "how_text": "Murojaatdan sayohatgacha — toʻrt qadam.",
-
   "about_title": "Biz haqimizda",
   "about_intro": "ConTur — aviachiptalar va turistik xizmatlar agentligi. Toshkentdan sayohatga chiqmoqchi boʻlganlarga reys, tur paketi, mehmonxona va sugʻurta tanlashda yordam beramiz.",
   "about_since": "{year}-yildan beri",
@@ -170,7 +181,6 @@
   "about_partners": "Hamkorlar",
   "about_stats": "Raqamlarda",
   "missing": "Loyiha egasidan kutilmoqda",
-
   "gallery_title": "Fotogalereya",
   "gallery_text": "Yoʻnalishlardan manzaralar. Rasmni kattalashtirish uchun ustiga bosing.",
   "gallery_filter_label": "Rasm turkumi",
@@ -181,7 +191,6 @@
   "lb_prev": "Oldingi rasm",
   "lb_next": "Keyingi rasm",
   "lb_open": "Kattalashtirish: {name}",
-
   "contacts_title": "Aloqa",
   "contacts_text": "Qoʻngʻiroq qiling yoki Telegramʼda yozing — sizga qulay usulda javob beramiz.",
   "c_phone": "Telefon",
@@ -197,7 +206,6 @@
   "c_map_open": "Xaritada ochish",
   "c_social": "Ijtimoiy tarmoqlar",
   "c_channels": "Yozish uchun",
-
   "form_title": "Ariza qoldiring",
   "form_text": "Maʼlumotlaringizni qoldiring — menejer siz bilan bogʻlanadi.",
   "form_name": "Ismingiz",
@@ -212,31 +220,33 @@
   "form_ok": "Rahmat! Arizangiz qabul qilindi, tez orada bogʻlanamiz.",
   "form_err": "Yuborib boʻlmadi. Iltimos, Telegramʼda yozing yoki qoʻngʻiroq qiling.",
   "form_invalid": "Iltimos, ism va telefon raqamini toʻgʻri kiriting.",
-
   "reviews_title": "Mijozlarimiz fikri",
   "faq_title": "Koʻp beriladigan savollar",
   "faq_more": "Javob topmadingizmi?",
-
   "band_title": "Sayohatni rejalashtiryapsizmi?",
   "band_text": "Yoʻnalish, sana va sayohatchilar sonini yozing — mos variantlarni narxi bilan yuboramiz.",
-
   "footer_about": "Aviachiptalar va turistik xizmatlar. Toshkent.",
   "footer_nav": "Sahifalar",
   "footer_dest": "Yoʻnalishlar",
   "footer_contacts": "Aloqa",
   "footer_rights": "Barcha huquqlar himoyalangan.",
   "footer_legal": "Litsenziat: {name}",
-
   "nf_title": "Sahifa topilmadi",
   "nf_text": "Bu sahifa mavjud emas yoki koʻchirilgan.",
   "nf_btn": "Bosh sahifaga qaytish",
-
-  "presentation_banner": "Taqdimot versiyasi: tur paketlari, mehmonxonalar va narxlar namunaviy — haqiqiy takliflar keyinroq qoʻshiladi.",
+  "presentation_banner": "Taqdimot versiyasi: tur paketlari va mehmonxonalar namunaviy — haqiqiy takliflar keyinroq qoʻshiladi.",
   "pkg_title": "Har bir turpaketda koʻrsatiladi",
   "story_more": "Biz haqimizda batafsil",
   "tour_excursions": "Qoʻshimcha ekskursiyalar",
   "tour_payment": "Toʻlov va bron qilish shartlari",
   "c_company": "Kompaniya",
   "scroll_hint": "Pastga aylantiring",
-  "demo_banner": "DEMO koʻrinish: tur paketlari va mehmonxonalar toʻqib chiqarilgan, sariq belgilar — yetishmayotgan maʼlumotlar. Bu versiya hostingga yuklanmaydi."
+  "demo_banner": "DEMO koʻrinish: tur paketlari va mehmonxonalar toʻqib chiqarilgan, sariq belgilar — yetishmayotgan maʼlumotlar. Bu versiya hostingga yuklanmaydi.",
+  "slide_label": "{n}-rasm",
+  "slides_label": "Fon rasmlari",
+  "slide_pause": "Rasmlar almashinuvini toʻxtatish",
+  "slide_play": "Rasmlar almashinuvini davom ettirish",
+  "popup_close": "Oynani yopish",
+  "popup_later": "Keyinroq koʻraman",
+  "price_request_hint": "Aniq narxni menejer aytadi"
 }

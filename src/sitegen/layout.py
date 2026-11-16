@@ -134,6 +134,41 @@ def lang_switch(ctx, alternates, cls="lang"):
     return f'<div class="{cls}" role="group" aria-label="{e(ctx.t("lang_label"))}">{"".join(items)}</div>'
 
 
+def lang_dropdown(ctx, alternates):
+    """Sarlavhadagi ixcham til tanlash: "UZ ▾" -> UZ / EN / RU (JS boʻlmasa ham <details> ishlaydi)."""
+    G = core.G
+    cur = G.lang_meta.get(ctx.lang, {})
+    items = []
+    for lg in G.langs:
+        meta = G.lang_meta.get(lg, {})
+        short = meta.get("short", lg.upper())
+        label = meta.get("label", short)
+        if lg == ctx.lang:
+            items.append(f'<li><a href="{ctx.href(ctx.path)}" aria-current="true" lang="{lg}"><b>{e(short)}</b><span>{e(label)}</span>{icon("check", 2.4)}</a></li>')
+        else:
+            target = alternates.get(lg, page_path(lg, "home"))
+            items.append(f'<li><a href="{ctx.href(target)}" hreflang="{lg}" lang="{lg}"><b>{e(short)}</b><span>{e(label)}</span></a></li>')
+    return f"""<details class="langdd" data-langdd>
+        <summary class="langdd__btn" aria-label="{e(ctx.t("lang_label"))}: {e(cur.get("label", ""))}">{icon("globe", 1.8)}<span>{e(cur.get("short", ctx.lang.upper()))}</span>{icon("chevron_down", 2.4, "langdd__chev")}</summary>
+        <ul class="langdd__list">{"".join(items)}</ul>
+      </details>"""
+
+
+def social_icons(ctx, place="header", cls="hsocial"):
+    """Instagram / Telegram (va social roʻyxatidagi Facebook, YouTube) — doira ichidagi belgilar."""
+    G = core.G
+    links = []
+    if ig_url():
+        links.append(ext(ctx, ig_url(), icon("instagram", 2), "hsocial__btn hsocial__btn--ig", "instagram", place, "Instagram"))
+    if tg_url():
+        links.append(ext(ctx, tg_url(), icon("telegram"), "hsocial__btn hsocial__btn--tg", "telegram", place, "Telegram"))
+    for s in G.site.get("social", []):
+        kind = s.get("type", "")
+        if kind in ("facebook", "youtube"):
+            links.append(ext(ctx, s["url"], icon(kind, 2), f"hsocial__btn hsocial__btn--{kind}", kind, place, s.get("label") or kind.title()))
+    return f'<div class="{cls}">{"".join(links)}</div>' if links else ""
+
+
 def header(ctx, alternates, overlay=False):
     G = core.G
     brand = G.site.get("brand", {})
@@ -154,13 +189,14 @@ def header(ctx, alternates, overlay=False):
       <ul class="nav__list">{"".join(links)}</ul>
       <div class="nav__extra">
         {lang_switch(ctx, alternates, "lang lang--menu")}
+        {social_icons(ctx, "menu", "hsocial hsocial--menu")}
         {tg_btn(ctx, "menu", "btn btn--primary btn--block")}
         {call_btn(ctx, "menu", "btn btn--ghost btn--block")}
       </div>
     </nav>
     <div class="header__actions">
-      {lang_switch(ctx, alternates)}
-      {tg_btn(ctx, "header", "btn btn--primary btn--sm header__cta", "cta_short")}
+      {lang_dropdown(ctx, alternates)}
+      {social_icons(ctx)}
       <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav"
               data-open="{e(ctx.t("nav_menu_open"))}" data-close="{e(ctx.t("nav_menu_close"))}" aria-label="{e(ctx.t("nav_menu_open"))}">
         <span></span><span></span><span></span>
@@ -284,7 +320,7 @@ def missing(ctx, what, where):
             f'<code>{e(where)}</code></div>')
 
 
-def page(ctx, title, desc, main, alternates, ld=None, overlay=False, og_img="", preload="", noindex=False):
+def page(ctx, title, desc, main, alternates, ld=None, overlay=False, og_img="", preload="", noindex=False, extra=""):
     body_cls = (' class="is-demo is-presentation"' if core.G.presentation else ' class="is-demo"') if core.G.demo else ""
     return "\n".join([
         head(ctx, title, desc, alternates, ld, og_img, preload, noindex),
@@ -294,6 +330,7 @@ def page(ctx, title, desc, main, alternates, ld=None, overlay=False, og_img="", 
         f'<main id="main" tabindex="-1">\n{main}\n</main>',
         footer(ctx),
         quick_bar(ctx),
+        extra,
         "</body>",
         "</html>",
     ])

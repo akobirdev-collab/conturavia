@@ -4,60 +4,72 @@
     {
       "q": {
         "uz": "Aviachiptani qanday buyurtma qilsam boʻladi?",
+        "en": "How do I book a flight?",
         "ru": "Как заказать авиабилет?"
       },
       "a": {
         "uz": "Telegramʼda yozing yoki qoʻngʻiroq qiling: qayerdan, qayerga, qaysi sanalarda va necha kishi uchun. Menejer mavjud reyslarni topib, narxini aytadi.",
+        "en": "Message us on Telegram or call with the departure city, destination, dates and number of passengers. A manager will find flights and tell you the price.",
         "ru": "Напишите в Telegram или позвоните: откуда, куда, на какие даты и сколько пассажиров. Менеджер подберёт рейсы и назовёт цену."
       }
     },
     {
       "q": {
         "uz": "Chipta uchun qanday maʼlumotlar kerak?",
+        "en": "What details are needed for a ticket?",
         "ru": "Какие данные нужны для билета?"
       },
       "a": {
         "uz": "Odatda har bir yoʻlovchining pasportdagi ism-familiyasi (lotin harflarida), tugʻilgan sanasi, pasport raqami va amal qilish muddati. Aniq roʻyxatni menejer aytadi.",
+        "en": "Usually, for each passenger: first and last name in Latin letters as in the passport, date of birth, passport number and expiry date. A manager will confirm the exact list.",
         "ru": "Обычно для каждого пассажира: имя и фамилия латиницей как в паспорте, дата рождения, номер паспорта и срок его действия. Точный список подскажет менеджер."
       }
     },
     {
       "q": {
         "uz": "Tur narxiga nimalar kiradi?",
+        "en": "What is included in the tour price?",
         "ru": "Что входит в стоимость тура?"
       },
       "a": {
         "uz": "Har bir turpaketda aviabilet, mehmonxona va yashash sharoitlari, ovqatlanish turi, aeroport transferi, qoʻshimcha ekskursiyalar hamda toʻlov va bron qilish shartlari koʻrsatiladi. Narxlar sana, aviakompaniya, mehmonxona va yoʻlovchilar soniga qarab belgilanadi.",
+        "en": "Every tour package lists the flight, hotel and accommodation, meal plan, airport transfer, optional excursions, and payment and booking terms. Prices depend on the date, airline, hotel and number of passengers.",
         "ru": "В каждом турпакете указаны авиабилет, отель и условия проживания, тип питания, трансфер из аэропорта, дополнительные экскурсии, а также условия оплаты и бронирования. Цены зависят от даты, авиакомпании, отеля и количества пассажиров."
       }
     },
     {
       "q": {
         "uz": "Chiptani qaytarish yoki almashtirish mumkinmi?",
+        "en": "Can I refund or change a ticket?",
         "ru": "Можно ли вернуть или обменять билет?"
       },
       "a": {
         "uz": "Bu aviakompaniya va tarif shartlariga bogʻliq. Sotib olishdan oldin menejer qaytarish va almashtirish shartlarini tushuntiradi.",
+        "en": "It depends on the airline and fare rules. Before you buy, a manager will explain the refund and change conditions.",
         "ru": "Это зависит от авиакомпании и условий тарифа. До покупки менеджер объяснит условия возврата и обмена."
       }
     },
     {
       "q": {
         "uz": "Viza kerakmi?",
+        "en": "Do I need a visa?",
         "ru": "Нужна ли виза?"
       },
       "a": {
         "uz": "Talablar mamlakat va fuqarolikka qarab farq qiladi va vaqti-vaqti bilan oʻzgaradi. Viza olish boʻyicha maslahat beramiz va hujjatlarni tayyorlashda yordam beramiz.",
+        "en": "Requirements depend on the country and your citizenship and change from time to time. We advise on getting a visa and help prepare the documents.",
         "ru": "Требования зависят от страны и гражданства и периодически меняются. Консультируем по получению визы и помогаем подготовить документы."
       }
     },
     {
       "q": {
         "uz": "Toʻlov qanday amalga oshiriladi?",
+        "en": "How do I pay?",
         "ru": "Как происходит оплата?"
       },
       "a": {
         "uz": "",
+        "en": "",
         "ru": ""
       }
     }

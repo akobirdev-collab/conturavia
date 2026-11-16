@@ -146,3 +146,19 @@ README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/bu
 **Animatsiyalar** — README → "Animatsiyalar" boʻlimi.
 
 **Testlar:** build (35 / 43 sahifa) xatosiz; `check_site.py` — hammasi joyida; brauzer testlari 32/32; 8 ta ekran kengligi × 13 sahifa (scroll bilan) — gorizontal scroll va JS xatosi yoʻq; taqdimot versiyasi `file://` orqali 16/16.
+
+---
+
+## 12. Yangilanish: kirish oynasi, almashadigan fon, narxlarsiz paketlar, 3 til (2026-11-16)
+
+- **Uch til:** oʻzbek, ingliz, rus. Headerda til menyusi (UZ ▾ → Oʻzbekcha / English / Русский) va Instagram, Telegram doira belgilari; telefonda 320 px gacha sigʻadi.
+- **Kirish oynasi:** bosh sahifaga kirganda xiralashgan fon ustida karta chiqadi (Istanbul va Antaliya — Turkiya sahifasiga "Batafsil", Telegram tugmasi). Seansda bir marta; Esc / ✕ / fon / "Keyinroq koʻraman" bilan yopiladi; fokus ichida qoladi; ochiq paytda sahifa scrolli va fon slayderi toʻxtaydi.
+- **Fon rasmlari almashadi:** 8 ta rasm (Istanbul, Dubay, Tbilisi, dam olish maskani, Jidda, Praga, Tailand va boshqalar), sekin yaqinlashish + yumshoq almashish, nuqtalar, joy nomi, pauza tugmasi. Rasmlar navbati kelganda yuklanadi; ochilmagani tashlab ketiladi.
+- **Narxlar yashirildi** (`show_prices: false`): kartalar va tur sahifalarida "Narxi soʻrov boʻyicha · Aniq narxni menejer aytadi", narx boʻyicha saralash va schema.org Offer olib tashlandi.
+- **Tezlik:** scroll harakatlaridan CSS transition olib tashlandi, sichqoncha parallaksi JS da yumshatiladi; telefonlarda `backdrop-filter` oʻchirildi; oyna foni jonli blur oʻrniga statik xira rasm (oldin noutbukda oyna ochilishi ~16 kadr/s edi → endi ~50–60). Samolyot soyasi (filter) harakatlanadigan qatlam ichiga koʻchirildi.
+- **Taqdimot/onlayn versiya:** bosh sahifada header banner ortda qolgach tepaga qotadi.
+
+**Testlar:** brauzer testlari 40/40 (yangi: kirish oynasi, slayder, til menyusi, narxsiz katalog); yangi funksiyalar testi 47/47 (1440 px, iPhone 12, Galaxy S9+ 320 px, "kamroq harakat", rasm yuklanmagan holat); `file://` 16/16; onlayn koʻrinish 19/19; 8 ta kenglik × 13 sahifa — gorizontal scroll va JS xatosi yoʻq. Kadr tezligi (Chromium, Pixel 5, CPU 4× sekin): kirish animatsiyasi 58, slayder 60, scroll 60 kadr/s.
+
+**Cheklov:** havola orqali ochiladigan onlayn versiyada tashqi (Unsplash) rasmlar bloklanadi — u yerda fon 2 ta oʻz rasmi (Istanbul, mehmonxona) bilan almashadi; hostingdagi va zip versiyada — 8 ta. Facebook belgisi qoʻyilmadi: sahifa manzili berilmagan (`site.json → social` ga qoʻshilsa, avtomatik chiqadi).
+

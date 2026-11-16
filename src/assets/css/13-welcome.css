@@ -1,0 +1,66 @@
+/* Kirish oynasi (popup). Native <dialog> — "top layer"da, fokus ichida qoladi.
+   Ochilishi: fon xiralashib qorayadi, karta pastdan yengil kattalashib chiqadi, ichidagilar ketma-ket.
+   Faqat opacity va transform animatsiya qilinadi.
+   Xira fon: jonli backdrop-filter oʻrniga hero rasmining nusxasi bir marta xiralashtiriladi —
+   karta harakatlanayotganda fon qayta hisoblanmaydi, shuning uchun telefon va noutbukda qotmaydi. */
+html { scrollbar-gutter: stable; }
+html.wpop-open { overflow: hidden; }
+
+.wpop { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.wpop[open] { display: grid; place-items: center; }
+.wpop::backdrop { background: rgba(0, 20, 46, .74); }
+.wpop.has-bg::backdrop { background: rgba(0, 20, 46, .3); }
+.wpop__bg { display: none; position: fixed; inset: -48px; z-index: -1; background: var(--navy-900) no-repeat center / cover; filter: blur(18px) saturate(1.1); pointer-events: none; }
+.wpop__bg::after { content: ""; position: absolute; inset: 0; background: rgba(0, 20, 46, .42); }
+.wpop.has-bg .wpop__bg { display: block; }
+.wpop:focus, .wpop__title:focus { outline: none; }
+
+.wpop__card { position: relative; width: min(520px, 100%); overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 50px 100px -40px rgba(0, 12, 32, .75), 0 0 0 1px rgba(0, 27, 61, .06); }
+.wpop__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-700); }
+.wpop__media::after { content: ""; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(0deg, rgba(0, 20, 46, .55), rgba(0, 20, 46, 0)); pointer-events: none; }
+.wpop__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wpop__media .ph { position: absolute; inset: 0; }
+.wpop__place { position: absolute; left: 18px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px 7px 10px; border-radius: var(--r-pill); background: #fff; font-size: var(--fs-sm); font-weight: 800; color: var(--navy); }
+.wpop__place svg { width: 16px; height: 16px; color: var(--orange-700); }
+.wpop__x { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--navy-900); box-shadow: 0 8px 20px -10px rgba(0, 12, 32, .6); transition: transform .3s var(--ease), background-color .2s; }
+.wpop__x:hover { transform: rotate(90deg); background: #fff; }
+.wpop__x svg { width: 20px; height: 20px; }
+.wpop__body { display: grid; gap: 12px; padding: 24px 28px 22px; }
+.wpop__title { margin: 0; font-size: clamp(24px, 3vw, 30px); line-height: 1.12; letter-spacing: -.025em; color: var(--navy-900); }
+.wpop__text { margin: 0; color: var(--muted); }
+.wpop__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.wpop__btns .btn { flex: 1 1 auto; justify-content: center; }
+.wpop__later { justify-self: center; padding: 8px 10px; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.wpop__later:hover { color: var(--navy); }
+
+/* Telefonlarda xiralashtirish oʻrniga quyuqroq fon: tezroq chiziladi */
+@media (max-width: 600px) { .wpop__bg { filter: blur(14px) saturate(1.1); } }
+@media (max-width: 600px) {
+  .wpop { padding: 12px; }
+  .wpop__card { border-radius: 22px; }
+  .wpop__media { aspect-ratio: 16 / 9; }
+  .wpop__body { padding: 20px 20px 16px; }
+  .wpop__btns .btn { flex: 1 1 100%; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .wpop__media { aspect-ratio: 21 / 8; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wpop.is-in::backdrop, .wpop.is-in .wpop__bg { animation: wp-fade .45s ease both; }
+  .wpop.is-in .wpop__card { animation: wp-card .7s cubic-bezier(.2, .9, .25, 1.08) both; }
+  .wpop.is-in .wpop__img { animation: wp-img 1.6s var(--ease) both; }
+  .wpop.is-in .wpop__place { animation: wp-rise .6s var(--ease) both .35s; }
+  .wpop.is-in .wpop__body > * { animation: wp-rise .6s var(--ease) both; animation-delay: .22s; }
+  .wpop.is-in .wpop__body > :nth-child(2) { animation-delay: .3s; }
+  .wpop.is-in .wpop__body > :nth-child(3) { animation-delay: .38s; }
+  .wpop.is-in .wpop__body > :nth-child(4) { animation-delay: .46s; }
+  .wpop.is-out::backdrop, .wpop.is-out .wpop__bg { animation: wp-fade-out .26s ease both; }
+  .wpop.is-out .wpop__card { animation: wp-out .26s ease both; }
+  @keyframes wp-fade { from { opacity: 0; } }
+  @keyframes wp-fade-out { to { opacity: 0; } }
+  @keyframes wp-card { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.92); } }
+  @keyframes wp-img { from { transform: scale(1.14); } }
+  @keyframes wp-rise { from { opacity: 0; transform: translate3d(0, 12px, 0); } }
+  @keyframes wp-out { to { opacity: 0; transform: translate3d(0, 16px, 0) scale(.97); } }
+}

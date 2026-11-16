@@ -13,18 +13,22 @@
       ],
       "name": {
         "uz": "Turkiya",
+        "en": "Turkey",
         "ru": "Турция"
       },
       "to": {
         "uz": "Turkiyaga",
+        "en": "Turkey",
         "ru": "в Турцию"
       },
       "short": {
         "uz": "Tarixiy shaharlar va iliq dengiz",
+        "en": "Historic cities and a warm sea",
         "ru": "Исторические города и тёплое море"
       },
       "about": {
         "uz": "Turkiya — dengiz boʻyidagi dam olishni boy tarix bilan bir safarda birlashtirish mumkin boʻlgan yoʻnalish. Antaliya va Alanya kurortlari oilaviy dam olish uchun, Istanbul esa shahar sayohati uchun mashhur.",
+        "en": "Turkey makes it easy to combine a beach holiday with rich history. The resorts of Antalya and Alanya are popular with families, while Istanbul is ideal for a city break.",
         "ru": "Турция — направление, где пляжный отдых легко совместить с богатой историей. Курорты Анталии и Алании популярны для семейного отдыха, а Стамбул — для городских поездок."
       },
       "places": {
@@ -33,6 +37,13 @@
           "Antaliya",
           "Alanya",
           "Kappadokiya",
+          "Bodrum"
+        ],
+        "en": [
+          "Istanbul",
+          "Antalya",
+          "Alanya",
+          "Cappadocia",
           "Bodrum"
         ],
         "ru": [
@@ -45,10 +56,12 @@
       },
       "season": {
         "uz": "Dengiz mavsumi odatda maydan oktabrgacha davom etadi. Istanbul va Kappadokiyaga yil boʻyi borish mumkin.",
+        "en": "The beach season usually runs from May to October. Istanbul and Cappadocia can be visited all year round.",
         "ru": "Пляжный сезон обычно длится с мая по октябрь. Стамбул и Каппадокию можно посещать круглый год."
       },
       "season_short": {
         "uz": "May–oktabr",
+        "en": "May–October",
         "ru": "Май–октябрь"
       },
       "map": {
@@ -70,18 +83,22 @@
       ],
       "name": {
         "uz": "BAA",
+        "en": "UAE",
         "ru": "ОАЭ"
       },
       "to": {
         "uz": "BAAga",
+        "en": "the UAE",
         "ru": "в ОАЭ"
       },
       "short": {
         "uz": "Zamonaviy Dubay, choʻl va plyajlar",
+        "en": "Modern Dubai, desert and beaches",
         "ru": "Современный Дубай, пустыня и пляжи"
       },
       "about": {
         "uz": "BAA — zamonaviy shaharlar, savdo markazlari, plyajlar va choʻl safarilari. Dubay qisqa sayohat va xarid uchun, Abu-Dabi va Ras-al-Xayma esa tinchroq dam olish uchun tanlanadi.",
+        "en": "The UAE offers modern cities, shopping malls, beaches and desert safaris. Dubai is popular for short trips and shopping, while Abu Dhabi and Ras Al Khaimah suit a quieter holiday.",
         "ru": "ОАЭ — современные города, торговые центры, пляжи и сафари по пустыне. Дубай выбирают для коротких поездок и шопинга, Абу-Даби и Рас-эль-Хайму — для более спокойного отдыха."
       },
       "places": {
@@ -90,6 +107,12 @@
           "Abu-Dabi",
           "Sharja",
           "Ras-al-Xayma"
+        ],
+        "en": [
+          "Dubai",
+          "Abu Dhabi",
+          "Sharjah",
+          "Ras Al Khaimah"
         ],
         "ru": [
           "Дубай",
@@ -100,10 +123,12 @@
       },
       "season": {
         "uz": "Eng qulay davr odatda oktyabrdan aprelgacha; yozda havo juda issiq.",
+        "en": "The most comfortable period is usually October to April; summers are very hot.",
         "ru": "Самый комфортный период обычно с октября по апрель; летом очень жарко."
       },
       "season_short": {
         "uz": "Oktabr–aprel",
+        "en": "October–April",
         "ru": "Октябрь–апрель"
       },
       "map": {
@@ -124,18 +149,22 @@
       ],
       "name": {
         "uz": "Gruziya",
+        "en": "Georgia",
         "ru": "Грузия"
       },
       "to": {
         "uz": "Gruziyaga",
+        "en": "Georgia",
         "ru": "в Грузию"
       },
       "short": {
         "uz": "Tbilisi, Batumi va togʻ manzaralari",
+        "en": "Tbilisi, Batumi and mountain views",
         "ru": "Тбилиси, Батуми и горные пейзажи"
       },
       "about": {
         "uz": "Qadimiy Tbilisi koʻchalari, Qora dengiz boʻyidagi Batumi va Kavkaz togʻlari — bitta safarda shahar, dengiz va togʻ dam olishi. Gruziya oshxonasi va mehmondoʻstligi bilan mashhur.",
+        "en": "The old streets of Tbilisi, Batumi on the Black Sea and the Caucasus Mountains: city, sea and mountains in one trip. Georgia is famous for its food and hospitality.",
         "ru": "Старинные улицы Тбилиси, черноморский Батуми и Кавказские горы — город, море и горы в одной поездке. Грузия славится кухней и гостеприимством."
       },
       "places": {
@@ -144,6 +173,13 @@
           "Batumi",
           "Mtsxeta",
           "Kazbegi (Stepansminda)",
+          "Gudauri"
+        ],
+        "en": [
+          "Tbilisi",
+          "Batumi",
+          "Mtskheta",
+          "Kazbegi (Stepantsminda)",
           "Gudauri"
         ],
         "ru": [
@@ -156,10 +192,12 @@
       },
       "season": {
         "uz": "Shahar sayohatlari uchun bahor va kuz qulay. Batumida dengiz mavsumi — iyun–sentabr, togʻ-changʻi dam olishi — dekabr–mart.",
+        "en": "Spring and autumn are best for city trips. The beach season in Batumi is June–September, and the ski season is December–March.",
         "ru": "Для городских поездок удобны весна и осень. Пляжный сезон в Батуми — июнь–сентябрь, горнолыжный отдых — декабрь–март."
       },
       "season_short": {
         "uz": "Yil boʻyi",
+        "en": "All year round",
         "ru": "Круглый год"
       },
       "map": {
@@ -179,18 +217,22 @@
       ],
       "name": {
         "uz": "Saudiya Arabistoni",
+        "en": "Saudi Arabia",
         "ru": "Саудовская Аравия"
       },
       "to": {
         "uz": "Saudiya Arabistoniga",
+        "en": "Saudi Arabia",
         "ru": "в Саудовскую Аравию"
       },
       "short": {
         "uz": "Jidda va Qizil dengiz sohili",
+        "en": "Jeddah and the Red Sea coast",
         "ru": "Джидда и побережье Красного моря"
       },
       "about": {
         "uz": "Jidda — Qizil dengiz boʻyidagi yirik shahar: tarixiy Al-Balad mavzesi, uzun sohil boʻyi (korniş) va zamonaviy markazlar. Jidda va boshqa yoʻnalishlarga sayohatlarni tashkil qilamiz.",
+        "en": "Jeddah is a major city on the Red Sea, with the historic Al-Balad district, a long Corniche and modern neighbourhoods. We organise trips to Jeddah and other destinations.",
         "ru": "Джидда — крупный город на берегу Красного моря: исторический район Аль-Балад, длинная набережная Корниш и современные кварталы. Организуем поездки в Джидду и другие направления."
       },
       "places": {
@@ -200,6 +242,13 @@
           "Jidda kornishi",
           "Ar-Riyod",
           "Al-Ula"
+        ],
+        "en": [
+          "Jeddah",
+          "Al-Balad",
+          "Jeddah Corniche",
+          "Riyadh",
+          "AlUla"
         ],
         "ru": [
           "Джидда",
@@ -211,10 +260,12 @@
       },
       "season": {
         "uz": "Eng qulay vaqt — oktabr–aprel. Yozda havo juda issiq boʻladi.",
+        "en": "The best time is October to April. Summers are very hot.",
         "ru": "Лучшее время — октябрь–апрель. Летом очень жарко."
       },
       "season_short": {
         "uz": "Oktabr–aprel",
+        "en": "October–April",
         "ru": "Октябрь–апрель"
       },
       "map": {
@@ -235,18 +286,22 @@
       ],
       "name": {
         "uz": "Tailand",
+        "en": "Thailand",
         "ru": "Таиланд"
       },
       "to": {
         "uz": "Tailandga",
+        "en": "Thailand",
         "ru": "в Таиланд"
       },
       "short": {
         "uz": "Orollar, ibodatxonalar va plyajlar",
+        "en": "Islands, temples and beaches",
         "ru": "Острова, храмы и пляжи"
       },
       "about": {
         "uz": "Tailand — orollar, ibodatxonalar, plyajlar va jonli shaharlar. Pxuket va Krabi plyaj uchun, Bangkok esa shahar va xaridlar uchun tanlanadi.",
+        "en": "Thailand means islands, temples, beaches and lively cities. Phuket and Krabi are popular for beach holidays, Bangkok for the city and shopping.",
         "ru": "Таиланд — острова, храмы, пляжи и яркие города. Пхукет и Краби выбирают для пляжного отдыха, Бангкок — для города и шопинга."
       },
       "places": {
@@ -256,6 +311,13 @@
           "Bangkok",
           "Krabi",
           "Samui oroli"
+        ],
+        "en": [
+          "Phuket",
+          "Pattaya",
+          "Bangkok",
+          "Krabi",
+          "Koh Samui"
         ],
         "ru": [
           "Пхукет",
@@ -267,10 +329,12 @@
       },
       "season": {
         "uz": "Eng qulay davr odatda noyabrdan martgacha.",
+        "en": "The most comfortable period is usually November to March.",
         "ru": "Самый комфортный период обычно с ноября по март."
       },
       "season_short": {
         "uz": "Noyabr–mart",
+        "en": "November–March",
         "ru": "Ноябрь–март"
       },
       "map": {
@@ -290,18 +354,22 @@
       ],
       "name": {
         "uz": "Yevropa",
+        "en": "Europe",
         "ru": "Европа"
       },
       "to": {
         "uz": "Yevropaga",
+        "en": "Europe",
         "ru": "в Европу"
       },
       "short": {
         "uz": "Mashhur Yevropa shaharlari",
+        "en": "Popular European cities",
         "ru": "Популярные города Европы"
       },
       "about": {
         "uz": "Parij, Rim, Praga, Vena, Barselona kabi mashhur Yevropa shaharlari: tarixiy markazlar, muzeylar va meʼmoriy obidalar. Qaysi shaharlarni koʻrmoqchi ekaningizni yozing — mos variantlarni taklif qilamiz. Shengen vizasi boʻyicha maslahat beramiz.",
+        "en": "Popular European cities such as Paris, Rome, Prague, Vienna and Barcelona: historic centres, museums and architectural landmarks. Tell us which cities you want to see, and we will suggest suitable options. We also advise on Schengen visas.",
         "ru": "Популярные города Европы — Париж, Рим, Прага, Вена, Барселона: исторические центры, музеи и памятники архитектуры. Напишите, какие города хотите увидеть, — предложим подходящие варианты. Консультируем по шенгенской визе."
       },
       "places": {
@@ -311,6 +379,13 @@
           "Praga",
           "Vena",
           "Barselona"
+        ],
+        "en": [
+          "Paris",
+          "Rome",
+          "Prague",
+          "Vienna",
+          "Barcelona"
         ],
         "ru": [
           "Париж",
@@ -322,10 +397,12 @@
       },
       "season": {
         "uz": "Shahar sayohatlari uchun aprel–iyun va sentabr–oktabr qulay; dekabrda Rojdestvo yarmarkalari boʻladi.",
+        "en": "April–June and September–October are best for city trips; Christmas markets run in December.",
         "ru": "Для городских поездок удобны апрель–июнь и сентябрь–октябрь; в декабре проходят рождественские ярмарки."
       },
       "season_short": {
         "uz": "Aprel–oktabr",
+        "en": "April–October",
         "ru": "Апрель–октябрь"
       },
       "map": {
@@ -344,18 +421,22 @@
       ],
       "name": {
         "uz": "Maldiv orollari",
+        "en": "Maldives",
         "ru": "Мальдивы"
       },
       "to": {
         "uz": "Maldiv orollariga",
+        "en": "the Maldives",
         "ru": "на Мальдивы"
       },
       "short": {
         "uz": "Suv ustidagi villalar va firuza lagunalar",
+        "en": "Overwater villas and turquoise lagoons",
         "ru": "Виллы над водой и бирюзовые лагуны"
       },
       "about": {
         "uz": "Maldiv orollari — firuza lagunalar, oq qumli plyajlar va suv ustidagi villalar. Asosiy dam olish turi — kurort orolidagi tinch hordiq, snorkeling va dayving.",
+        "en": "The Maldives offer turquoise lagoons, white beaches and overwater villas. The main format is a relaxing stay at an island resort, with snorkelling and diving.",
         "ru": "Мальдивы — бирюзовые лагуны, белые пляжи и виллы над водой. Главный формат — спокойный отдых на острове-курорте, снорклинг и дайвинг."
       },
       "places": {
@@ -365,6 +446,13 @@
           "Janubiy Male atolli",
           "Ari atolli",
           "Baa atolli"
+        ],
+        "en": [
+          "Malé",
+          "North Malé Atoll",
+          "South Malé Atoll",
+          "Ari Atoll",
+          "Baa Atoll"
         ],
         "ru": [
           "Мале",
@@ -376,10 +464,12 @@
       },
       "season": {
         "uz": "Eng quyoshli va quruq davr odatda noyabrdan aprelgacha. Dam olish yil boʻyi mumkin.",
+        "en": "The sunniest and driest period is usually November to April. You can visit all year round.",
         "ru": "Самый солнечный и сухой период обычно с ноября по апрель. Отдыхать можно круглый год."
       },
       "season_short": {
         "uz": "Noyabr–aprel",
+        "en": "November–April",
         "ru": "Ноябрь–апрель"
       },
       "map": {
@@ -400,18 +490,22 @@
       ],
       "name": {
         "uz": "Misr",
+        "en": "Egypt",
         "ru": "Египет"
       },
       "to": {
         "uz": "Misrga",
+        "en": "Egypt",
         "ru": "в Египет"
       },
       "short": {
         "uz": "Piramidalar va Qizil dengiz riflari",
+        "en": "Pyramids and Red Sea reefs",
         "ru": "Пирамиды и рифы Красного моря"
       },
       "about": {
         "uz": "Misr — Qizil dengiz kurortlari va qadimiy tarix. Xurgada va Sharm-ash-Shayx plyaj va dayving uchun, Qohira va Luksor esa piramidalar hamda ibodatxonalar uchun tanlanadi.",
+        "en": "Egypt combines Red Sea resorts with ancient history. Hurghada and Sharm El Sheikh are popular for beaches and diving, Cairo and Luxor for pyramids and temples.",
         "ru": "Египет — курорты Красного моря и древняя история. Хургаду и Шарм-эш-Шейх выбирают для пляжа и дайвинга, а Каир и Луксор — ради пирамид и храмов."
       },
       "places": {
@@ -420,6 +514,12 @@
           "Sharm-ash-Shayx",
           "Qohira va Giza",
           "Luksor"
+        ],
+        "en": [
+          "Hurghada",
+          "Sharm El Sheikh",
+          "Cairo and Giza",
+          "Luxor"
         ],
         "ru": [
           "Хургада",
@@ -430,10 +530,12 @@
       },
       "season": {
         "uz": "Qizil dengiz kurortlarida dam olish yil boʻyi mumkin; yoz oylari juda issiq boʻladi.",
+        "en": "The Red Sea resorts are open all year round; summers are very hot.",
         "ru": "На курортах Красного моря отдыхают круглый год; летом очень жарко."
       },
       "season_short": {
         "uz": "Yil boʻyi",
+        "en": "All year round",
         "ru": "Круглый год"
       },
       "map": {
@@ -453,18 +555,22 @@
       ],
       "name": {
         "uz": "Vyetnam",
+        "en": "Vietnam",
         "ru": "Вьетнам"
       },
       "to": {
         "uz": "Vyetnamga",
+        "en": "Vietnam",
         "ru": "во Вьетнам"
       },
       "short": {
         "uz": "Ohaktosh qoyalar va mazali taomlar",
+        "en": "Limestone cliffs and great food",
         "ru": "Известняковые скалы и вкусная кухня"
       },
       "about": {
         "uz": "Vyetnam — ohaktosh qoyali koʻrfazlar, tropik plyajlar va mashhur oshxona. Plyaj dam olishini tabiat va shaharlar boʻylab sayohat bilan birlashtirish qulay.",
+        "en": "Vietnam offers bays with limestone cliffs, tropical beaches and famous cuisine. A beach holiday combines easily with trips into nature and cities.",
         "ru": "Вьетнам — бухты с известняковыми скалами, тропические пляжи и знаменитая кухня. Пляжный отдых удобно совместить с поездками по природе и городам."
       },
       "places": {
@@ -474,6 +580,13 @@
           "Danang",
           "Fukuok oroli",
           "Xanoy"
+        ],
+        "en": [
+          "Ha Long Bay",
+          "Nha Trang",
+          "Da Nang",
+          "Phu Quoc Island",
+          "Hanoi"
         ],
         "ru": [
           "Бухта Халонг",
@@ -485,10 +598,12 @@
       },
       "season": {
         "uz": "Mavsum mintaqaga qarab farq qiladi: janubda quruq davr odatda dekabrdan aprelgacha. Aniq sanalar boʻyicha maslahat beramiz.",
+        "en": "The season depends on the region: in the south the dry period is usually December to April. We can advise for your exact dates.",
         "ru": "Сезон зависит от региона: на юге сухой период обычно с декабря по апрель. Подскажем по конкретным датам."
       },
       "season_short": {
         "uz": "Dekabr–aprel",
+        "en": "December–April",
         "ru": "Декабрь–апрель"
       },
       "map": {
@@ -509,24 +624,34 @@
       ],
       "name": {
         "uz": "Malayziya",
+        "en": "Malaysia",
         "ru": "Малайзия"
       },
       "to": {
         "uz": "Malayziyaga",
+        "en": "Malaysia",
         "ru": "в Малайзию"
       },
       "short": {
         "uz": "Kuala-Lumpur va tropik orollar",
+        "en": "Kuala Lumpur and tropical islands",
         "ru": "Куала-Лумпур и тропические острова"
       },
       "about": {
         "uz": "Malayziya — zamonaviy Kuala-Lumpur, tropik orollar va yomgʻir oʻrmonlari. Shahar sayohatini plyaj dam olishi bilan bitta safarda birlashtirish mumkin.",
+        "en": "Malaysia offers modern Kuala Lumpur, tropical islands and rainforests. A city trip combines easily with a beach holiday.",
         "ru": "Малайзия — современный Куала-Лумпур, тропические острова и влажные леса. Городскую поездку легко совместить с пляжным отдыхом."
       },
       "places": {
         "uz": [
           "Kuala-Lumpur",
           "Langkavi",
+          "Penang",
+          "Borneo (Sabah)"
+        ],
+        "en": [
+          "Kuala Lumpur",
+          "Langkawi",
           "Penang",
           "Borneo (Sabah)"
         ],
@@ -539,10 +664,12 @@
       },
       "season": {
         "uz": "Havo yil boʻyi iliq; yomgʻirli davr qirgʻoqqa qarab farq qiladi.",
+        "en": "Warm all year round; the rainy season depends on the coast.",
         "ru": "Тепло круглый год; сезон дождей зависит от побережья."
       },
       "season_short": {
         "uz": "Yil boʻyi",
+        "en": "All year round",
         "ru": "Круглый год"
       },
       "map": {

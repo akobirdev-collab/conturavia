@@ -72,22 +72,27 @@
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine) return;
 
+  /* Sichqoncha parallaksi: qiymat har kadrda maqsadga yumshoq yaqinlashadi (CSS transition ishlatilmaydi —
+     u scroll bilan bogʻliq harakatni ham kechiktirib, "sudralish" hissini beradi). */
   $$('[data-pointer]').forEach(function (el) {
-    var raf = 0, mx = 0, my = 0;
+    var raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+    function step() {
+      cx += (tx - cx) * 0.14;
+      cy += (ty - cy) * 0.14;
+      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002) { cx = tx; cy = ty; raf = 0; }
+      else raf = window.requestAnimationFrame(step);
+      el.style.setProperty('--mx', cx.toFixed(3));
+      el.style.setProperty('--my', cy.toFixed(3));
+    }
+    function kick() { if (!raf) raf = window.requestAnimationFrame(step); }
     el.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       var r = el.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      my = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (!raf) raf = window.requestAnimationFrame(function () {
-        raf = 0;
-        el.style.setProperty('--mx', mx.toFixed(3));
-        el.style.setProperty('--my', my.toFixed(3));
-      });
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      kick();
     });
-    el.addEventListener('pointerleave', function () {
-      el.style.setProperty('--mx', '0');
-      el.style.setProperty('--my', '0');
-    });
+    el.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
   });
 
   $$('[data-tilt]').forEach(function (el) {

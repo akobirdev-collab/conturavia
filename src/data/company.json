@@ -3,18 +3,22 @@
   "name": "ConTuravia",
   "slogan": {
     "uz": "Sayohatingiz — bizning masʼuliyatimiz!",
+    "en": "Your journey is our responsibility!",
     "ru": "Ваше путешествие — наша ответственность!"
   },
   "about": {
     "uz": "ConTuravia — mijozlar uchun qulay, ishonchli va unutilmas sayohatlarni tashkil etishga yoʻnaltirilgan turistik kompaniya. Biz individual va guruhli sayohatlar, aviachiptalar, mehmonxonalar va turistik xizmatlarni taklif etamiz.",
+    "en": "ConTuravia is a travel company focused on organising comfortable, reliable and unforgettable trips for its clients. We offer individual and group travel, flights, hotels and travel services.",
     "ru": "ConTuravia — туристическая компания, которая организует для клиентов удобные, надёжные и незабываемые путешествия. Мы предлагаем индивидуальные и групповые поездки, авиабилеты, отели и туристические услуги."
   },
   "history": {
     "uz": "",
+    "en": "",
     "ru": ""
   },
   "mission": {
     "uz": "",
+    "en": "",
     "ru": ""
   },
   "founded_year": null,
@@ -23,6 +27,7 @@
     "number": "",
     "issued_by": {
       "uz": "",
+      "en": "",
       "ru": ""
     },
     "date": ""
@@ -39,40 +44,48 @@
     {
       "title": {
         "uz": "Yozasiz yoki qoʻngʻiroq qilasiz",
+        "en": "You message or call us",
         "ru": "Вы пишете или звоните"
       },
       "text": {
         "uz": "Qayerga, qachon va necha kishi borishini ayting.",
+        "en": "Tell us where, when and how many people are travelling.",
         "ru": "Расскажите, куда, когда и сколько человек едет."
       }
     },
     {
       "title": {
         "uz": "Variantlarni olasiz",
+        "en": "You get options",
         "ru": "Получаете варианты"
       },
       "text": {
         "uz": "Menejer mos reys va turlarni narxi bilan yuboradi.",
+        "en": "A manager sends suitable flights and tours with prices.",
         "ru": "Менеджер присылает подходящие рейсы и туры с ценами."
       }
     },
     {
       "title": {
         "uz": "Tanlaysiz va tasdiqlaysiz",
+        "en": "You choose and confirm",
         "ru": "Выбираете и подтверждаете"
       },
       "text": {
         "uz": "Eng maʼqul variantni tanlaysiz, biz rasmiylashtiramiz.",
+        "en": "You pick the best option, and we arrange it.",
         "ru": "Вы выбираете лучший вариант, мы оформляем."
       }
     },
     {
       "title": {
         "uz": "Sayohatga chiqasiz",
+        "en": "You set off",
         "ru": "Отправляетесь в путь"
       },
       "text": {
         "uz": "Chipta va hujjatlar qoʻlingizda.",
+        "en": "Tickets and documents are in your hands.",
         "ru": "Билеты и документы у вас на руках."
       }
     }
@@ -82,6 +95,7 @@
       "icon": "plane",
       "text": {
         "uz": "Aviabilet",
+        "en": "Flight",
         "ru": "Авиабилет"
       }
     },
@@ -89,6 +103,7 @@
       "icon": "bed",
       "text": {
         "uz": "Mehmonxona va yashash sharoitlari",
+        "en": "Hotel and accommodation",
         "ru": "Отель и условия проживания"
       }
     },
@@ -96,6 +111,7 @@
       "icon": "utensils",
       "text": {
         "uz": "Ovqatlanish turi",
+        "en": "Meal plan",
         "ru": "Тип питания"
       }
     },
@@ -103,6 +119,7 @@
       "icon": "bus",
       "text": {
         "uz": "Aeroport transferi",
+        "en": "Airport transfer",
         "ru": "Трансфер из аэропорта"
       }
     },
@@ -110,6 +127,7 @@
       "icon": "camera",
       "text": {
         "uz": "Qoʻshimcha ekskursiyalar",
+        "en": "Optional excursions",
         "ru": "Дополнительные экскурсии"
       }
     },
@@ -117,12 +135,14 @@
       "icon": "ticket",
       "text": {
         "uz": "Toʻlov va bron qilish shartlari",
+        "en": "Payment and booking terms",
         "ru": "Условия оплаты и бронирования"
       }
     }
   ],
   "price_factors": {
     "uz": "Narxlar sana, aviakompaniya, mehmonxona va yoʻlovchilar soniga qarab belgilanadi.",
+    "en": "Prices depend on the date, airline, hotel and number of passengers.",
     "ru": "Цены зависят от даты, авиакомпании, отеля и количества пассажиров."
   }
 }

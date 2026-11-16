@@ -56,7 +56,7 @@
 @media (max-width: 1240px) { .nav__link { padding: 8px 8px; font-size: 14px; } .nav__link[aria-current="page"]::after { left: 8px; right: 8px; } }
 @media (max-width: 1100px) {
   .logo { height: 26px; }
-  .header__cta, .header__actions > .lang { display: none; }
+  .header__cta { display: none; }
   .burger { display: block; }
   .header__actions { margin-left: auto; }
   .nav {
@@ -89,3 +89,67 @@
   .menu-open .header .burger { background: var(--navy); }
 }
 @media (min-width: 1101px) { .nav__extra { display: none; } }
+
+/* ---------- Til tanlash (ochiluvchi) ---------- */
+.langdd { position: relative; }
+.langdd__btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px 0 12px; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: 14px; font-weight: 800; color: var(--ink); cursor: pointer; list-style: none; user-select: none; transition: border-color .2s, background-color .2s, color .2s; }
+.langdd__btn::-webkit-details-marker { display: none; }
+.langdd__btn::marker { content: ""; }
+.langdd__btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.langdd__btn:hover { border-color: var(--navy); color: var(--navy); }
+.langdd__chev { transition: transform .25s var(--ease); }
+.langdd[open] .langdd__chev { transform: rotate(180deg); }
+.langdd__list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 90; display: grid; gap: 2px; min-width: 196px; padding: 6px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(0, 27, 61, .45); }
+.langdd[open] .langdd__list { animation: dd-in .22s var(--ease); }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+.langdd__list a { display: grid; grid-template-columns: 30px 1fr 18px; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--ink); transition: background-color .15s; }
+.langdd__list a:hover { background: var(--bg-soft); }
+.langdd__list a[aria-current] { background: var(--bg-soft); color: var(--navy); }
+.langdd__list b { font-size: 13px; letter-spacing: .04em; color: var(--navy); }
+.langdd__list svg { width: 16px; height: 16px; color: var(--orange-700); }
+
+/* ---------- Instagram / Telegram belgilari (oq doira) ---------- */
+.hsocial { display: flex; align-items: center; gap: 8px; }
+.hsocial__btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-soft); color: var(--navy); transition: background-color .2s, color .2s, transform .3s var(--ease); }
+.hsocial__btn svg { width: 20px; height: 20px; }
+.hsocial__btn--tg svg { margin-left: -2px; }
+.hsocial__btn:hover { background: var(--orange); color: var(--ink); transform: translateY(-2px); }
+.hsocial--menu { display: none; }
+
+/* Rasm ustidagi shaffof header: oq doiralar, oq yozuvlar */
+.header--overlay:not(.is-solid) .langdd__btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .45); color: #fff; }
+.header--overlay:not(.is-solid) .langdd__btn:hover { background: rgba(255, 255, 255, .2); }
+.header--overlay:not(.is-solid) .hsocial__btn { background: #fff; color: var(--navy); }
+.header--overlay:not(.is-solid) .hsocial__btn:hover { background: var(--orange); color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .header__actions { gap: 8px; }
+  .menu-open .header .langdd__btn { background: #fff; border-color: var(--line); color: var(--ink); }
+  .menu-open .header .hsocial__btn { background: var(--bg-soft); color: var(--navy); }
+  .hsocial--menu { display: flex; gap: 12px; margin-bottom: var(--s-2); }
+  .hsocial--menu .hsocial__btn { width: 48px; height: 48px; }
+}
+@media (max-width: 460px) {
+  .logo { height: 22px; }
+  .header__actions, .header__actions > .hsocial { gap: 6px; }
+  .hsocial__btn { width: 36px; height: 36px; }
+  .hsocial__btn svg { width: 18px; height: 18px; }
+  .langdd__btn { height: 36px; padding: 0 8px 0 10px; }
+  .langdd__btn > svg:first-child { display: none; }
+  .burger { width: 40px; height: 40px; }
+  .burger span { left: 11px; right: 11px; }
+  .burger span:nth-child(1) { top: 13px; } .burger span:nth-child(2) { top: 19px; } .burger span:nth-child(3) { top: 25px; }
+}
+@media (max-width: 359px) {
+  /* Juda tor ekran (320px): hammasi sigʻishi uchun kichraytiriladi */
+  .logo { height: 19px; }
+  .header__inner { gap: 8px; }
+  .header__actions, .header__actions > .hsocial { gap: 5px; }
+  .hsocial__btn { width: 33px; height: 33px; }
+  .hsocial__btn svg { width: 17px; height: 17px; }
+  .langdd__btn { height: 33px; padding: 0 9px; font-size: 13px; }
+  .langdd__chev { display: none; }
+  .burger { width: 36px; height: 36px; border-radius: 10px; }
+  .burger span { left: 10px; right: 10px; }
+  .burger span:nth-child(1) { top: 11px; } .burger span:nth-child(2) { top: 17px; } .burger span:nth-child(3) { top: 23px; }
+}
