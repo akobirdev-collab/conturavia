@@ -41,11 +41,20 @@ PLANE_SVG = ('<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
              '</svg>')
 
 
+def home_hero_src():
+    """Hero rasmi; onlayn rejimda tashqi rasm bloklansa — loyihadagi mahalliy rasm."""
+    imgs = G().site.get("images") or {}
+    for key in ("hero", "story_b", "story_a"):
+        if core.available(imgs.get(key)):
+            return imgs[key]
+    return imgs.get("hero", "")
+
+
 def hero_block(ctx):
     g = G()
     site = g.site
     lang = ctx.lang
-    hero_src = (site.get("images") or {}).get("hero", "")
+    hero_src = home_hero_src()
     hub = site.get("hub") or {}
     slogan = ctx.L(g.company.get("slogan")) or ctx.L(site.get("tagline"))
     l1, n = split_chars(ctx.t("hero_title_1"))
@@ -144,7 +153,7 @@ def home(lang):
     ctx = Ctx(lang, page_path(lang, "home"), "home")
     g = G()
     site = g.site
-    hero_src = (site.get("images") or {}).get("hero", "")
+    hero_src = home_hero_src()
     default, srcset = image_set(ctx, hero_src)
     preload = (f'<link rel="preload" as="image" href="{e(default)}" imagesrcset="{e(srcset)}" imagesizes="100vw" fetchpriority="high">'
                if srcset else "")
@@ -279,10 +288,16 @@ def tour_page(lang, tr):
         hidden_more = ""
         if i == 4 and len(pics) > 5:
             hidden_more = f'<span class="mosaic__more">+{len(pics) - 5}</span>'
-        tiles.append(f'<a class="mosaic__tile{" mosaic__tile--main" if big else ""}" href="{e(core.full_image(ctx, p))}" data-lightbox="tour" '
-                     f'data-caption="{e(alt_base)}">{img(ctx, p, "", "(max-width: 900px) 100vw, " + ("760px" if big else "380px"), alt=alt_base if big else "", eager=big, w=w, h=h)}'
-                     f'<span class="sr-only">{e(ctx.t("lb_open", name=alt_base))}</span>{hidden_more}</a>')
-    extra_links = "".join(f'<a href="{e(core.full_image(ctx, p))}" data-lightbox="tour" data-caption="{e(alt_base)}" hidden></a>' for p in pics[5:])
+        tile_cls = "mosaic__tile" + (" mosaic__tile--main" if big else "")
+        picture = img(ctx, p, "", "(max-width: 900px) 100vw, " + ("760px" if big else "380px"), alt=alt_base if big else "", eager=big, w=w, h=h)
+        full = core.full_image(ctx, p)
+        if full:
+            tiles.append(f'<a class="{tile_cls}" href="{e(full)}" data-lightbox="tour" data-caption="{e(alt_base)}">{picture}'
+                         f'<span class="sr-only">{e(ctx.t("lb_open", name=alt_base))}</span>{hidden_more}</a>')
+        else:   # rasm mavjud emas (onlayn rejimda tashqi rasm) — bezakli oʻrinbosar, lightbox'siz
+            tiles.append(f'<span class="{tile_cls}">{picture}{hidden_more}</span>')
+    extra_links = "".join(f'<a href="{e(core.full_image(ctx, p))}" data-lightbox="tour" data-caption="{e(alt_base)}" hidden></a>'
+                          for p in pics[5:] if core.available(p))
     n_cls = f"mosaic--{min(len(pics), 5)}"
     mosaic = f'<div class="mosaic {n_cls}" {lightbox_strings(ctx)}>{"".join(tiles)}{extra_links}</div>'
 
@@ -443,8 +458,8 @@ def destination_page(lang, d, idx):
         sections.append(f'<section class="reveal" aria-labelledby="dtours-title"><h2 id="dtours-title">{e(ctx.t("dest_tours"))}</h2>'
                         f'<p class="note">{icon("ticket", 1.8)}<span>{e(ctx.t("dest_tours_empty"))}</span></p></section>')
     photos = [it for it in g.gallery if it.get("destination") == d["slug"]] + [{"image": p, "destination": d["slug"]} for p in d.get("gallery", [])]
-    if len(photos) >= 2:
-        items = gallery_items(ctx, photos, "dest", pattern=False)
+    items = gallery_items(ctx, photos, "dest", pattern=False)
+    if len(items) >= 2:
         sections.append(f'<section aria-labelledby="dphotos-title"><h2 id="dphotos-title">{e(ctx.t("dest_photos"))}</h2>'
                         f'<ul class="gal gal--compact" {lightbox_strings(ctx)}>{"".join(items)}</ul></section>')
     help_items = "".join(f'<li>{icon(s["icon"], 1.8)}<span><b>{e(ctx.L(s["title"]))}</b><span>{e(ctx.L(s["text"]))}</span></span></li>'
@@ -620,7 +635,7 @@ def gallery_page(lang):
     ctx = Ctx(lang, page_path(lang, "gallery"), "gallery")
     title = ctx.t("gallery_title")
     cats = []
-    for it in g.gallery:
+    for it in [x for x in g.gallery if core.available(x["image"])]:
         c = it.get("category")
         if c and c not in cats:
             cats.append(c)

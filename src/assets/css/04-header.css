@@ -1,5 +1,5 @@
 /* Header va navigatsiya */
-.header { position: sticky; top: 0; z-index: 60; isolation: isolate; transition: box-shadow .3s, color .3s; }
+.header { position: sticky; top: 0; top: env(safe-area-inset-top, 0px); z-index: 60; isolation: isolate; transition: box-shadow .3s, color .3s; }
 .header::before {
   content: "";
   position: absolute;

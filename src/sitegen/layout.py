@@ -88,7 +88,7 @@ def head(ctx, title, desc, alternates, ld=None, og_img="", preload="", noindex=F
         f'<link rel="icon" type="image/svg+xml" href="{r("assets/img/favicon.svg")}">',
         f'<link rel="icon" type="image/png" sizes="64x64" href="{r("assets/img/favicon.png")}">',
         f'<link rel="apple-touch-icon" href="{r("assets/img/apple-touch-icon.png")}">',
-        f'<link rel="manifest" href="{r("site.webmanifest")}">',
+        "" if G.artifact else f'<link rel="manifest" href="{r("site.webmanifest")}">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
         "%%PRECONNECT_IMAGES%%",

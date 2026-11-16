@@ -191,6 +191,7 @@ def contact_band(ctx, place="band"):
 def gallery_items(ctx, items, group="gallery", pattern=True):
     G = core.G
     out = []
+    items = [it for it in items if core.available(it["image"])]
     for i, it in enumerate(items):
         d = G.dest_by_slug.get(it.get("destination") or "")
         caption = ctx.L(it.get("caption")) or (ctx.L(d["name"]) if d else "")

@@ -84,6 +84,21 @@ def write(out: Path, rel_path: str, content: str):
     p.write_text(content, encoding="utf-8")
 
 
+def to_fragment(html_text, site):
+    """Toʻliq HTML hujjatni artifact sahifasi uchun fragmentga aylantiradi
+    (hosting oʻzi <!doctype>, <html>, <head>, <body> qoʻshadi)."""
+    head = html_text[html_text.index("<head>") + 6:html_text.index("</head>")]
+    body_open = re.search(r"<body([^>]*)>", html_text)
+    body = html_text[body_open.end():html_text.rindex("</body>")]
+    cls = re.search(r'class="([^"]*)"', body_open.group(1))
+    lang = re.search(r'<html lang="([^"]+)"', html_text).group(1)
+    head = re.sub(r"<title>.*?</title>\s*", "", head, flags=re.S)
+    head = re.sub(r'<meta charset="[^"]*">\s*|<meta name="viewport"[^>]*>\s*|<link rel="manifest"[^>]*>\s*', "", head)
+    title = f"{site.site.get('name', 'ConTur')} turagentlik sayti"
+    return (f"<title>{title}</title>\n{head.strip()}\n"
+            f'<div class="{cls.group(1) if cls else ""}" lang="{lang}">\n{body.strip()}\n</div>\n')
+
+
 def finalize(ctx, html_text):
     pre = '<link rel="preconnect" href="https://images.unsplash.com">' if ctx.uses_unsplash else ""
     return html_text.replace("%%PRECONNECT_IMAGES%%", pre)
@@ -92,7 +107,7 @@ def finalize(ctx, html_text):
 # ---------------------------------------------------------------- build
 def build(args):
     try:
-        site = Site(SRC, demo=args.demo, url_override=args.url, presentation=args.presentation)
+        site = Site(SRC, demo=args.demo, url_override=args.url, presentation=args.presentation, artifact=args.online)
     except BuildError as exc:
         print(f"XATO: {exc}", file=sys.stderr)
         return 1
@@ -110,7 +125,7 @@ def build(args):
             print("  ! " + w)
         return 1 if (args.strict and site.warnings) else 0
 
-    default_out = "taqdimot" if args.presentation else ("preview" if args.demo else "dist")
+    default_out = "online" if args.online else ("taqdimot" if args.presentation else ("preview" if args.demo else "dist"))
     out = Path(args.out).resolve() if args.out else ROOT / default_out
     if out == ROOT or ROOT not in out.parents:
         print(f"XATO: chiqish papkasi loyiha ichida boʻlishi kerak: {out}", file=sys.stderr)
@@ -137,8 +152,9 @@ def build(args):
                 if lang in tr["_langs"]:
                     ctx, html = pages.tour_page(lang, tr)
                     rendered.append((tour_path(lang, tr["slug"]) + "index.html", ctx, html))
-        ctx, html = pages.not_found()
-        rendered.append(("404.html", ctx, html))
+        if not site.artifact:
+            ctx, html = pages.not_found()
+            rendered.append(("404.html", ctx, html))
     except BuildError as exc:
         print(f"XATO: {exc}", file=sys.stderr)
         return 1
@@ -162,7 +178,19 @@ def build(args):
     write(out, "assets/js/boot.js", (SRC / "assets" / "js" / "boot" / "boot.js").read_text(encoding="utf-8"))
     write(out, "assets/img/map-dots.svg", mapgen.dots_svg())
     for rel_path, ctx, html in rendered:
-        write(out, rel_path, finalize(ctx, html))
+        html = finalize(ctx, html)
+        if site.artifact and rel_path == "index.html":
+            html = to_fragment(html, site)
+        write(out, rel_path, html)
+    if site.artifact:
+        # Claude artifact hostingi uchun: bosh sahifa — fragment, qolgan fayllar roʻyxati _files.json da
+        files = sorted(str(p.relative_to(out)).replace("\\", "/") for p in out.rglob("*")
+                       if p.is_file() and p.name not in ("index.html", "_files.json") or (p.is_file() and p.parent != out and p.name == "index.html"))
+        write(out, "_files.json", __import__("json").dumps(files, ensure_ascii=False, indent=1))
+        print(f"Tayyor [ONLAYN koʻrinish]: {len(rendered)} ta sahifa, {len(files)} ta qoʻshimcha fayl -> {out.relative_to(ROOT)}/")
+        for w in site.warnings:
+            print("  ! " + w)
+        return 0
     write(out, "robots.txt", seo.robots())
     write(out, "site.webmanifest", seo.manifest())
     if site.url and not site.demo:
@@ -187,6 +215,8 @@ def main():
     ap.add_argument("--demo", action="store_true", help="namunaviy tur paketlari bilan preview/ papkasiga yigʻish")
     ap.add_argument("--presentation", action="store_true",
                     help="taqdimot versiyasi: namunaviy turlar bilan, ichki belgilarsiz -> taqdimot/ papkasi")
+    ap.add_argument("--online", action="store_true",
+                    help="onlayn koʻrinish (Claude artifact): aniq index.html havolalari, faqat mahalliy rasmlar -> online/")
     ap.add_argument("--check", action="store_true", help="faqat maʼlumotlarni tekshirish")
     ap.add_argument("--strict", action="store_true", help="ogohlantirishlarni ham xato deb hisoblash")
     ap.add_argument("--url", default=None, help="site.url ni vaqtincha almashtirish (masalan https://contur.uz)")

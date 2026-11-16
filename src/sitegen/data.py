@@ -40,10 +40,12 @@ def read_json(path: Path):
 
 
 class Site:
-    def __init__(self, src: Path, demo=False, url_override=None, presentation=False):
+    def __init__(self, src: Path, demo=False, url_override=None, presentation=False, artifact=False):
         self.src = src
-        self.demo = demo or presentation
-        self.presentation = presentation
+        self.demo = demo or presentation or artifact
+        self.presentation = presentation or artifact
+        self.artifact = artifact      # onlayn koʻrinish (tashqi rasmlar bloklanadigan hosting)
+        presentation = self.presentation
         demo = self.demo
         self.errors = []
         self.warnings = []

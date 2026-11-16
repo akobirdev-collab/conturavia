@@ -30,6 +30,7 @@ cd dist && python3 -m http.server 8000   # brauzerda: http://localhost:8000
 | `python3 src/build.py --check` | Faqat maʼlumotlarni tekshiradi, fayl yozmaydi |
 | `python3 src/build.py --demo` | Namunaviy tur paketlari bilan `preview/` ga yigʻadi. Yetishmayotgan maʼlumotlar sariq belgi bilan koʻrinadi. **Hostingga yuklamang** |
 | `python3 src/build.py --presentation` | Taqdimot uchun toza demo: namunaviy turlar bilan, ichki belgilarsiz → `taqdimot/`. `index.html` ni ikki marta bosib ochiladi. **Hostingga yuklamang** |
+| `python3 src/build.py --online` | Onlayn demo (Claude artifact hostingi) uchun: havolalar aniq `index.html` ga, faqat loyiha ichidagi rasmlar (tashqi CDN u yerda bloklanadi) → `online/` |
 | `python3 src/build.py --url https://contur.uz` | Domenni vaqtincha berib, canonical/hreflang/sitemap ni tekshirish |
 | `python3 src/build.py --strict` | Ogohlantirishlarni ham xato deb hisoblaydi |
 | `python3 src/tools/check_site.py` | `dist/` dagi barcha ichki havolalar, rasmlar, SEO teglarini tekshiradi |

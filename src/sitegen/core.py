@@ -167,6 +167,8 @@ class Ctx:
         self.uses_unsplash = False
 
     def href(self, target):
+        if G.artifact and (target == "" or target.endswith("/")):
+            target += "index.html"       # papka havolalari aniq faylga (har qanday statik hostingda ishlaydi)
         if self.abs_root:
             return "/" + target
         return ("../" * self.depth + target) or "./"
@@ -223,6 +225,25 @@ def _local_variants(src):
     return sorted(found)
 
 
+PH_COLORS = ["#2F6CAD", "#17899A", "#9C6B34", "#3E6597", "#357552", "#7A4E8C", "#1A7C7C", "#B05A3C"]
+
+
+def available(src):
+    """Rasmni koʻrsatish mumkinmi? Onlayn (artifact) rejimida tashqi CDN rasmlari bloklanadi —
+    faqat loyiha ichidagi fayllar (yoki fetch_images.py bilan yuklab olinganlar) ishlaydi."""
+    if not src:
+        return False
+    if not G.artifact or not src.startswith("unsplash:"):
+        return True
+    pid = src.split(":", 1)[1]
+    return any((G.src / "assets" / "img" / "photos" / f"{pid}-{w}.webp").exists() for w in PHOTO_WIDTHS)
+
+
+def placeholder(src, cls=""):
+    color = PH_COLORS[sum(ord(ch) for ch in src) % len(PH_COLORS)]
+    return f'<span class="{(cls + " ph").strip()}" style="--ph:{color}" aria-hidden="true"></span>'
+
+
 def image_set(ctx, src, ratio=None):
     """(default_url, srcset) qaytaradi. ratio = height/width (kesish uchun, faqat CDN)."""
     if not src:
@@ -247,7 +268,9 @@ def image_set(ctx, src, ratio=None):
 
 
 def full_image(ctx, src):
-    """Lightbox uchun katta (kesilmagan) rasm."""
+    """Lightbox uchun katta (kesilmagan) rasm ('' — rasm mavjud emas)."""
+    if not available(src):
+        return ""
     if src.startswith("unsplash:"):
         pid = src.split(":", 1)[1]
         cache = G.src / "assets" / "img" / "photos" / f"{pid}-1600.webp"
@@ -273,6 +296,8 @@ def og_image(src):
 def img(ctx, src, cls="", sizes="100vw", alt="", eager=False, w=1200, h=800, crop=True, pos=""):
     if not src:
         return ""
+    if not available(src):
+        return placeholder(src, cls)
     default, srcset = image_set(ctx, src, (h / w) if crop else None)
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     ss = f' srcset="{e(srcset)}" sizes="{e(sizes)}"' if srcset else ""
