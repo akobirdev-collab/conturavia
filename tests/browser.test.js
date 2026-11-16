@@ -31,14 +31,16 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   ok(nights[0] === 10, 'davomiylik kamayish tartibida: ' + nights.join(','));
   await page.goto(base + 'turlar/?country=baa&sort=price-desc');
   ok((await page.locator('.tcard:visible').count()) === 1 && (await page.locator('.chip[data-country="baa"]').getAttribute('aria-pressed')) === 'true', 'URL parametrlaridan holat tiklanadi');
-  await page.click('.tcard:visible .tcard__link');
+  await Promise.all([page.waitForURL(/dubay-5-kecha-namuna/), page.click('.tcard:visible .tcard__link')]);
+  await page.waitForLoadState('load');
   ok(page.url().includes('turlar/dubay-5-kecha-namuna/'), 'karta bosilganda tur sahifasi ochiladi');
 
   console.log('Tur sahifasi: til almashtirish va lightbox');
   const ruHref = await page.getAttribute('.header__actions .lang__item[hreflang="ru"]', 'href');
   ok(ruHref === '../../ru/turlar/dubay-5-kecha-namuna/', 'RU havola tur sahifasining RU versiyasiga: ' + ruHref);
   await page.click('.mosaic__tile--main');
-  ok(await page.locator('.lb.is-open').count() === 1, 'lightbox ochildi');
+  const lbOpen = await page.waitForSelector('.lb.is-open', { timeout: 3000 }).then(() => true, () => false);
+  ok(lbOpen, 'lightbox ochildi');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   ok(await page.locator('.lb').count() === 0, 'Escape bilan yopildi');

@@ -347,7 +347,6 @@ var CT = (function () {
     btnPrev.addEventListener('click', function () { go(-1); });
     btnNext.addEventListener('click', function () { go(1); });
     box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb__stage')) close(); });
-    box.addEventListener('keydown', onKey);
     img.addEventListener('load', function () { img.classList.add('is-ready'); });
 
     /* Swipe (sensorli ekran) */
@@ -400,11 +399,17 @@ var CT = (function () {
     document.body.appendChild(box);
     document.body.classList.add('lb-open', 'menu-open');
     show(Math.max(0, group.indexOf(link)));
-    requestAnimationFrame(function () { box.classList.add('is-open'); btnClose.focus(); });
+    document.addEventListener('keydown', onKey);
+    /* rAF + zaxira taymer: fon oynasida rAF kechiksa ham lightbox albatta ochiladi */
+    var shown = false;
+    var reveal = function () { if (shown) return; shown = true; box.classList.add('is-open'); btnClose.focus(); };
+    requestAnimationFrame(reveal);
+    setTimeout(reveal, 80);
   }
   function close() {
     if (!box || !box.parentNode) return;
     box.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
     document.body.classList.remove('lb-open', 'menu-open');
     var b = box;
     setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, CT.reduced() ? 0 : 220);
