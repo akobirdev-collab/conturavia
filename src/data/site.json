@@ -65,14 +65,14 @@
   },
 
   "hero_slides": [
-    { "image": "unsplash:1537162998323-3d3675e0e87c" },
     { "image": "assets/img/own/istanbul-galata.jpg", "position": "50% 38%", "caption": { "uz": "Istanbul, Turkiya", "en": "Istanbul, Turkey", "ru": "Стамбул, Турция" } },
-    { "image": "unsplash:1512453979798-5ea266f8880c", "caption": { "uz": "Dubay, BAA", "en": "Dubai, UAE", "ru": "Дубай, ОАЭ" } },
-    { "image": "unsplash:1636137705197-461854694b28", "caption": { "uz": "Tbilisi, Gruziya", "en": "Tbilisi, Georgia", "ru": "Тбилиси, Грузия" } },
-    { "image": "assets/img/own/hotel-pool.jpg", "caption": { "uz": "Dam olish maskanlari", "en": "Resort holidays", "ru": "Курортный отдых" } },
-    { "image": "unsplash:1649225550894-338a246cc2be", "caption": { "uz": "Jidda, Saudiya Arabistoni", "en": "Jeddah, Saudi Arabia", "ru": "Джидда, Саудовская Аравия" } },
-    { "image": "unsplash:1761953442061-c9cf55edfb48", "caption": { "uz": "Praga, Yevropa", "en": "Prague, Europe", "ru": "Прага, Европа" } },
-    { "image": "unsplash:1552465011-b4e21bf6e79a", "caption": { "uz": "Tailand", "en": "Thailand", "ru": "Таиланд" } }
+    { "image": "assets/img/own/dubai-skyline.jpg", "position": "53% 40%", "caption": { "uz": "Dubay, BAA", "en": "Dubai, UAE", "ru": "Дубай, ОАЭ" } },
+    { "image": "assets/img/own/antaliya-plyaj.jpg", "position": "40% 60%", "caption": { "uz": "Antaliya sohili, Turkiya", "en": "Antalya coast, Turkey", "ru": "Побережье Антальи, Турция" } },
+    { "image": "assets/img/own/gruziya-gergeti.jpg", "position": "52% 55%", "caption": { "uz": "Kazbegi, Gruziya", "en": "Kazbegi, Georgia", "ru": "Казбеги, Грузия" } },
+    { "image": "assets/img/own/tailand-phi-phi.jpg", "position": "50% 50%", "caption": { "uz": "Pxi-Pxi orollari, Tailand", "en": "Phi Phi Islands, Thailand", "ru": "Острова Пхи-Пхи, Таиланд" } },
+    { "image": "assets/img/own/saudiya-riyod.jpg", "position": "58% 38%", "caption": { "uz": "Ar-Riyod, Saudiya Arabistoni", "en": "Riyadh, Saudi Arabia", "ru": "Эр-Рияд, Саудовская Аравия" } },
+    { "image": "assets/img/own/tailand-maya-bay.jpg", "position": "50% 55%", "caption": { "uz": "Mayya koʻrfazi, Tailand", "en": "Maya Bay, Thailand", "ru": "Бухта Майя, Таиланд" } },
+    { "image": "assets/img/own/hotel-pool.jpg", "caption": { "uz": "Dam olish maskanlari", "en": "Resort holidays", "ru": "Курортный отдых" } }
   ],
   "hero_slide_seconds": 6,
 

@@ -185,3 +185,27 @@ README → "Tez boshlash" va "Hostingga joylashtirish". Qisqasi: `python3 src/bu
 
 **Testlar:** brauzer 42/42, yangi funksiyalar 59/59, `file://` 16/16, onlayn 19/19, gorizontal toshish yoʻq. Kadr tezligi (Pixel 5, CPU 4× sekin): oyna 58, slayder 60, scroll 60 kadr/s.
 
+---
+
+## 15. Yangilanish: kompaniya bergan suratlar (2026-11-17)
+
+Egasi yuborgan 7 ta surat `src/assets/img/own/` ga joylandi (asl JPEG + WebP 480/800/1200/1600) va kartalarga qoʻyildi:
+
+| Surat | Qayerda |
+|---|---|
+| `dubai-skyline.jpg` — Dubay, Burj Xalifa | BAA kartasi va sahifasi, "Dubay" tur kartasi, fon slayderi, kirish oynasi |
+| `gruziya-gergeti.jpg` — Gergeti cherkovi, Kazbegi | Gruziya kartasi, fon slayderi, kirish oynasi |
+| `saudiya-riyod.jpg` — Ar-Riyod | Saudiya Arabistoni kartasi, fon slayderi, kirish oynasi |
+| `tailand-phi-phi.jpg` — Pxi-Pxi orollari | Tailand kartasi, "Pxuket" tur galereyasi, fon slayderi, kirish oynasi |
+| `parij-eyfel.jpg` — Eyfel minorasi | Yevropa kartasi, kirish oynasi |
+| `antaliya-plyaj.jpg` — Antaliya sohili | "Antaliya: dengiz boʻyida" tur kartasi, fon slayderi |
+| `tailand-maya-bay.jpg` — Mayya koʻrfazi | "Pxuket: orolda" tur kartasi, fon slayderi |
+
+- Fon slayderi endi 8 ta haqiqiy surat: Istanbul, Dubay, Antaliya sohili, Kazbegi, Pxi-Pxi, Ar-Riyod, Mayya koʻrfazi, dam olish maskani (izohlari uch tilda; Saudiya surati Ar-Riyod boʻlgani uchun izoh shunga moslandi).
+- Har bir surat uchun kadrlash nuqtasi (`image_position`) tanlandi — tor kartada ham asosiy bino koʻrinadi.
+- Illyustratsiya endi faqat surati yoʻq yoʻnalishlarda qoladi: Maldiv, Misr (va "Xurgada" turi), Vyetnam, Malayziya (onlayn koʻrinishda).
+
+**Eʼtibor:** suratlar internetdan olinganga oʻxshaydi — saytga qoʻyishdan oldin foydalanish huquqini tekshiring. Ar-Riyod suratining pastki oʻng burchagida manba belgisi bor (kartalarda kesilib qoladi, lekin toza surat afzal). Parij (800 px) va Gruziya (900 px) suratlari kichik — katta ekranda biroz yumshoq koʻrinadi; 1600 px va kattaroq suratlar yaxshiroq.
+
+**Testlar:** brauzer 42/42, yangi funksiyalar 59/59, `file://` 16/16, onlayn 19/19, gorizontal toshish yoʻq. Kadr tezligi (Pixel 5, CPU 4× sekin): oyna 56, slayder 60, scroll 60 kadr/s.
+

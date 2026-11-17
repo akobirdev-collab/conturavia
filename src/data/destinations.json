@@ -74,7 +74,8 @@
     {
       "slug": "baa",
       "published": true,
-      "image": "unsplash:1512453979798-5ea266f8880c",
+      "image": "assets/img/own/dubai-skyline.jpg",
+      "image_position": "53% 45%",
       "iata": "DXB",
       "tags": [
         "city",
@@ -140,7 +141,8 @@
     {
       "slug": "gruziya",
       "published": true,
-      "image": "unsplash:1636137705197-461854694b28",
+      "image": "assets/img/own/gruziya-gergeti.jpg",
+      "image_position": "52% 62%",
       "iata": "TBS",
       "tags": [
         "city",
@@ -209,7 +211,8 @@
     {
       "slug": "saudiya",
       "published": true,
-      "image": "unsplash:1649225550894-338a246cc2be",
+      "image": "assets/img/own/saudiya-riyod.jpg",
+      "image_position": "58% 40%",
       "iata": "JED",
       "tags": [
         "city",
@@ -277,7 +280,8 @@
     {
       "slug": "tailand",
       "published": true,
-      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "image": "assets/img/own/tailand-phi-phi.jpg",
+      "image_position": "50% 50%",
       "iata": "BKK",
       "tags": [
         "sea",
@@ -346,7 +350,8 @@
     {
       "slug": "yevropa",
       "published": true,
-      "image": "unsplash:1761953442061-c9cf55edfb48",
+      "image": "assets/img/own/parij-eyfel.jpg",
+      "image_position": "22% 10%",
       "iata": "",
       "tags": [
         "city",

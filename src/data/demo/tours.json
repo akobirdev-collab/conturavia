@@ -138,7 +138,7 @@
           "Паспорт должен действовать не менее 6 месяцев после окончания поездки."
         ]
       },
-      "image": "unsplash:1527838832700-5059252407fa",
+      "image": "assets/img/own/antaliya-plyaj.jpg",
       "gallery": [
         "unsplash:1537162998323-3d3675e0e87c",
         "unsplash:1436491865332-7a61a109cc05"
@@ -257,7 +257,7 @@
           "Визовые требования уточняйте у менеджера."
         ]
       },
-      "image": "unsplash:1512453979798-5ea266f8880c",
+      "image": "assets/img/own/dubai-skyline.jpg",
       "gallery": []
     },
     {
@@ -379,8 +379,9 @@
         "en": [],
         "ru": []
       },
-      "image": "unsplash:1552465011-b4e21bf6e79a",
+      "image": "assets/img/own/tailand-maya-bay.jpg",
       "gallery": [
+        "assets/img/own/tailand-phi-phi.jpg",
         "unsplash:1519451241324-20b4ea2c4220"
       ]
     },
