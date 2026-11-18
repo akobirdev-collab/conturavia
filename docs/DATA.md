@@ -1,7 +1,7 @@
 # Maʼlumotlar maʼlumotnomasi (`src/data/*.json`)
 
 Har bir fayl — JSON obyekt. `_izoh` maydoni faqat izoh, saytga taʼsir qilmaydi.
-Ikki tilli maydonlar: `{ "uz": "...", "ru": "..." }`. Roʻyxatlar: `{ "uz": ["...", "..."], "ru": ["...", "..."] }`.
+Uch tilli maydonlar: `{ "uz": "...", "en": "...", "ru": "..." }`. Roʻyxatlar: `{ "uz": ["...", "..."], "en": ["...", "..."], "ru": ["...", "..."] }`. Tarjimasi yoʻq tilda bu matn koʻrsatilmaydi; majburiy maydonlarda (nom, sarlavha) build xato yoki ogohlantirish beradi.
 Rasm yoʻli: `"assets/img/..."` (fayl `src/assets/img/...` da boʻlishi kerak) yoki vaqtinchalik `"unsplash:<ID>"`.
 
 Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va maydon nomi bilan aniq xabar chiqadi.
@@ -44,22 +44,22 @@ Tekshirish: `python3 src/build.py --check`. Xato boʻlsa — fayl, element va ma
 ```json
 {
   "name": "ConTuravia",
-  "slogan":  { "uz": "Sayohatingiz — bizning masʼuliyatimiz!", "ru": "..." },
-  "about":   { "uz": "Kompaniya haqida 2–4 gap...", "ru": "..." },
-  "history": { "uz": "...", "ru": "..." },
-  "mission": { "uz": "...", "ru": "..." },
+  "slogan":  { "uz": "Sayohatingiz — bizning masʼuliyatimiz!", "en": "...", "ru": "..." },
+  "about":   { "uz": "Kompaniya haqida 2–4 gap...", "en": "...", "ru": "..." },
+  "history": { "uz": "...", "en": "...", "ru": "..." },
+  "mission": { "uz": "...", "en": "...", "ru": "..." },
   "founded_year": 2019,
   "legal_name": "\"CONTUR AVIA\" MChJ",
-  "license": { "number": "T-0123", "issued_by": { "uz": "Turizm qoʻmitasi", "ru": "Комитет по туризму" }, "date": "2021-05-14" },
+  "license": { "number": "T-0123", "issued_by": { "uz": "Turizm qoʻmitasi", "en": "...", "ru": "Комитет по туризму" }, "date": "2021-05-14" },
   "registration": { "inn": "123456789" },
-  "stats": [ { "value": "3000+", "label": { "uz": "mijoz", "ru": "клиентов" } } ],
-  "advantages": [ { "icon": "award", "title": { "uz": "...", "ru": "..." }, "text": { "uz": "...", "ru": "..." } } ],
-  "team": [ { "name": "Dilnoza Karimova", "role": { "uz": "Menejer", "ru": "Менеджер" }, "photo": "assets/img/team/dilnoza.jpg" } ],
-  "office_photos": [ "assets/img/office/1.jpg", { "image": "assets/img/office/2.jpg", "caption": { "uz": "Qabulxona", "ru": "Приёмная" } } ],
+  "stats": [ { "value": "3000+", "label": { "uz": "mijoz", "en": "...", "ru": "клиентов" } } ],
+  "advantages": [ { "icon": "award", "title": { "uz": "...", "en": "...", "ru": "..." }, "text": { "uz": "...", "ru": "..." } } ],
+  "team": [ { "name": "Dilnoza Karimova", "role": { "uz": "Menejer", "en": "...", "ru": "Менеджер" }, "photo": "assets/img/team/dilnoza.jpg" } ],
+  "office_photos": [ "assets/img/office/1.jpg", { "image": "assets/img/office/2.jpg", "caption": { "uz": "Qabulxona", "en": "...", "ru": "Приёмная" } } ],
   "partners": [ { "name": "Turkish Airlines", "logo": "assets/img/partners/tk.svg", "url": "https://..." } ],
   "process": [ ...qadamlar ("Qanday ishlaymiz")... ],
-  "package_includes": [ { "icon": "plane", "text": { "uz": "Aviabilet", "ru": "Авиабилет" } } ],
-  "price_factors": { "uz": "Narxlar sana, aviakompaniya ... qarab belgilanadi.", "ru": "..." }
+  "package_includes": [ { "icon": "plane", "text": { "uz": "Aviabilet", "en": "...", "ru": "Авиабилет" } } ],
+  "price_factors": { "uz": "Narxlar sana, aviakompaniya ... qarab belgilanadi.", "en": "...", "ru": "..." }
 }
 ```
 
@@ -124,9 +124,9 @@ Birinchi 6 ta yoʻnalish (fayldagi tartibda) bosh sahifada va hero tablosida chi
   "rixos-belek": {
     "name": "Rixos Premium Belek",
     "stars": 5,
-    "city": { "uz": "Belek", "ru": "Белек" },
-    "description": { "uz": "...", "ru": "..." },
-    "features": { "uz": ["Xususiy plyaj", "Akvapark"], "ru": ["Собственный пляж", "Аквапарк"] },
+    "city": { "uz": "Belek", "en": "...", "ru": "Белек" },
+    "description": { "uz": "...", "en": "...", "ru": "..." },
+    "features": { "uz": ["Xususiy plyaj", "Akvapark"], "en": ["..."], "ru": ["Собственный пляж", "Аквапарк"] },
     "images": ["assets/img/hotels/rixos-1.jpg"],
     "website": "https://..."
   }
@@ -144,10 +144,10 @@ Mavjud ikonlar: `plane, suitcase, bed, shield, passport` (viza), `bus` (transfer
 
 ```json
 {
-  "categories": { "beaches": { "uz": "Plyajlar", "ru": "Пляжи" }, ... },
+  "categories": { "beaches": { "uz": "Plyajlar", "en": "...", "ru": "Пляжи" }, ... },
   "items": [
     { "image": "assets/img/gallery/maldiv-1.jpg", "category": "beaches", "destination": "maldiv",
-      "caption": { "uz": "Maldiv, 2026", "ru": "Мальдивы, 2026" }, "credit": "" }
+      "caption": { "uz": "Maldiv, 2026", "en": "...", "ru": "Мальдивы, 2026" }, "credit": "" }
   ]
 }
 ```
@@ -158,8 +158,8 @@ Turkumlar: `travel` (sayohatlar), `hotels`, `beaches`, `cities`, `landmarks`. Ra
 ## reviews.json — sharhlar
 
 ```json
-{ "name": "Dilnoza", "trip": { "uz": "Turkiya, 2026", "ru": "Турция, 2026" },
-  "text": { "uz": "...", "ru": "..." }, "date": "2026-07-10", "photo": "", "consent": true }
+{ "name": "Dilnoza", "trip": { "uz": "Turkiya, 2026", "en": "...", "ru": "Турция, 2026" },
+  "text": { "uz": "...", "en": "...", "ru": "..." }, "date": "2026-07-10", "photo": "", "consent": true }
 ```
 
 `consent: true` — mijoz yozma ruxsat bergan. Busiz sharh **koʻrsatilmaydi**. Soxta sharh, ism yoki reyting kiritmang.

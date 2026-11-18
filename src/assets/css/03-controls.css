@@ -32,8 +32,6 @@
 .btn--light:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .btn--glass { border-color: rgba(255, 255, 255, .6); color: #fff; background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .btn--glass:hover { background: #fff; color: var(--ink); }
-.btn--ink { border-color: rgba(14, 26, 43, .4); color: var(--ink); }
-.btn--ink:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 .btn--lg { min-height: 56px; padding: 0 28px; font-size: 16px; }
 .btn--block { width: 100%; }

@@ -209,3 +209,9 @@ Egasi yuborgan 7 ta surat `src/assets/img/own/` ga joylandi (asl JPEG + WebP 480
 
 **Testlar:** brauzer 42/42, yangi funksiyalar 59/59, `file://` 16/16, onlayn 19/19, gorizontal toshish yoʻq. Kadr tezligi (Pixel 5, CPU 4× sekin): oyna 56, slayder 60, scroll 60 kadr/s.
 
+---
+
+## 16. Yakuniy tahlil va tugatish (2026-11-18)
+
+Toʻliq tahlil, sifat koʻrsatkichlari va egasidan kerakli maʼlumotlar roʻyxati — `docs/AUDIT.md`, 2-qism. Qisqacha: qulaylik tuzatishlari (sarlavha tartibi, xarita nuqtalari nomi), galereyaga 7 ta surat, `lead.php` da EN, ishlatilmaydigan kod tozalandi, `check_site.py` ga qulaylik tekshiruvlari, barcha testlar `tests/` da va `tests/run_all.sh` bilan ishga tushadi (hammasi oʻtadi).
+

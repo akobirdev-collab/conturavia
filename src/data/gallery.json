@@ -50,6 +50,83 @@
       "credit": ""
     },
     {
+      "image": "assets/img/own/dubai-skyline.jpg",
+      "category": "cities",
+      "destination": "baa",
+      "caption": {
+        "uz": "Dubay, Burj Xalifa",
+        "en": "Dubai, Burj Khalifa",
+        "ru": "Дубай, Бурдж-Халифа"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/antaliya-plyaj.jpg",
+      "category": "beaches",
+      "destination": "turkiya",
+      "caption": {
+        "uz": "Antaliya sohili",
+        "en": "Antalya coast",
+        "ru": "Побережье Антальи"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/gruziya-gergeti.jpg",
+      "category": "landmarks",
+      "destination": "gruziya",
+      "caption": {
+        "uz": "Gergeti cherkovi, Kazbegi",
+        "en": "Gergeti Trinity Church, Kazbegi",
+        "ru": "Гергетская Троица, Казбеги"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/tailand-maya-bay.jpg",
+      "category": "beaches",
+      "destination": "tailand",
+      "caption": {
+        "uz": "Mayya koʻrfazi, Tailand",
+        "en": "Maya Bay, Thailand",
+        "ru": "Бухта Майя, Таиланд"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/parij-eyfel.jpg",
+      "category": "landmarks",
+      "destination": "yevropa",
+      "caption": {
+        "uz": "Parij, Eyfel minorasi",
+        "en": "Paris, Eiffel Tower",
+        "ru": "Париж, Эйфелева башня"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/saudiya-riyod.jpg",
+      "category": "cities",
+      "destination": "saudiya",
+      "caption": {
+        "uz": "Ar-Riyod, Saudiya Arabistoni",
+        "en": "Riyadh, Saudi Arabia",
+        "ru": "Эр-Рияд, Саудовская Аравия"
+      },
+      "credit": ""
+    },
+    {
+      "image": "assets/img/own/tailand-phi-phi.jpg",
+      "category": "travel",
+      "destination": "tailand",
+      "caption": {
+        "uz": "Pxi-Pxi orollari, Tailand",
+        "en": "Phi Phi Islands, Thailand",
+        "ru": "Острова Пхи-Пхи, Таиланд"
+      },
+      "credit": ""
+    },
+    {
       "image": "unsplash:1636137705197-461854694b28",
       "category": "cities",
       "destination": "gruziya",

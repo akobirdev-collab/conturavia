@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tayyor saytni tekshirish: ichki havolalar, rasmlar, takroriy ID, SEO teglari, JSON-LD.
+"""Tayyor saytni tekshirish: ichki havolalar, rasmlar, takroriy ID, SEO teglari, JSON-LD
+va qulaylik (accessibility): havola/tugma nomi, sarlavhalar tartibi, forma yorliqlari, aria-* havolalari.
 
 Ishlatish:
     python3 src/tools/check_site.py            # dist/ ni tekshiradi
@@ -27,11 +28,34 @@ class Page(HTMLParser):
         self._in_ld = False
         self._buf = ""
         self._svg = 0
+        self.html_tag = False
+        self.heads = []          # sarlavha darajalari ketma-ketligi
+        self.named = []          # (teg, attrs, matn) — havola va tugmalar
+        self._stack = []
+        self.refs = []           # (atribut, id) — aria-labelledby / describedby / controls, label[for]
+        self.controls = []       # (attrs, label ichidami)
+        self._label = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "html":
             self.lang = a.get("lang")
+            self.html_tag = True
+        for k in ("aria-labelledby", "aria-describedby", "aria-controls", "for"):
+            if a.get(k):
+                self.refs.extend((k, v) for v in a[k].split())
+        if tag in ("a", "button"):
+            self._stack.append([tag, a, ""])
+        if tag == "title" and self._svg and self._stack:
+            self._stack[-1][2] += " "      # SVG havolasi nomi <title> dan olinadi
+        if tag == "img" and self._stack:
+            self._stack[-1][2] += a.get("alt", "")
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and not self._svg:
+            self.heads.append(int(tag[1]))
+        if tag == "label":
+            self._label += 1
+        if tag in ("input", "select", "textarea") and a.get("type") not in ("hidden", "submit", "button"):
+            self.controls.append((a, self._label > 0))
         if "id" in a:
             self.ids.append(a["id"])
         if tag == "a" and a.get("href"):
@@ -62,8 +86,17 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._in_ld:
             self._buf += data
+        if self._stack:
+            self._stack[-1][2] += data
 
     def handle_endtag(self, tag):
+        if tag == "label":
+            self._label = max(0, self._label - 1)
+        if tag in ("a", "button") and self._stack:
+            t, a, txt = self._stack.pop()
+            self.named.append((t, a, txt))
+            if self._stack:
+                self._stack[-1][2] += txt
         if tag == "svg":
             self._svg -= 1
         if tag == "script" and self._in_ld:
@@ -105,8 +138,29 @@ def main():
             errors.append(f"{rel}: meta description yoʻq")
         if p.h1 != 1:
             errors.append(f"{rel}: <h1> soni {p.h1}")
-        if not p.lang:
+        if not p.lang and p.html_tag:
             errors.append(f"{rel}: <html lang> yoʻq")
+        elif not p.html_tag and str(rel) == "index.html" and (out / "_files.json").exists():
+            warnings.append(f"{rel}: onlayn koʻrinish uchun qism (fragment) — <html> qobigʻini xosting qoʻshadi")
+        elif not p.lang:
+            errors.append(f"{rel}: <html lang> yoʻq")
+        # --- qulaylik (accessibility)
+        ids = set(p.ids)
+        for k, v in p.refs:
+            if v not in ids:
+                errors.append(f"{rel}: {k}=\"{v}\" — bunday id yoʻq")
+        for t, a, txt in p.named:
+            if not (txt.strip() or a.get("aria-label") or a.get("aria-labelledby") or a.get("title")):
+                errors.append(f"{rel}: nomsiz <{t}> {str(a)[:80]}")
+        prev = 0
+        for h in p.heads:
+            if prev and h > prev + 1:
+                errors.append(f"{rel}: sarlavha tartibi buzilgan h{prev} → h{h}")
+                break
+            prev = h
+        for a, in_label in p.controls:
+            if not (in_label or a.get("aria-label") or a.get("aria-labelledby") or (a.get("id") and ("for", a["id"]) in p.refs)):
+                errors.append(f"{rel}: yorliqsiz forma maydoni {str(a)[:80]}")
         for im in p.imgs:
             if "alt" not in im:
                 errors.append(f"{rel}: alt atributisiz rasm {im.get('src', '')[:60]}")

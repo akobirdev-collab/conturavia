@@ -226,7 +226,7 @@ def welcome_popup(ctx):
             fields.append(f'<div><dt>{e(ctx.t("season_label"))}</dt><dd>{e(season)}</dd></div>')
         texts.append(f'<div class="wtx{on}"><h2 class="wtx__title">{e(ctx.t("popup_title", to=ctx.L(d.get("to")) or name))}</h2>'
                      f'<p class="wtx__text">{e(ctx.L(d.get("short")))}</p>'
-                     f'{"<dl class=wtx__fields>" + "".join(fields) + "</dl>" if fields else ""}</div>')
+                     f'{'<dl class="wtx__fields">' + "".join(fields) + "</dl>" if fields else ""}</div>')
         cur = ' aria-current="true"' if i == 0 else ""
         segs.append(f'<button type="button" class="wseg" data-go="{i}"{cur} aria-label="{e(name)}"><i></i></button>')
     first = dests[0]
@@ -434,7 +434,7 @@ def tours_page(lang):
     tours = tours_for_lang(lang)
     title = ctx.t("nav_tours")
     blocks = [page_head(ctx, title, ctx.t("tours_text"), [(title, None)])]
-    pkg = package_block(ctx, "tours-pkg")
+    pkg = package_block(ctx, "tours-pkg", "h2")
     if pkg:
         blocks.append(f'<section class="section section--pkg"><div class="container">{pkg}</div></section>')
     if tours:

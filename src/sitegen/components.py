@@ -136,7 +136,7 @@ def services_row(ctx, services):
     return f'<ul class="svcs reveal" role="list">{items}</ul>'
 
 
-def package_block(ctx, place="pkg"):
+def package_block(ctx, place="pkg", level="h3"):
     """'Har bir turpaketda koʻrsatiladi' — company.json → package_includes, price_factors."""
     co = core.G.company
     items = co.get("package_includes") or []
@@ -147,7 +147,7 @@ def package_block(ctx, place="pkg"):
     note = ctx.L(co.get("price_factors"))
     note_html = f'<p class="pkg__note">{icon("info", 2)}<span>{e(note)}</span></p>' if note else ""
     return f"""<div class="pkg reveal" aria-labelledby="{place}-title">
-  <h3 id="{place}-title" class="pkg__title">{e(ctx.t("pkg_title"))}</h3>
+  <{level} id="{place}-title" class="pkg__title">{e(ctx.t("pkg_title"))}</{level}>
   <ul class="pkg__list" role="list">{lis}</ul>{note_html}
 </div>"""
 

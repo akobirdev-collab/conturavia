@@ -1,0 +1,51 @@
+// Onlayn (artifact) koʻrinish testi: navigatsiya, bloklangan soʻrovlar, xatolar
+const path = require('path'); const fsx = require('fs');
+const OUT = process.env.TEST_OUT || path.join(__dirname, 'output'); fsx.mkdirSync(OUT, { recursive: true });
+const { chromium } = require('playwright');
+const base = process.env.ONLINE_URL || 'http://127.0.0.1:8820/';
+let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? '  ✓ ' : '  ✗ ') + m); };
+(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1366, height: 860 } });
+  await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  const errs = [], ext = [], failed = [];
+  await ctx.addInitScript(() => { try { sessionStorage.setItem('contur-welcome-seen', '1'); } catch (e) {} });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => errs.push(e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/fonts\.|ERR_FAILED/.test(m.text())) errs.push(m.text()); });
+  p.on('request', r => { const u = r.url(); if (!u.startsWith(base) && !/fonts\./.test(u) && !u.startsWith('data:')) ext.push(u); });
+  p.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url()); });
+  await p.goto(base); await p.waitForTimeout(2500);
+  ok(await p.evaluate(() => document.compatMode) === 'CSS1Compat', 'standart rejim (doctype bor)');
+  ok(await p.evaluate(() => document.documentElement.classList.contains('motion-on')), 'animatsiya klassi qoʻyildi');
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector('.footer')).backgroundColor) === 'rgb(0, 27, 61)', 'CSS yuklandi');
+  ok(await p.evaluate(() => { const i = document.querySelector('.hslide.is-active img'); return i && i.naturalWidth > 0; }), 'hero rasmi mahalliy fayldan yuklandi');
+  await p.screenshot({ path: OUT + '/art-home.png' });
+  await p.evaluate(() => { const el = document.querySelector('.dgrid'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 120); }); await p.waitForTimeout(1500);
+  await p.screenshot({ path: OUT + '/art-dests.png' });
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await Promise.all([p.waitForURL(/turlar\/index\.html/), p.click('.nav__link >> text=Tur paketlari')]);
+  ok(await p.locator('.tcard').count() === 4, 'Tur paketlari sahifasi ochildi (4 ta tur)');
+  await p.waitForTimeout(800); await p.screenshot({ path: OUT + '/art-tours.png' });
+  await p.click('.chip[data-country="baa"]');
+  ok(await p.locator('.tcard:visible').count() === 1, 'filtr ishlaydi');
+  await Promise.all([p.waitForURL(/dubay-5-kecha-namuna\/index\.html/), p.click('.tcard:visible .tcard__link')]);
+  ok(await p.locator('h1').count() === 1, 'tur sahifasi ochildi');
+  await Promise.all([p.waitForURL(/ru\/turlar\/dubay/), p.click('.langdd__btn').then(() => p.click('.langdd__list a[hreflang="ru"]'))]);
+  ok(true, 'RU versiyaga oʻtildi');
+  await Promise.all([p.waitForURL(u => /\/ru\/index\.html$/.test(u.toString())), p.click('.header__logo')]);
+  await Promise.all([p.waitForURL(u => /8820\/index\.html$/.test(u.toString())), p.click('.langdd__btn').then(() => p.click('.langdd__list a[hreflang="uz"]'))]);
+  ok(await p.locator('.hero').count() === 1, 'RU → UZ bosh sahifaga (index.html) qaytildi');
+  await Promise.all([p.waitForURL(/galereya\/index\.html/), p.click('.nav__link >> text=Fotogalereya')]);
+  const n = await p.locator('.gal__item').count();
+  ok(n >= 2, 'galereya: ' + n + ' ta mahalliy rasm');
+  await p.click('.gal__link >> nth=0'); const lb = await p.waitForSelector('.lb.is-open', { timeout: 3000 }).then(() => true, () => false);
+  ok(lb, 'lightbox ochildi'); await p.keyboard.press('Escape');
+  for (const pg of ['yonalishlar', 'gruziya', 'xizmatlar', 'biz-haqimizda', 'aloqa']) {
+    await p.goto(base + pg + '/index.html'); ok(await p.locator('h1').count() === 1, pg + ' ochiladi');
+  }
+  ok(ext.length === 0, 'tashqi (bloklanadigan) soʻrovlar yoʻq' + (ext.length ? ': ' + ext.slice(0, 3).join(', ') : ''));
+  ok(failed.length === 0, '404/xato javoblar yoʻq' + (failed.length ? ': ' + failed.slice(0, 4).join(', ') : ''));
+  ok(errs.length === 0, 'konsol xatolari yoʻq' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  console.log(`Natija: ${pass} ✓, ${fail} ✗`); await b.close();
+  process.exit(fail ? 1 : 0);
+})();

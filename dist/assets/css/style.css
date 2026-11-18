@@ -131,8 +131,6 @@ transition: background-color .2s, color .2s, border-color .2s, transform .25s va
 .btn--light:hover { background: #fff; border-color: #fff; color: var(--ink); }
 .btn--glass { border-color: rgba(255, 255, 255, .6); color: #fff; background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .btn--glass:hover { background: #fff; color: var(--ink); }
-.btn--ink { border-color: rgba(14, 26, 43, .4); color: var(--ink); }
-.btn--ink:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 .btn--lg { min-height: 56px; padding: 0 28px; font-size: 16px; }
 .btn--block { width: 100%; }
@@ -218,7 +216,6 @@ transition: opacity .3s, background-color .3s;
 @media (max-width: 1240px) { .nav__link { padding: 8px 8px; font-size: 14px; } .nav__link[aria-current="page"]::after { left: 8px; right: 8px; } }
 @media (max-width: 1100px) {
 .logo { height: 26px; }
-.header__cta { display: none; }
 .burger { display: block; }
 .header__actions { margin-left: auto; }
 .nav {

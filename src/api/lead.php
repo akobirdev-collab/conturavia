@@ -92,7 +92,8 @@ $phone = field('phone', 20);
 $destination = field('destination', 80);
 $dates = field('dates', 80);
 $message = field('message', 1000);
-$lang = field('lang', 2) === 'ru' ? 'ru' : 'uz';
+$lang = field('lang', 2);
+$lang = in_array($lang, ['uz', 'en', 'ru'], true) ? $lang : 'uz';
 
 $phoneDigits = preg_replace('/\D/', '', $phone) ?? '';
 if (mb_strlen($name) < 2 || strlen($phoneDigits) < 9 || strlen($phoneDigits) > 15) {

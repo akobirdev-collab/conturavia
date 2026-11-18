@@ -184,7 +184,7 @@ def route_map(ctx, dests):
         lx, ly, anchor = LABEL_POS.get(m.get("label", "right"), LABEL_POS["right"])
         name = ctx.L(d["name"])
         pins.append(
-            f'<a class="rmap__pin" href="{ctx.href(core.dest_path(ctx.lang, d["slug"]))}" data-slug="{d["slug"]}" style="--i:{i}">'
+            f'<a class="rmap__pin" href="{ctx.href(core.dest_path(ctx.lang, d["slug"]))}" data-slug="{d["slug"]}" aria-label="{e(name)}" style="--i:{i}">'
             f'<title>{e(name)}</title>'
             f'<circle class="rmap__halo" cx="{x:.1f}" cy="{y:.1f}" r="15"/>'
             f'<circle class="rmap__dot" cx="{x:.1f}" cy="{y:.1f}" r="6.5"/>'

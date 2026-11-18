@@ -2,6 +2,9 @@
 //   python3 src/build.py --demo && (cd preview && python3 -m http.server 8811 &)
 //   node tests/browser.test.js http://localhost:8811/ "$(pwd)/preview"
 const { chromium } = require('playwright');
+// Galereyadagi rasmlar soni maʼlumotdan olinadi (suratlar qoʻshilganda test oʻzgarmasin)
+const GAL = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'data', 'gallery.json'), 'utf8')).items;
+const N = GAL.length, NB = GAL.filter(i => i.category === 'beaches').length;
 const fs = require('fs');
 const base = process.argv[2] || 'http://localhost:8811/';
 let pass = 0, fail = 0;
@@ -55,11 +58,11 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await page.goto(base + 'galereya/');
   await page.click('.gal__item:nth-child(1) .gal__link');
   await page.waitForTimeout(300);
-  ok((await page.locator('.lb__count').innerText()) === '1 / 14', 'hisoblagich 1 / 14');
+  ok((await page.locator('.lb__count').innerText()) === `1 / ${N}`, `hisoblagich 1 / ${N}`);
   await page.keyboard.press('ArrowRight');
-  ok((await page.locator('.lb__count').innerText()) === '2 / 14', 'ArrowRight → 2 / 14');
+  ok((await page.locator('.lb__count').innerText()) === `2 / ${N}`, `ArrowRight → 2 / ${N}`);
   await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft');
-  ok((await page.locator('.lb__count').innerText()) === '14 / 14', 'ArrowLeft aylanadi → 14 / 14');
+  ok((await page.locator('.lb__count').innerText()) === `${N} / ${N}`, `ArrowLeft aylanadi → ${N} / ${N}`);
   ok((await page.locator('.lb__credit').innerText()).includes('Unsplash'), 'foto muallifi ko‘rsatiladi');
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
   ok(await page.evaluate(() => !!document.activeElement.closest('.lb')), 'Tab fokus lightbox ichida qoladi');
@@ -67,10 +70,10 @@ function ok(cond, msg) { if (cond) { pass++; console.log('  ✓ ' + msg); } else
   await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.activeElement.classList.contains('gal__link')), 'yopilgach fokus rasmga qaytadi');
   await page.click('.chip[data-cat="beaches"]');
-  ok((await page.locator('.gal__item:visible').count()) === 2, 'Plyajlar turkumi: 2 ta rasm');
+  ok((await page.locator('.gal__item:visible').count()) === NB, `Plyajlar turkumi: ${NB} ta rasm`);
   await page.click('.gal__item:visible >> nth=0');
   await page.waitForTimeout(200);
-  ok((await page.locator('.lb__count').innerText()) === '1 / 2', 'lightbox faqat ko‘rinadigan rasmlarni aylantiradi');
+  ok((await page.locator('.lb__count').innerText()) === `1 / ${NB}`, 'lightbox faqat ko‘rinadigan rasmlarni aylantiradi');
   await page.keyboard.press('Escape');
 
   console.log('Yo‘nalishlar filtri va xarita');

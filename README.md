@@ -33,8 +33,9 @@ cd dist && python3 -m http.server 8000   # brauzerda: http://localhost:8000
 | `python3 src/build.py --online` | Onlayn demo (Claude artifact hostingi) uchun: havolalar aniq `index.html` ga, faqat loyiha ichidagi rasmlar (tashqi CDN u yerda bloklanadi) → `online/` |
 | `python3 src/build.py --url https://contur.uz` | Domenni vaqtincha berib, canonical/hreflang/sitemap ni tekshirish |
 | `python3 src/build.py --strict` | Ogohlantirishlarni ham xato deb hisoblaydi |
-| `python3 src/tools/check_site.py` | `dist/` dagi barcha ichki havolalar, rasmlar, SEO teglarini tekshiradi |
-| `node tests/browser.test.js <url> <papka>` | Brauzer testlari (Playwright kerak): filtr, saralash, lightbox, menyu va h.k. |
+| `python3 src/tools/check_site.py` | `dist/` dagi ichki havolalar, rasmlar, SEO teglari, qulaylik (nomsiz tugma, sarlavha tartibi, yorliqsiz maydon, aria havolalari) |
+| `bash tests/run_all.sh` | **Hamma tekshiruv**: 4 rejimda build, statik tekshiruv (havolalar, SEO, qulaylik), PHP, brauzer testlari (Playwright kerak). `--perf` — kadr tezligi ham |
+| `node tests/browser.test.js <url> <papka>` | Faqat asosiy brauzer testlari: filtr, saralash, lightbox, menyu va h.k. |
 | `python3 src/tools/fetch_images.py` | Unsplash rasmlarini lokal WebP ga yuklab oladi (internet kerak) |
 | `python3 src/tools/optimize_images.py <papka>` | Oʻz rasmlaringizdan WebP variantlar yasaydi (Pillow kerak) |
 
@@ -53,6 +54,7 @@ src/
     pages.py              ← barcha sahifalar
     seo.py                ← schema.org, sitemap, robots, manifest
     mapgen.py             ← "Toshkentdan yoʻnalishlar" xaritasi
+    artgen.py             ← surat yoʻq joy uchun bir xil uslubdagi illyustratsiyalar (SVG)
   data/
     site.json             ← sayt sozlamalari, aloqa, menyu, analitika
     company.json          ← kompaniya haqida (tarix, litsenziya, jamoa, hamkorlar…)
@@ -63,20 +65,27 @@ src/
     gallery.json          ← fotogalereya
     reviews.json          ← mijozlar sharhlari
     faq.json              ← savol-javoblar
-    i18n/uz.json, ru.json ← interfeys matnlari
+    i18n/uz.json, en.json, ru.json ← interfeys matnlari (kalitlar bir xil)
     demo/                 ← faqat --demo uchun namunaviy turlar (toʻqib chiqarilgan)
   assets/
-    css/01-…11-*.css      ← dizayn tizimi (build bitta style.css ga birlashtiradi)
-    js/01-…06-*.js        ← skript modullari (build bitta main.js ga birlashtiradi)
+    css/01-…13-*.css      ← dizayn tizimi (build bitta style.css ga birlashtiradi)
+    js/01-…09-*.js        ← skript modullari (build bitta main.js ga birlashtiradi); js/boot/ — <head> dagi kichik skript
+    img/own/              ← kompaniya bergan suratlar (+ WebP variantlar)
     img/                  ← logo, favicon, QR-kodlar, og-image
   api/                    ← ariza formasi backendi (PHP, oʻchiq)
   tools/                  ← yordamchi skriptlar
   htaccess.txt            ← Apache sozlamalari (dist/.htaccess boʻlib chiqadi)
 docs/
   DATA.md                 ← BARCHA JSON maydonlari va namunalar
-  AUDIT.md                ← oldingi holat tahlili
-  REPORT.md               ← oʻzgarishlar, testlar, kerakli maʼlumotlar roʻyxati
+  AUDIT.md                ← boshlangʻich holat va yakuniy tahlil (sifat koʻrsatkichlari, egasidan kerakli maʼlumotlar)
+  REPORT.md               ← oʻzgarishlar tarixi
+tests/
+  run_all.sh              ← hamma tekshiruvlar bitta buyruq bilan
+  browser.test.js, features.test.js, file.test.js, online.test.js, overflow.test.js, perf.js
+  php_lead.test.sh        ← api/lead.php himoyasi
+  serve_online.py         ← onlayn koʻrinishni (qatʼiy CSP) taqlid qiluvchi server
 dist/                     ← tayyor sayt (hostingga)
+taqdimot/, online/, preview/ ← demo yigʻmalar (hostingga yuklanmaydi)
 ```
 
 ## Sahifalar (har biri UZ, EN va RU)
@@ -143,13 +152,16 @@ Sahifa avtomatik yaratiladi: `/<slug>/` va `/ru/<slug>/`; menyu, footer, xarita 
 
 ### Rasm qoʻshish
 
-1. Faylni `src/assets/img/` ichiga qoʻying (masalan `src/assets/img/tours/antaliya.jpg`).
-2. Tavsiya: `python3 src/tools/optimize_images.py src/assets/img/tours` — WebP variantlar (480–1600 px) yasaladi, sayt tezlashadi.
-3. JSON da yoʻlni yozing: `"image": "assets/img/tours/antaliya.jpg"`.
+1. Faylni `src/assets/img/own/` ichiga qoʻying (masalan `src/assets/img/own/maldiv.jpg`; kengligi kamida 1600 px boʻlsa yaxshi).
+2. `python3 src/tools/optimize_images.py src/assets/img/own/maldiv.jpg` — WebP variantlar (480–1600 px) yasaladi, sayt tezlashadi.
+3. JSON da yoʻlni yozing: `"image": "assets/img/own/maldiv.jpg"` va kerak boʻlsa kadrlash nuqtasi `"image_position": "50% 40%"` (asosiy obyekt tor kartada ham koʻrinsin).
+4. Fotogalereyaga ham qoʻshish: `gallery.json → items` (`category`, `destination`, uch tilda `caption`).
+
+Surat boʻlmagan yoʻnalishda (yoki onlayn koʻrinishda tashqi rasm bloklanganda) oʻrniga shu davlatning illyustratsiyasi chiqadi — surat qoʻyilgach u avtomatik almashadi.
 
 Katta asl fayllarni `src/assets/img/originals/` da saqlang — ular `dist/` ga koʻchirilmaydi.
 
-> **Muhim:** hozirgi suratlar — Unsplash'dan olingan **vaqtinchalik namunaviy** rasmlar (bepul litsenziya, lekin kompaniyaning oʻz suratlari emas). Galereyada "Foto: Unsplash" deb belgilangan. Kompaniyaning haqiqiy suratlari kelganda almashtiring va `credit` maydonini oʻchiring.
+> **Muhim:** `own/` dagi suratlarni kompaniya egasi bergan (Istanbul, mehmonxona, Dubay, Gruziya, Ar-Riyod, Tailand ×2, Parij, Antaliya). Ular internetdan olinganga oʻxshaydi — saytni ishga tushirishdan oldin **foydalanish huquqini tekshiring**. Qolgan suratlar — Unsplash'dan **vaqtinchalik namunaviy** rasmlar (galereyada "Foto: Unsplash" deb belgilangan).
 
 ### Tilni yangilash
 

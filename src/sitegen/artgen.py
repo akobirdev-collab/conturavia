@@ -124,12 +124,6 @@ def minaret(x, top, base, w, fill):
             + rect(x - w / 2 - 2, top + 70, w + 4, 4, fill) + poly([(x - w / 2, top), (x, top - 42), (x + w / 2, top)], fill))
 
 
-def karst(x, w, h, fill, base=HY + 6, lean=0.0):
-    return (f'<path d="M{_f(x)} {base} C{_f(x - w * .06)} {_f(base - h * .55)} {_f(x + w * (.05 + lean))} {_f(base - h)} {_f(x + w * (.42 + lean))} {_f(base - h)} '
-            f'C{_f(x + w * (.8 + lean))} {_f(base - h)} {_f(x + w * 1.04)} {_f(base - h * .62)} {_f(x + w * .97)} {_f(base - h * .3)} '
-            f'C{_f(x + w * .93)} {_f(base - h * .12)} {_f(x + w)} {_f(base - 4)} {_f(x + w * 1.02)} {base}Z" fill="{fill}"/>')
-
-
 def smooth(pts, fill, extra=""):
     """Nuqtalar orqali silliq yopiq shakl (oʻrta nuqtalar orqali kvadratik egri chiziqlar)."""
     n = len(pts)
