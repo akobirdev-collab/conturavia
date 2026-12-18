@@ -1,4 +1,75 @@
-# ConTur — turagentlik sayti (UZ / EN / RU)
+<div align="center">
+
+<img src="src/assets/img/logo.svg" alt="ConTur logo" height="64">
+
+# ConTuravia — Travel Agency Website
+
+**Production website for a travel agency in Tashkent, Uzbekistan**
+
+[![Live](https://img.shields.io/badge/Live-conturavia.uz-FE6A00?style=for-the-badge&logo=googlechrome&logoColor=white)](https://conturavia.uz)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+
+🌐 **[conturavia.uz](https://conturavia.uz)** &nbsp;·&nbsp; 🇺🇿 O'zbekcha · 🇬🇧 English · 🇷🇺 Русский
+
+</div>
+
+![ConTuravia home page](docs/screenshots/home.jpg)
+
+## ✨ Overview
+
+ConTuravia is a real, live website built for a travel agency: destinations, tour packages, services, company info, photo gallery and contacts — in **three languages**. Visitors contact the agency via phone, Telegram or WhatsApp.
+
+Instead of a heavy CMS, the site is produced by a **custom Python static site generator**: all content lives in JSON files and one command builds **51 fast, SEO-ready HTML pages**.
+
+| Desktop | Mobile | Welcome "boarding pass" |
+|---|---|---|
+| ![Destinations](docs/screenshots/destinations.jpg) | <img src="docs/screenshots/home-mobile.jpg" width="190" alt="Mobile"> | ![Welcome dialog](docs/screenshots/welcome.jpg) |
+
+## 🚀 Key features
+
+- 🌍 **Multilingual** — Uzbek, English and Russian with `hreflang` and a language switcher
+- 🐍 **Custom static site generator** — Python 3 (standard library only), JSON data with validation, `--check`, `--strict`, `--demo` build modes
+- ⚡ **Fast & dependency-free frontend** — semantic HTML5, modular CSS design system, vanilla JavaScript, self-hosted fonts, responsive WebP images
+- 🔎 **SEO** — schema.org (TravelAgency, BreadcrumbList, TouristDestination, FAQPage), sitemap, robots, canonical URLs, Open Graph
+- ♿ **Accessibility** — keyboard navigation, ARIA, reduced-motion support, automated a11y checks
+- 🎬 **Motion** — 3D/scroll animations, rotating hero, animated route map from Tashkent, "boarding pass" welcome dialog
+- 🔐 **Security** — Content-Security-Policy via `.htaccess`, no inline scripts; optional PHP lead form → Telegram bot with origin check, honeypot and rate limiting (token stored **only on the server**, never in git)
+- 🧪 **Tested** — link/SEO/a11y checker, PHP tests, browser tests across 8 screen widths
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Content | JSON (`src/data/`) |
+| Generator | Python 3.8+ (`src/sitegen/`) |
+| Frontend | HTML5, CSS3 (custom properties, design tokens), vanilla JS |
+| Backend (optional) | PHP 8 → Telegram Bot API |
+| Hosting | Apache / cPanel, HTTPS, `.htaccess` |
+| Testing | Python checker, Bash + PHP tests, Playwright (Node.js) |
+
+## ⚡ Quick start
+
+```bash
+python3 src/build.py                     # builds the site into dist/
+cd dist && python3 -m http.server 8000   # open http://localhost:8000
+```
+
+## 👨‍💻 Author
+
+Designed and developed by **[Akobir Temirov](https://github.com/akobirdev-collab)** — Full Stack Engineer.
+
+---
+
+<details>
+<summary>🇺🇿 <b>To'liq texnik hujjat (o'zbekcha)</b></summary>
+
+<br>
+
+## ConTur — turagentlik sayti (UZ / EN / RU)
 
 Turagentlikni tanishtiruvchi statik sayt: yoʻnalishlar, tur paketlari, xizmatlar, kompaniya haqida, fotogalereya va aloqa.
 Bronlash, onlayn toʻlov va foydalanuvchi kabineti **yoʻq** — mijoz telefon, Telegram yoki WhatsApp orqali bogʻlanadi.
@@ -218,3 +289,5 @@ Telefonlarda yengillashtirilgan (sichqoncha effektlari va "yopishqoq" boʻlim o�
 
 `site.json` → `analytics.google_tag_id` (`G-XXXX`) yoki `yandex_metrica_id`. Kiritilmasa hech narsa yuklanmaydi.
 Telefon, Telegram, Instagram, WhatsApp tugmalarini bosish `contact_click` hodisasi sifatida avtomatik hisoblanadi.
+
+</details>
