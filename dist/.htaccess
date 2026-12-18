@@ -1,21 +1,60 @@
 # Apache (cPanel) hosting uchun sozlamalar. build.py bu fayldan dist/.htaccess yasaydi.
-# Content-Security-Policy avtomatik hosil qilinadi (analitika va xarita sozlamalariga qarab).
+# Content-Security-Policy va asosiy domen avtomatik qoʻyiladi (site.json → url dan).
 ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
 Options -Indexes
+DirectoryIndex index.html index.php
 AddDefaultCharset utf-8
+
+# ------------------------------------------------------------ yoʻnaltirishlar
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) HTTPS + www'siz asosiy domen — bitta 301 yoʻnaltirish bilan.
+  #    SSL sertifikat hali chiqmagan boʻlsa, quyidagi 6 ta Rewrite qatorini vaqtincha "#" bilan oʻchiring.
+  #    (X-Forwarded-Proto — hosting oldida nginx/proksi boʻlsa cheksiz aylanishning oldini oladi.)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://conturavia.uz%{REQUEST_URI} [L,R=301,NE]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://conturavia.uz%{REQUEST_URI} [L,R=301,NE]
+
+  # 2) /papka/index.html -> /papka/ (takroriy URL boʻlmasin; canonical bilan bir xil)
+  RewriteCond %{THE_REQUEST} \s/+(.*?/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ https://conturavia.uz/$1 [L,R=301,NE]
+
+  # 3) Yashirin fayl va papkalar (.git, .env, .DS_Store …) — 404. Let's Encrypt (.well-known) ochiq qoladi.
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+</IfModule>
+
+# ------------------------------------------------------------ maxfiy fayllar
+# Manba, zaxira, log va sozlama fayllari hostingga tushib qolsa ham brauzerdan ochilmaydi.
+<FilesMatch "(^\.|\.(bak|old|orig|swp|tmp|log|ini|sql|sqlite|db|env|py|pyc|sh|md|zip|tar|gz|7z|rar|lock|yml|yaml|dist)$|^(config|config\.example)\.php$|^composer\.(json|lock)$|^package(-lock)?\.json$)">
+  Require all denied
+</FilesMatch>
 
 <IfModule mod_mime.c>
   AddType image/svg+xml .svg
   AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
   AddType application/manifest+json .webmanifest
 </IfModule>
 
+# ------------------------------------------------------------ xavfsizlik sarlavhalari
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com; frame-src https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # HSTS — faqat HTTPS javoblarida. Sayt bir necha hafta HTTPS da muammosiz ishlagach max-age ni 31536000 ga oshirish mumkin.
+  Header always set Strict-Transport-Security "max-age=15768000" "expr=%{HTTPS} == 'on'"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
   # CSS/JS fayllar ?v=... versiya bilan ulanadi — uzoq keshlash xavfsiz
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -28,13 +67,7 @@ AddDefaultCharset utf-8
   </FilesMatch>
 </IfModule>
 
+# ------------------------------------------------------------ siqish
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json application/manifest+json text/xml application/xml text/plain
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/json application/ld+json application/manifest+json text/xml application/xml text/plain
 </IfModule>
-
-# HTTPS ga majburiy yoʻnaltirish (SSL sertifikat oʻrnatilgandan keyin izohni olib tashlang)
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# </IfModule>

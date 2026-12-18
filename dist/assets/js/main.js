@@ -59,7 +59,10 @@ var CT = (function () {
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-track]');
-    if (t) track('contact_click', { method: t.getAttribute('data-track'), place: t.getAttribute('data-place') || '' });
+    if (t) { track('contact_click', { method: t.getAttribute('data-track'), place: t.getAttribute('data-place') || '' }); return; }
+    // Til tanlash (header/menyudagi UZ / EN / RU havolalari)
+    var l = e.target.closest && e.target.closest('a[hreflang]');
+    if (l) track('language_select', { language: l.getAttribute('hreflang'), from: document.documentElement.lang });
   });
 
   return {

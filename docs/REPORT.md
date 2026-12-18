@@ -215,3 +215,14 @@ Egasi yuborgan 7 ta surat `src/assets/img/own/` ga joylandi (asl JPEG + WebP 480
 
 Toʻliq tahlil, sifat koʻrsatkichlari va egasidan kerakli maʼlumotlar roʻyxati — `docs/AUDIT.md`, 2-qism. Qisqacha: qulaylik tuzatishlari (sarlavha tartibi, xarita nuqtalari nomi), galereyaga 7 ta surat, `lead.php` da EN, ishlatilmaydigan kod tozalandi, `check_site.py` ga qulaylik tekshiruvlari, barcha testlar `tests/` da va `tests/run_all.sh` bilan ishga tushadi (hammasi oʻtadi).
 
+
+## 2026-11-22 — Ishlab chiqarishga tayyorlash (conturavia.uz, aHOST cPanel)
+
+- Domen `https://conturavia.uz` kiritildi: canonical, hreflang (uz/en/ru + x-default), og:url, `sitemap.xml` (51 URL), `robots.txt`.
+- Brend matnlarda **ConTuravia** (logotip oʻzgarmagan, schema.org `alternateName`: ConTur, CONTURAVIA). Sarlavha va tavsiflar kalit soʻzlarga moslab qayta yozildi (3 tilda).
+- Yoʻnalish sahifalari: alohida SEO sarlavha/tavsif (10 ta × 3 til), 5 ta asosiy yoʻnalishda "qanday dam olish" va "rejalashtirish" boʻlimlari, mos yoʻnalishlarga ichki havolalar (`related`).
+- `.htaccess`: HTTPS + www→apex (bitta 301), `/index.html`→`/`, HSTS, COOP, maxfiy/yashirin fayllar yopiq, ACME yoʻli ochiq. Domen build vaqtida qoʻyiladi.
+- Forma (`api/lead.php`): config public_html dan tashqarida, Origin/Referer majburiy, takroriy arizani bloklash, telefon tekshiruvi, hajm cheklovi, Telegram javobini tekshirish; `api/` da faqat `lead.php` ochiq. Test 18 ✓.
+- Shrift Manrope oʻz serverimizda (Google Fonts olib tashlandi, CSP qatʼiylashdi).
+- Analitika: til tanlash hodisasi (`language_select`) qoʻshildi.
+- Tekshiruv: Apache 2.4 + PHP 8.3 + TLS mahalliy nusxada 44 ta HTTP testi, 52 sahifa × (desktop + Android) brauzer testi, `tests/run_all.sh` — hammasi oʻtdi.

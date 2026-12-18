@@ -89,18 +89,27 @@ def head(ctx, title, desc, alternates, ld=None, og_img="", preload="", noindex=F
         f'<link rel="icon" type="image/png" sizes="64x64" href="{r("assets/img/favicon.png")}">',
         f'<link rel="apple-touch-icon" href="{r("assets/img/apple-touch-icon.png")}">',
         "" if G.artifact else f'<link rel="manifest" href="{r("site.webmanifest")}">',
-        '<link rel="preconnect" href="https://fonts.googleapis.com">',
-        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    ]
+    if G.presentation:
+        # taqdimot index.html ni ikki marta bosib ochiladi (file://) — u yerda mahalliy shriftlar CORS bilan bloklanadi
+        parts += ['<link rel="preconnect" href="https://fonts.googleapis.com">',
+                  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+                  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">']
+    else:
+        parts.append(f'<link rel="preload" href="{r("assets/fonts/manrope-latin.woff2")}" as="font" type="font/woff2" crossorigin>')
+        if lang == "ru":
+            parts.append(f'<link rel="preload" href="{r("assets/fonts/manrope-cyrillic.woff2")}" as="font" type="font/woff2" crossorigin>')
+    parts += [
         "%%PRECONNECT_IMAGES%%",
     ]
     if preload:
         parts.append(preload)
     parts += [
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">',
         f'<script src="{r("assets/js/boot.js")}?v={G.version}"></script>',
         f'<link rel="stylesheet" href="{r("assets/css/style.css")}?v={G.version}">',
     ]
-    an = G.site.get("analytics", {})
+    # Analitika faqat production yigʻmada (demo, taqdimot va onlayn koʻrinish statistikani buzmasin)
+    an = {} if (G.demo or G.presentation or G.artifact) else G.site.get("analytics", {})
     cfg = {"ym": None, "ga": None}
     ym_id = str(an.get("yandex_metrica_id") or "").strip()
     if ym_id.isdigit():

@@ -1,9 +1,10 @@
 {
   "_izoh": "Sayt sozlamalari va aloqa maʼlumotlari. Boʻsh maydonlar saytda koʻrinmaydi. Oʻzgartirgandan keyin: python3 src/build.py",
 
-  "name": "ConTur",
+  "name": "ConTuravia",
+  "alternate_names": ["ConTur", "CONTURAVIA"],
   "tagline": { "uz": "Air tickets & travel agency", "en": "Air tickets & travel agency", "ru": "Air tickets & travel agency" },
-  "url": "",
+  "url": "https://conturavia.uz",
 
   "default_lang": "uz",
   "languages": [
@@ -48,8 +49,8 @@
   "social": [],
 
   "analytics": {
-    "google_tag_id": "",
-    "yandex_metrica_id": ""
+    "google_tag_id": "G-0LZWTQ4N57",
+    "yandex_metrica_id": "114495431"
   },
 
   "lead_form": {

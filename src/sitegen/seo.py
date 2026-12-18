@@ -23,6 +23,14 @@ def org_ld(ctx):
         "areaServed": {"@type": "Country", "name": "Uzbekistan"},
         "knowsLanguage": G.langs,
     }
+    alt_names = [n for n in (G.site.get("alternate_names") or []) if n and n != ld["name"]]
+    if alt_names:
+        ld["alternateName"] = alt_names
+    if ctx.L(co.get("slogan")):
+        ld["slogan"] = ctx.L(co.get("slogan"))
+    if c.get("phone"):
+        ld["contactPoint"] = {"@type": "ContactPoint", "telephone": c["phone"], "contactType": "customer service",
+                              "areaServed": "UZ", "availableLanguage": ["uz", "ru", "en"]}
     same = [u for u in [tg_url(), ig_url()] if u] + [s["url"] for s in G.site.get("social", [])]
     if same:
         ld["sameAs"] = same

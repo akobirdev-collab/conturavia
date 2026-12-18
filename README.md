@@ -31,7 +31,7 @@ cd dist && python3 -m http.server 8000   # brauzerda: http://localhost:8000
 | `python3 src/build.py --demo` | Namunaviy tur paketlari bilan `preview/` ga yigʻadi. Yetishmayotgan maʼlumotlar sariq belgi bilan koʻrinadi. **Hostingga yuklamang** |
 | `python3 src/build.py --presentation` | Taqdimot uchun toza demo: namunaviy turlar bilan, ichki belgilarsiz → `taqdimot/`. `index.html` ni ikki marta bosib ochiladi. **Hostingga yuklamang** |
 | `python3 src/build.py --online` | Onlayn demo (Claude artifact hostingi) uchun: havolalar aniq `index.html` ga, faqat loyiha ichidagi rasmlar (tashqi CDN u yerda bloklanadi) → `online/` |
-| `python3 src/build.py --url https://contur.uz` | Domenni vaqtincha berib, canonical/hreflang/sitemap ni tekshirish |
+| `python3 src/build.py --url https://conturavia.uz` | Domenni vaqtincha berib, canonical/hreflang/sitemap ni tekshirish |
 | `python3 src/build.py --strict` | Ogohlantirishlarni ham xato deb hisoblaydi |
 | `python3 src/tools/check_site.py` | `dist/` dagi ichki havolalar, rasmlar, SEO teglari, qulaylik (nomsiz tugma, sarlavha tartibi, yorliqsiz maydon, aria havolalari) |
 | `bash tests/run_all.sh` | **Hamma tekshiruv**: 4 rejimda build, statik tekshiruv (havolalar, SEO, qulaylik), PHP, brauzer testlari (Playwright kerak). `--perf` — kadr tezligi ham |
@@ -172,21 +172,24 @@ Katta asl fayllarni `src/assets/img/originals/` da saqlang — ular `dist/` ga k
 ## Hostingga joylashtirish
 
 Hostingga **faqat `dist/` papkasining ichidagi fayllar** yuklanadi (`.htaccess` ham — u yashirin fayl).
+Batafsil qoʻllanma (aHOST cPanel, DNS, SSL, Search Console, Yandex): "CONTURAVIA — ishga tushirish qoʻllanmasi".
 
-1. Domen tayyor boʻlsa: `src/data/site.json` → `"url": "https://contur.uz"` → `python3 src/build.py`. Shunda canonical, hreflang, og:url va `sitemap.xml` yaratiladi.
-2. **cPanel / Apache:** `dist/` ichidagi hamma narsani `public_html` ga yuklang. `.htaccess` da 404 sahifa, kesh, siqish va xavfsizlik sarlavhalari (CSP) sozlangan. SSL oʻrnatilgach, `.htaccess` dagi HTTPS yoʻnaltirish izohini oching (`src/htaccess.txt` da).
+1. Domen: `src/data/site.json` → `"url": "https://conturavia.uz"` (kiritilgan) → `python3 src/build.py`. Canonical, hreflang, og:url, `sitemap.xml` va `.htaccess` dagi asosiy domen shundan olinadi.
+2. **cPanel / Apache:** `dist/` ichidagi hamma narsani `public_html` ga yuklang. `.htaccess`: HTTPS ga va `www` siz domenga bitta 301 yoʻnaltirish, `/index.html` → `/`, 404 sahifa, kesh, siqish, xavfsizlik sarlavhalari (CSP, HSTS), `.git`/`.env`/zaxira fayllarni yopish. **SSL sertifikat chiqmasdan oldin** yuklasangiz, `.htaccess` dagi 6 ta HTTPS qatorini vaqtincha `#` bilan oʻchiring.
 3. **Netlify / Vercel / GitHub Pages / Cloudflare Pages:** `dist/` ni joylang. `.htaccess` u yerda ishlamaydi (404 avtomatik `404.html`); PHP ham ishlamaydi — forma oʻchiq qolsin.
-4. Google Search Console va Yandex Webmaster'ga `https://<domen>/sitemap.xml` ni yuboring.
+4. Google Search Console va Yandex Webmaster'ga `https://conturavia.uz/sitemap.xml` ni yuboring.
+
+Shrift (Manrope) `assets/fonts/` dan yuklanadi — Google Fonts'ga soʻrov yoʻq (litsenziya: `assets/fonts/OFL.txt`).
 
 ## Ariza formasi (ixtiyoriy)
 
 Hozir **oʻchiq**. Bu bronlash emas — faqat "menga qoʻngʻiroq qiling" soʻrovi Telegram'ga keladi. Yoqish uchun:
 
-1. @BotFather'da bot yarating, tokenni oling.
-2. `src/api/config.example.php` → `src/api/config.php` qilib nusxalang, `bot_token`, `chat_id`, `allowed_origin` ni kiriting.
-3. `site.json` → `"lead_form": { "enabled": true }` → build. Forma "Aloqa" sahifasida chiqadi.
+1. @BotFather'da bot yarating, tokenni oling; arizalar keladigan chat ID ni oling.
+2. `src/api/config.example.php` ni **`conturavia-config.php`** nomi bilan **public_html dan tashqariga** (`/home/<login>/conturavia-config.php`) yuklang va `bot_token`, `chat_id` ni kiriting. Fayl huquqi — 600. Token hech qachon `dist/`, ZIP yoki gitga tushmaydi.
+3. `site.json` → `"lead_form": { "enabled": true }` → build → `dist/` ni qayta yuklang (`api/lead.php` qoʻshiladi).
 
-Token faqat serverda saqlanadi, brauzerga chiqmaydi. Himoya: honeypot, vaqt tekshiruvi, IP-limit (10 daqiqada 5 ta), maydon tekshiruvi, `config.php` ga brauzerdan kirish yopiq.
+Himoya: Origin/Referer tekshiruvi (boshqa saytdan yuborib boʻlmaydi), honeypot, vaqt belgisi, IP-limit (10 daqiqada 5 ta), bir raqamdan 10 daqiqada takroriy ariza yuborilmaydi, telefon (+998 — 12 raqam) va maydon tekshiruvi, soʻrov hajmi cheklovi, `api/` da `lead.php` dan boshqa hamma narsa yopiq. Test: `bash tests/php_lead.test.sh`.
 
 ## Bosh sahifa: fon rasmlari, kirish oynasi, narxlar
 

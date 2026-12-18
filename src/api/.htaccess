@@ -1,5 +1,8 @@
-# config.php va boshqa yordamchi fayllarni brauzerdan ochib bo'lmasin
-<FilesMatch "^(config|config\.example)\.php$">
+# api/ papkasi: faqat lead.php ochiq, qolgan hamma narsa (config.php, loglar, zaxira fayllar) yopiq.
+Options -Indexes
+<FilesMatch ".*">
   Require all denied
 </FilesMatch>
-Options -Indexes
+<Files "lead.php">
+  Require all granted
+</Files>

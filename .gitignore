@@ -10,3 +10,21 @@ taqdimot/
 online/
 # Test skrinshotlari
 tests/output/
+
+# Maxfiy fayllar — hech qachon GitHub'ga yuklanmaydi
+conturavia-config.php
+**/config.php
+!src/api/config.example.php
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sql
+*.sqlite
+*.log
+*.zip
+*.bak
+node_modules/
+.vscode/
+.idea/

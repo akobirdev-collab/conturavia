@@ -658,6 +658,11 @@ def destination_page(lang, d, idx):
     crumb_items = [(ctx.t("nav_destinations"), page_path(lang, "destinations")), (name, None)]
     places = "".join(f'<li>{icon("pin")}{e(p)}</li>' for p in (ctx.L(d.get("places")) or []))
     sections = [f'<section class="reveal"><p class="lead">{e(ctx.L(d.get("about")))}</p></section>']
+    # Yoʻnalish boʻyicha qoʻllanma (ixtiyoriy): [{"title": {...}, "text": {...}}] — faqat shu tilda matn boʻlsa
+    for gi, sec in enumerate(d.get("guide") or []):
+        gt, gx = ctx.L(sec.get("title")), ctx.L(sec.get("text"))
+        if gt and gx:
+            sections.append(f'<section class="reveal" aria-labelledby="guide-{gi}"><h2 id="guide-{gi}">{e(gt)}</h2>{paragraphs(gx)}</section>')
     if places:
         sections.append(f'<section class="reveal" aria-labelledby="places-title"><h2 id="places-title">{e(ctx.t("dest_places"))}</h2><ul class="places">{places}</ul></section>')
     if ctx.L(d.get("season")):
@@ -678,7 +683,9 @@ def destination_page(lang, d, idx):
     help_items = "".join(f'<li>{icon(s["icon"], 1.8)}<span><b>{e(ctx.L(s["title"]))}</b><span>{e(ctx.L(s["text"]))}</span></span></li>'
                          for s in g.services)
     sections.append(f'<section class="reveal" aria-labelledby="help-title"><h2 id="help-title">{e(ctx.t("dest_help"))}</h2><ul class="help-list">{help_items}</ul></section>')
-    others = [x for x in g.destinations if x["slug"] != d["slug"]][:3]
+    # Ichki havolalar: avval qoʻlda tanlangan mos yoʻnalishlar (destinations.json → related), keyin qolganlari
+    related = [g.dest_by_slug[s] for s in (d.get("related") or []) if s in g.dest_by_slug and s != d["slug"]]
+    others = (related + [x for x in g.destinations if x["slug"] != d["slug"] and x not in related])[:3]
     other_cards = "".join(f"<li>{dest_card(ctx, x, i + idx + 1, sizes='(max-width: 600px) 100vw, 400px', w=800, h=560)}</li>" for i, x in enumerate(others))
     to = ctx.L(d.get("to")) or name
     cta_title = ctx.t("dest_cta_title", to=to)
@@ -707,9 +714,10 @@ def destination_page(lang, d, idx):
     <ul class="dgrid dgrid--row" role="list">{other_cards}</ul>
   </section>
 </div>"""
-    title = ctx.t("meta_title_dest", to=to)
+    seo_meta = d.get("seo") or {}
+    title = ctx.L(seo_meta.get("title")) or ctx.t("meta_title_dest", to=to)
     title = title[0].upper() + title[1:]
-    desc = ctx.L(d.get("about"))
+    desc = ctx.L(seo_meta.get("description")) or ctx.L(d.get("about"))
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "…"
     ld = [crumbs_ld(ctx, crumb_items), seo.destination_ld(ctx, d)]

@@ -29,8 +29,10 @@ from sitegen.data import Site  # noqa: E402
 
 
 # ---------------------------------------------------------------- assetlar
-def bundle_css():
+def bundle_css(local_fonts=True):
     parts = sorted((SRC / "assets" / "css").glob("*.css"))
+    if not local_fonts:   # file:// (taqdimot) da brauzer shrift fayllarini CORS sababli bloklaydi — Google Fonts ishlatiladi
+        parts = [p for p in parts if p.name != "00-fonts.css"]
     css = "\n".join(p.read_text(encoding="utf-8") for p in parts)
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)          # izohlar
     css = re.sub(r"\n\s*\n+", "\n", css)                       # boʻsh qatorlar
@@ -46,7 +48,7 @@ def bundle_js():
 
 def csp():
     g = core.G
-    an = g.site.get("analytics", {})
+    an = {} if (g.demo or g.presentation or g.artifact) else g.site.get("analytics", {})
     script = ["'self'"]
     img = ["'self'", "data:", "https://images.unsplash.com"]
     connect = ["'self'"]
@@ -59,14 +61,15 @@ def csp():
         script += ["https://mc.yandex.ru", "https://yastatic.net"]
         img += ["https://mc.yandex.ru", "https://mc.yandex.com"]
         connect += ["https://mc.yandex.ru", "https://mc.yandex.com", "wss://mc.yandex.com"]
+        frame += ["https://mc.yandex.ru", "https://mc.yandex.com"]   # Metrica: sessiya sinxronlash (match.html)
     m = re.match(r"^(https://[^/]+)", (g.site.get("contacts") or {}).get("map_embed_url", ""))
     if m:
         frame.append(m.group(1))
     parts = [
         "default-src 'self'",
         "script-src " + " ".join(script),
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self'",
         "img-src " + " ".join(img),
         "connect-src " + " ".join(connect),
         "frame-src " + (" ".join(frame) if frame else "'none'"),
@@ -76,6 +79,27 @@ def csp():
         "frame-ancestors 'self'",
     ]
     return "; ".join(parts)
+
+
+def htaccess_text(site):
+    """src/htaccess.txt -> .htaccess: CSP va asosiy domen qoʻyiladi. Domen boʻlmasa HTTPS/www yoʻnaltirish oʻchiriladi."""
+    from urllib.parse import urlparse
+    text = (SRC / "htaccess.txt").read_text(encoding="utf-8").replace("%%CSP%%", csp())
+    host = urlparse(site.url or "").hostname if site.url else None
+    start, end = text.find("  # @@CANON_BEGIN"), text.find("  # @@CANON_END")
+    block = text[start:end]
+    text = text.replace("%%BASE%%", f"https://{host}" if (host and not site.demo) else "")
+    start, end = text.find("  # @@CANON_BEGIN"), text.find("  # @@CANON_END")
+    block = text[start:end]
+    if host and not site.demo:
+        new_block = block.replace("  # @@CANON_BEGIN\n", "").replace("%%HOST%%", host)
+        text = text[:start] + new_block + text[end + len("  # @@CANON_END\n"):]
+    else:
+        commented = "\n".join(("  # " + ln.strip()) if ln.strip() and not ln.strip().startswith("#") else ln
+                               for ln in block.replace("  # @@CANON_BEGIN\n", "").splitlines())
+        text = (text[:start] + "  # site.json → url boʻsh: HTTPS/www yoʻnaltirish oʻchirilgan\n" + commented + "\n"
+                + text[end + len("  # @@CANON_END\n"):])
+    return text
 
 
 def write(out: Path, rel_path: str, content: str):
@@ -132,7 +156,7 @@ def build(args):
         print(f"XATO: chiqish papkasi loyiha ichida boʻlishi kerak: {out}", file=sys.stderr)
         return 1
 
-    css, js = bundle_css(), bundle_js()
+    css, js = bundle_css(local_fonts=not site.presentation), bundle_js()
     js_boot = (SRC / "assets" / "js" / "boot" / "boot.js").read_text(encoding="utf-8")
     site.version = hashlib.md5((css + js + js_boot).encode("utf-8")).hexdigest()[:8]
 
@@ -202,12 +226,12 @@ def build(args):
     write(out, "site.webmanifest", seo.manifest())
     if site.url and not site.demo:
         write(out, "sitemap.xml", seo.sitemap(sitemap))
-    htaccess = (SRC / "htaccess.txt").read_text(encoding="utf-8").replace("%%CSP%%", csp())
-    write(out, ".htaccess", htaccess)
+    write(out, ".htaccess", htaccess_text(site))
     if site.site.get("lead_form", {}).get("enabled"):
-        shutil.copytree(SRC / "api", out / "api", ignore=shutil.ignore_patterns("config.example.php"))
-        if not (SRC / "api" / "config.php").exists():
-            site.warn("site.json → lead_form", "forma yoqilgan, lekin src/api/config.php yoʻq (config.example.php dan nusxa oling)")
+        # Maxfiy config.php hech qachon dist/ ga koʻchirilmaydi — u serverda, public_html dan TASHQARIDA yaratiladi
+        # (qarang: src/api/config.example.php).
+        shutil.copytree(SRC / "api", out / "api",
+                        ignore=shutil.ignore_patterns("config.php", "config.example.php", "*.log", ".DS_Store"))
 
     mode = "TAQDIMOT (namunaviy turlar bilan)" if site.presentation else ("DEMO (hostingga yuklamang!)" if site.demo else "production")
     print(f"Tayyor [{mode}]: {len(rendered)} ta sahifa -> {out.relative_to(ROOT)}/")

@@ -69,7 +69,48 @@
         "lon": 28.98,
         "label": "top"
       },
-      "image_position": "50% 32%"
+      "image_position": "50% 32%",
+      "related": [
+        "gruziya",
+        "baa",
+        "misr"
+      ],
+      "seo": {
+        "title": {
+          "uz": "Turkiyaga sayohat va tur paketlari Toshkentdan — ConTuravia"
+        },
+        "description": {
+          "uz": "Toshkentdan Turkiyaga sayohat: Istanbul, Antaliya, Alanya va Kappadokiyaga tur paketlari, aviachiptalar va mehmonxonalar. Variantlarni menejerdan soʻrang.",
+          "ru": "Туры в Турцию из Ташкента: Стамбул, Анталья, Алания и Каппадокия. Турпакеты, авиабилеты и отели — подберём варианты под ваши даты и бюджет.",
+          "en": "Tours to Turkey from Tashkent: Istanbul, Antalya, Alanya and Cappadocia. Tour packages, flights and hotels matched to your dates and budget."
+        }
+      },
+      "guide": [
+        {
+          "title": {
+            "uz": "Turkiyada qanday dam olish mumkin",
+            "en": "Which kind of trip to choose in Turkey",
+            "ru": "Какой отдых выбрать в Турции"
+          },
+          "text": {
+            "uz": "Antaliya, Alanya va Bodrum — dengiz boʻyidagi oilaviy dam olish uchun: u yerdagi koʻplab mehmonxonalar «hammasi kiritilgan» tizimida ishlaydi. Istanbul — tarix, bozorlar va Bosfor boʻyidagi sayrlar bilan shahar sayohati. Kappadokiya qoyali vodiylari va havo sharlari bilan mashhur. Ikkala turni bitta safarda birlashtirish mumkin: avval Istanbul, keyin dengiz.",
+            "en": "Antalya, Alanya and Bodrum suit family beach holidays, and many hotels there work on an all-inclusive basis. Istanbul is a city break of history, bazaars and walks along the Bosphorus. Cappadocia is known for its rock valleys and hot-air balloon flights. You can combine both in one trip: Istanbul first, then the sea.",
+            "ru": "Анталья, Алания и Бодрум — для семейного пляжного отдыха: многие отели там работают по системе «всё включено». Стамбул — для городской поездки: история, базары и прогулки вдоль Босфора. Каппадокия известна скальными долинами и полётами на воздушных шарах. Оба формата легко совместить в одной поездке: сначала Стамбул, затем море."
+          }
+        },
+        {
+          "title": {
+            "uz": "Sayohatni rejalashtirish",
+            "en": "Planning your trip",
+            "ru": "Как спланировать поездку"
+          },
+          "text": {
+            "uz": "Dengiz mavsumi odatda maydan oktabrgacha davom etadi; iyul va avgust — eng issiq va eng gavjum oylar. Istanbul va Kappadokiyaga yil boʻyi borish mumkin. Tur paketini tanlashda mehmonxona joylashuvi (dengiz boʻyida yoki shahar ichida), ovqatlanish turi va aeroport transferiga eʼtibor bering. Viza va kirish talablari fuqarolikka qarab farq qiladi va oʻzgarib turadi — joriy talablarni menejerdan aniqlang.",
+            "en": "The beach season usually runs from May to October; July and August are the hottest and busiest months. Istanbul and Cappadocia can be visited all year. When choosing a package, check the hotel's location (by the sea or in town), the meal plan and the airport transfer. Visa and entry rules depend on your citizenship and can change, so confirm the current requirements with a manager.",
+            "ru": "Пляжный сезон обычно длится с мая по октябрь; июль и август — самые жаркие и загруженные месяцы. Стамбул и Каппадокию можно посещать круглый год. Выбирая турпакет, обратите внимание на расположение отеля (у моря или в городе), тип питания и трансфер из аэропорта. Визовые и въездные требования зависят от гражданства и могут меняться — актуальные условия уточняйте у менеджера."
+          }
+        }
+      ]
     },
     {
       "slug": "baa",
@@ -136,7 +177,50 @@
         "lat": 25.2,
         "lon": 55.27,
         "label": "bottom"
-      }
+      },
+      "related": [
+        "saudiya",
+        "maldiv",
+        "turkiya"
+      ],
+      "seo": {
+        "title": {
+          "uz": "Dubayga sayohat va BAA tur paketlari — ConTuravia",
+          "ru": "Туры в Дубай и ОАЭ из Ташкента — ConTuravia",
+          "en": "Dubai & UAE Tours from Tashkent — ConTuravia"
+        },
+        "description": {
+          "uz": "Toshkentdan Dubay va BAAga sayohat: Dubay, Abu-Dabi va Sharjaga tur paketlari, aviachiptalar va mehmonxonalar. Sana va sayohatchilar sonini yozing.",
+          "ru": "Туры в Дубай и ОАЭ из Ташкента: Дубай, Абу-Даби и Шарджа. Турпакеты, авиабилеты и отели — подберём варианты под ваши даты.",
+          "en": "Dubai and UAE tours from Tashkent: Dubai, Abu Dhabi and Sharjah. Tour packages, flights and hotels matched to your travel dates."
+        }
+      },
+      "guide": [
+        {
+          "title": {
+            "uz": "BAAda qanday dam olish mumkin",
+            "en": "Which kind of trip to choose in the UAE",
+            "ru": "Какой отдых выбрать в ОАЭ"
+          },
+          "text": {
+            "uz": "Dubay — zamonaviy shahar: Burj Xalifa, yirik savdo markazlari, plyajlar va choʻl safari. Abu-Dabini Shayx Zoyid masjidi va madaniy maskanlari uchun, Sharjani esa tinchroq muhit va odatda hamyonbopligi uchun tanlashadi. Oilaviy dam olish, xarid va qisqa safarlar uchun qulay yoʻnalish.",
+            "en": "Dubai is a modern city of the Burj Khalifa, large shopping malls, beaches and desert safaris. Abu Dhabi is chosen for the Sheikh Zayed Grand Mosque and its cultural sites, and Sharjah for a calmer atmosphere and usually more affordable hotels. A good fit for family holidays, shopping and short breaks.",
+            "ru": "Дубай — современный мегаполис: Бурдж-Халифа, крупные торговые центры, пляжи и сафари в пустыне. Абу-Даби выбирают ради мечети шейха Зайда и культурных мест, Шарджу — за более спокойную атмосферу и, как правило, более доступные отели. Хорошее направление для семейного отдыха, шопинга и коротких поездок."
+          }
+        },
+        {
+          "title": {
+            "uz": "Sayohatni rejalashtirish",
+            "en": "Planning your trip",
+            "ru": "Как спланировать поездку"
+          },
+          "text": {
+            "uz": "Eng qulay mavsum — oktabrdan aprelgacha; yozda havo juda issiq boʻladi, lekin mehmonxonalar odatda arzonroq. Mehmonxona hududini (plyaj boʻyi yoki shahar markazi) dam olish rejangizga qarab tanlang. Viza va kirish talablari fuqarolikka qarab farq qiladi va oʻzgarib turadi — joriy talablarni menejerdan aniqlang.",
+            "en": "The best season is October to April; summers are very hot, but hotels are usually cheaper. Choose the hotel area (by the beach or in the city centre) to suit your plans. Visa and entry rules depend on your citizenship and can change, so confirm the current requirements with a manager.",
+            "ru": "Лучший сезон — с октября по апрель; летом очень жарко, зато отели обычно дешевле. Район отеля (у пляжа или в центре города) стоит выбирать под ваши планы. Визовые и въездные требования зависят от гражданства и могут меняться — актуальные условия уточняйте у менеджера."
+          }
+        }
+      ]
     },
     {
       "slug": "gruziya",
@@ -206,7 +290,45 @@
         "lat": 41.72,
         "lon": 44.79,
         "label": "top"
-      }
+      },
+      "related": [
+        "turkiya",
+        "yevropa",
+        "baa"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Gruziyaga sayohat: Tbilisi, Batumi, Mtsxeta va Kazbegi. Tur paketlari, aviachiptalar va mehmonxonalar — sanangizga mos variantlar.",
+          "ru": "Туры в Грузию из Ташкента: Тбилиси, Батуми, Мцхета и Казбеги. Турпакеты, авиабилеты и отели — подберём варианты под ваши даты.",
+          "en": "Tours to Georgia from Tashkent: Tbilisi, Batumi, Mtskheta and Kazbegi. Tour packages, flights and hotels matched to your dates."
+        }
+      },
+      "guide": [
+        {
+          "title": {
+            "uz": "Gruziyada qanday dam olish mumkin",
+            "en": "Which kind of trip to choose in Georgia",
+            "ru": "Какой отдых выбрать в Грузии"
+          },
+          "text": {
+            "uz": "Tbilisi — eski shahar, oltingugurtli hammomlar va gruzin oshxonasi. Batumi — Qora dengiz boʻyidagi yozgi kurort. Kazbegi (Stepansminda) va Mtsxeta togʻ manzaralari va qadimiy ibodatxonalari bilan mashhur, qishda esa Gudauri changʻi kurorti ochiladi.",
+            "en": "Tbilisi offers an old town, sulphur baths and Georgian cuisine. Batumi is a summer resort on the Black Sea. Kazbegi (Stepantsminda) and Mtskheta are known for mountain scenery and ancient churches, and in winter the Gudauri ski resort opens.",
+            "ru": "Тбилиси — старый город, серные бани и грузинская кухня. Батуми — летний курорт на Чёрном море. Казбеги (Степанцминда) и Мцхета известны горными пейзажами и древними храмами, а зимой открывается горнолыжный курорт Гудаури."
+          }
+        },
+        {
+          "title": {
+            "uz": "Sayohatni rejalashtirish",
+            "en": "Planning your trip",
+            "ru": "Как спланировать поездку"
+          },
+          "text": {
+            "uz": "Gruziyaga yil boʻyi borish mumkin: dengiz uchun iyun–sentabr, togʻ changʻisi uchun dekabr–mart, shahar sayohati uchun bahor va kuz qulay. Bir safarda Tbilisi va Kazbegini birlashtirish oson. Viza va kirish talablari fuqarolikka qarab farq qiladi va oʻzgarib turadi — joriy talablarni menejerdan aniqlang.",
+            "en": "Georgia works all year: the sea from June to September, skiing from December to March, and city trips in spring and autumn. Tbilisi and Kazbegi are easy to combine in one trip. Visa and entry rules depend on your citizenship and can change, so confirm the current requirements with a manager.",
+            "ru": "В Грузию можно ехать круглый год: на море — с июня по сентябрь, на горные лыжи — с декабря по март, в города — весной и осенью. В одной поездке легко совместить Тбилиси и Казбеги. Визовые и въездные требования зависят от гражданства и могут меняться — актуальные условия уточняйте у менеджера."
+          }
+        }
+      ]
     },
     {
       "slug": "saudiya",
@@ -275,7 +397,45 @@
         "lat": 21.54,
         "lon": 39.17,
         "label": "bottom"
-      }
+      },
+      "related": [
+        "baa",
+        "misr",
+        "turkiya"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Saudiya Arabistoniga sayohat: Jidda, Ar-Riyod va Al-Ula. Aviachiptalar, mehmonxonalar va tur paketlari — menejer variantlarni yuboradi.",
+          "ru": "Поездки в Саудовскую Аравию из Ташкента: Джидда, Эр-Рияд и Аль-Ула. Авиабилеты, отели и турпакеты — менеджер пришлёт варианты.",
+          "en": "Trips to Saudi Arabia from Tashkent: Jeddah, Riyadh and AlUla. Flights, hotels and tour packages — a manager will send you options."
+        }
+      },
+      "guide": [
+        {
+          "title": {
+            "uz": "Saudiya Arabistonida nimalarni koʻrish mumkin",
+            "en": "What to see in Saudi Arabia",
+            "ru": "Что посмотреть в Саудовской Аравии"
+          },
+          "text": {
+            "uz": "Jidda — Qizil dengiz boʻyidagi shahar: tarixiy Al-Balad mahallasi va uzun kornish (sohilboʻyi xiyoboni). Ar-Riyod — mamlakat poytaxti, zamonaviy biznes va madaniyat markazi. Al-Ula qadimiy Hegra yodgorliklari va choʻl manzaralari bilan mashhur.",
+            "en": "Jeddah is a Red Sea city with the historic Al-Balad district and a long corniche (seafront promenade). Riyadh is the capital and a modern business and cultural centre. AlUla is known for the ancient monuments of Hegra and its desert landscapes.",
+            "ru": "Джидда — город на Красном море: исторический квартал Аль-Балад и длинный корниш (набережная). Эр-Рияд — столица страны, современный деловой и культурный центр. Аль-Ула известна древними памятниками Хегры и пустынными пейзажами."
+          }
+        },
+        {
+          "title": {
+            "uz": "Sayohatni rejalashtirish",
+            "en": "Planning your trip",
+            "ru": "Как спланировать поездку"
+          },
+          "text": {
+            "uz": "Eng qulay vaqt — oktabrdan aprelgacha, yozda havo juda issiq boʻladi. Sanalar, mehmonxona va transferni menejer bilan oldindan kelishib oling. Viza va kirish talablari fuqarolikka qarab farq qiladi va oʻzgarib turadi — joriy talablarni menejerdan aniqlang.",
+            "en": "The best time is October to April, as summers are very hot. Agree the dates, hotel and transfer with a manager in advance. Visa and entry rules depend on your citizenship and can change, so confirm the current requirements with a manager.",
+            "ru": "Лучшее время — с октября по апрель, летом очень жарко. Даты, отель и трансфер лучше согласовать с менеджером заранее. Визовые и въездные требования зависят от гражданства и могут меняться — актуальные условия уточняйте у менеджера."
+          }
+        }
+      ]
     },
     {
       "slug": "tailand",
@@ -345,7 +505,45 @@
         "lat": 13.75,
         "lon": 100.5,
         "label": "left"
-      }
+      },
+      "related": [
+        "vyetnam",
+        "malayziya",
+        "maldiv"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Tailandga sayohat: Pxuket, Pattayya, Bangkok, Krabi va Samui. Tur paketlari, aviachiptalar va mehmonxonalar — sanangizga mos variantlar.",
+          "ru": "Туры в Таиланд из Ташкента: Пхукет, Паттайя, Бангкок, Краби и Самуи. Турпакеты, авиабилеты и отели под ваши даты.",
+          "en": "Tours to Thailand from Tashkent: Phuket, Pattaya, Bangkok, Krabi and Koh Samui. Tour packages, flights and hotels for your dates."
+        }
+      },
+      "guide": [
+        {
+          "title": {
+            "uz": "Tailandda qanday dam olish mumkin",
+            "en": "Which kind of trip to choose in Thailand",
+            "ru": "Какой отдых выбрать в Таиланде"
+          },
+          "text": {
+            "uz": "Pxuket va Krabi — Andaman dengizidagi plyajlar va orollarga qayiq sayrlari (masalan, Pxi-Pxi orollariga). Pattayya Bangkokka yaqin va shahar hayotini yoqtiradiganlar uchun qulay. Bangkok — ibodatxonalar, bozorlar va koʻcha taomlari, Samui oroli esa tinch dam olish uchun tanlanadi.",
+            "en": "Phuket and Krabi offer Andaman Sea beaches and boat trips to the islands, such as Phi Phi. Pattaya is close to Bangkok and suits those who like a lively town. Bangkok means temples, markets and street food, while Koh Samui is chosen for a quieter holiday.",
+            "ru": "Пхукет и Краби — пляжи Андаманского моря и морские прогулки к островам (например, Пхи-Пхи). Паттайя находится недалеко от Бангкока и подходит любителям городской жизни. Бангкок — это храмы, рынки и уличная еда, а остров Самуи выбирают для спокойного отдыха."
+          }
+        },
+        {
+          "title": {
+            "uz": "Sayohatni rejalashtirish",
+            "en": "Planning your trip",
+            "ru": "Как спланировать поездку"
+          },
+          "text": {
+            "uz": "Andaman sohili (Pxuket, Krabi) uchun eng qulay mavsum — noyabrdan martgacha. Bir safarda bir necha kun Bangkok va bir hafta dengiz boʻyida dam olishni birlashtirish mumkin. Viza va kirish talablari fuqarolikka qarab farq qiladi va oʻzgarib turadi — joriy talablarni menejerdan aniqlang.",
+            "en": "The best season for the Andaman coast (Phuket, Krabi) is November to March. One trip can combine a few days in Bangkok with a week by the sea. Visa and entry rules depend on your citizenship and can change, so confirm the current requirements with a manager.",
+            "ru": "Лучший сезон для Андаманского побережья (Пхукет, Краби) — с ноября по март. В одной поездке можно совместить несколько дней в Бангкоке и неделю на море. Визовые и въездные требования зависят от гражданства и могут меняться — актуальные условия уточняйте у менеджера."
+          }
+        }
+      ]
     },
     {
       "slug": "yevropa",
@@ -414,6 +612,18 @@
         "lat": 50.08,
         "lon": 14.42,
         "label": "top"
+      },
+      "related": [
+        "turkiya",
+        "gruziya",
+        "baa"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Yevropaga sayohat: Parij, Rim, Praga, Vena va Barselona. Aviachiptalar, mehmonxonalar va tur paketlari boʻyicha menejer yordam beradi.",
+          "ru": "Туры в Европу из Ташкента: Париж, Рим, Прага, Вена и Барселона. Авиабилеты, отели и турпакеты — поможем спланировать поездку.",
+          "en": "Trips to Europe from Tashkent: Paris, Rome, Prague, Vienna and Barcelona. Flights, hotels and tour packages — we help plan your trip."
+        }
       }
     },
     {
@@ -481,6 +691,18 @@
         "lat": 4.18,
         "lon": 73.51,
         "label": "right"
+      },
+      "related": [
+        "tailand",
+        "baa",
+        "malayziya"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Maldiv orollariga sayohat: suv ustidagi villalar, Male va atollar. Tur paketlari, aviachiptalar va mehmonxonalar — menejerdan soʻrang.",
+          "ru": "Туры на Мальдивы из Ташкента: виллы над водой, Мале и атоллы. Турпакеты, авиабилеты и отели — подберём варианты под ваши даты.",
+          "en": "Maldives tours from Tashkent: overwater villas, Malé and the atolls. Tour packages, flights and hotels matched to your dates."
+        }
       }
     },
     {
@@ -547,6 +769,18 @@
         "lat": 27.26,
         "lon": 33.81,
         "label": "left"
+      },
+      "related": [
+        "turkiya",
+        "baa",
+        "saudiya"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Misrga sayohat: Xurgada, Sharm-ash-Shayx, Qohira va Luksor. Tur paketlari, aviachiptalar va mehmonxonalar — sanangizga mos variantlar.",
+          "ru": "Туры в Египет из Ташкента: Хургада, Шарм-эш-Шейх, Каир и Луксор. Турпакеты, авиабилеты и отели под ваши даты.",
+          "en": "Tours to Egypt from Tashkent: Hurghada, Sharm El Sheikh, Cairo and Luxor. Tour packages, flights and hotels for your dates."
+        }
       }
     },
     {
@@ -615,6 +849,18 @@
         "lat": 12.0,
         "lon": 109.2,
         "label": "bottom"
+      },
+      "related": [
+        "tailand",
+        "malayziya",
+        "maldiv"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Vyetnamga sayohat: Xalong koʻrfazi, Nyachang, Danang va Fukuok. Tur paketlari, aviachiptalar va mehmonxonalar — menejerdan soʻrang.",
+          "ru": "Туры во Вьетнам из Ташкента: бухта Халонг, Нячанг, Дананг и Фукуок. Турпакеты, авиабилеты и отели под ваши даты.",
+          "en": "Tours to Vietnam from Tashkent: Ha Long Bay, Nha Trang, Da Nang and Phu Quoc. Tour packages, flights and hotels for your dates."
+        }
       }
     },
     {
@@ -681,6 +927,18 @@
         "lat": 3.14,
         "lon": 101.69,
         "label": "right"
+      },
+      "related": [
+        "tailand",
+        "vyetnam",
+        "maldiv"
+      ],
+      "seo": {
+        "description": {
+          "uz": "Toshkentdan Malayziyaga sayohat: Kuala-Lumpur, Langkavi, Penang va Borneo. Tur paketlari, aviachiptalar va mehmonxonalar — menejerdan soʻrang.",
+          "ru": "Туры в Малайзию из Ташкента: Куала-Лумпур, Лангкави, Пенанг и Борнео. Турпакеты, авиабилеты и отели под ваши даты.",
+          "en": "Tours to Malaysia from Tashkent: Kuala Lumpur, Langkawi, Penang and Borneo. Tour packages, flights and hotels for your dates."
+        }
       }
     }
   ]
